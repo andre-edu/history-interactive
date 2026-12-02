@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nederländernas Ostindiehandel (1594–1602)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #f3ebd9;
+            --parchment-light: #faf5ea;
+            --parchment-deep: #e6dac1;
+            --ink: #241e19;
+            --ink-muted: #5c5044;
+            --ink-faint: #968776;
+            --wax: #8c2d25;
+            --prussian: #1e3a52;
+            --ochre: #9a6b2f;
+            --ledger-green: #2c553b;
+        }
+
+        body {
+            font-family: 'Newsreader', Georgia, serif;
+            background-color: var(--parchment);
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+            background-image: radial-gradient(rgba(36, 30, 25, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .font-display {
+            font-family: 'EB Garamond', Georgia, serif;
+        }
+
+        /* Kopparsticksram med dubbel linje */
+        .engraved-frame {
+            background-color: var(--parchment-light);
+            border: 1px solid #8a7b68;
+            outline: 1px solid #c9bba5;
+            outline-offset: -4px;
+            box-shadow: 0 2px 10px rgba(36, 30, 25, 0.08);
+        }
+
+        .ledger-sheet {
+            background-color: var(--parchment-light);
+            border: 1px solid #b5a68f;
+        }
+
+        .ledger-recess {
+            background-color: var(--parchment-deep);
+            border: 1px solid #c2b39c;
+        }
+
+        /* Sjökort i 1600-talsstil (Blaeu) */
+        .map-container {
+            background-color: #ccd6d2;
+            border: 2px solid #4a3f35;
+            outline: 1px solid #8c7b65;
+            outline-offset: -6px;
+            box-shadow: inset 0 0 45px rgba(36, 30, 25, 0.18);
+        }
+
+        .landmass-coast-outer {
+            fill: none;
+            stroke: #6e7f7c;
+            stroke-width: 3.2;
+            stroke-linejoin: round;
+            opacity: 0.45;
+        }
+
+        .landmass {
+            fill: url(#land-grad);
+            stroke: #463a2e;
+            stroke-width: 1.05;
+            stroke-linejoin: round;
+        }
+
+        .ocean-label {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-style: italic;
+            fill: #2c434a;
+            opacity: 0.55;
+            letter-spacing: 0.28em;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .route-line {
+            fill: none;
+            stroke-linecap: round;
+        }
+
+        .ship-marker {
+            transition: transform 0.1s linear;
+        }
+
+        /* Rullningslist i bläck & papper */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #e6dac1; }
+        ::-webkit-scrollbar-thumb { background: #9c8d79; }
+        ::-webkit-scrollbar-thumb:hover { background: #736554; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- =====================================================================
+         STARTSKÄRM: ELEVFOKUSERAD (LÄRARVY SKYDDAD MED KOD)
+    ====================================================================== -->
+    <div id="view-start" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="max-w-md w-full space-y-6">
+            <div class="text-center space-y-2 border-b border-[#b5a68f] pb-5">
+                <div class="w-14 h-14 mx-auto border border-[#8a7b68] bg-[#faf5ea] flex items-center justify-center text-[#1e3a52]">
+                    <i class="fa-solid fa-compass text-2xl"></i>
+                </div>
+                <p class="font-display text-xs uppercase tracking-[0.28em] text-[#5c5044]">Amsterdam • 1594–1602</p>
+                <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#241e19] tracking-wide">
+                    Ostindiehandeln
+                </h1>
+                <p class="text-sm italic text-[#5c5044]">Kompanibildning, riskkapital och sjöfart till Asien</p>
+            </div>
+
+            <!-- Huvudkort: Enbart för Elever -->
+            <div class="engraved-frame p-6 sm:p-7 flex flex-col gap-5">
+                <div class="space-y-1 text-center">
+                    <h2 class="font-display text-xl font-semibold text-[#241e19] uppercase tracking-wider">Anslut till Skeppsredarkontoret</h2>
+                    <p class="text-xs text-[#5c5044] leading-relaxed">
+                        Ange klassrummets fyrsiffriga kod för att erhålla ditt rollkort och förhandla fram ett handelskompani.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <input type="text" id="input-join-room" maxlength="4" inputmode="numeric" placeholder="0000"
+                           onkeydown="if(event.key==='Enter') connectAsStudent()"
+                           class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-4 py-3 text-center font-display text-3xl tracking-[0.4em] text-[#241e19] uppercase focus:outline-none focus:border-[#1e3a52]">
+                    <button onclick="connectAsStudent()" class="w-full bg-[#1e3a52] hover:bg-[#162c3f] text-[#faf5ea] font-display uppercase tracking-[0.15em] font-semibold py-3 px-4 text-sm transition">
+                        Inträd i klassrummet
+                    </button>
+                    <div id="start-join-error" class="hidden text-xs text-[#8c2d25] text-center font-medium"></div>
+                </div>
+            </div>
+
+            <!-- Diskret Lärarinloggning längst ner -->
+            <div class="text-center pt-1">
+                <button onclick="toggleTeacherLoginBox()" class="text-xs text-[#5c5044] hover:text-[#241e19] underline underline-offset-4 transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-key text-[10px]"></i> Lärarinloggning (Öppna klassrum)
+                </button>
+
+                <div id="teacher-login-box" class="hidden mt-4 ledger-sheet p-4 space-y-3 text-left">
+                    <div class="flex items-center justify-between border-b border-[#d4c7b0] pb-2">
+                        <span class="font-display text-xs uppercase tracking-widest font-semibold text-[#241e19]">Lärarvy (Storbild)</span>
+                        <button onclick="toggleTeacherLoginBox()" class="text-[#5c5044] hover:text-[#241e19] text-xs"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div id="teacher-pin-step" class="space-y-2">
+                        <label class="block text-xs text-[#5c5044]">Lärarkod</label>
+                        <div class="flex gap-2">
+                            <input type="password" id="input-teacher-pin" placeholder="Kod"
+                                   onkeydown="if(event.key==='Enter') verifyTeacherPin()"
+                                   class="flex-1 bg-[#f3ebd9] border border-[#8a7b68] px-3 py-1.5 text-sm text-[#241e19] focus:outline-none focus:border-[#1e3a52]">
+                            <button onclick="verifyTeacherPin()" class="bg-[#241e19] hover:bg-[#3d332a] text-[#faf5ea] font-display uppercase tracking-wider px-4 py-1.5 text-xs transition">
+                                Lås upp
+                            </button>
+                        </div>
+                        <div id="teacher-pin-error" class="hidden text-xs text-[#8c2d25]">Ogiltig lärarkod.</div>
+                    </div>
+                    <div id="teacher-actions-step" class="hidden space-y-2">
+                        <button onclick="startAsTeacher(false)" class="w-full bg-[#8c2d25] hover:bg-[#70221c] text-[#faf5ea] font-display uppercase tracking-wider font-semibold py-2.5 px-4 text-xs transition">
+                            Öppna nytt klassrum
+                        </button>
+                        <button id="btn-resume-teacher" onclick="startAsTeacher(true)" class="hidden w-full bg-[#e6dac1] hover:bg-[#dacbb0] text-[#241e19] border border-[#8a7b68] font-display uppercase tracking-wider font-semibold py-2.5 px-4 text-xs transition">
+                            Återuppta sparat spel (<span id="saved-room-label"></span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÄRARVY (STORBILD / PROJEKTOR)
+    ====================================================================== -->
+    <div id="view-teacher" class="hidden min-h-screen flex flex-col">
+        <!-- Toppbar -->
+        <header class="bg-[#faf5ea] border-b-2 border-[#4a3f35] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-20">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 border border-[#4a3f35] bg-[#f3ebd9] flex items-center justify-center text-[#1e3a52]">
+                    <i class="fa-solid fa-compass text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display text-lg sm:text-xl font-semibold text-[#241e19] tracking-wide leading-tight">
+                        Nederländernas Ostindiehandel <span class="text-sm italic font-normal text-[#5c5044]">1594–1602</span>
+                    </h1>
+                    <div class="flex items-center gap-2 text-[11px] text-[#5c5044]">
+                        <span id="host-net-badge" class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-notch fa-spin text-[10px]"></i> Upprättar förbindelse...
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rumskod & Spelstatus -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="bg-[#f3ebd9] px-3 py-1 border border-[#8a7b68] flex items-center gap-2.5">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-[0.18em] text-[#5c5044] block leading-none">Rumskod</span>
+                        <span id="ui-room-code" class="font-display font-bold text-[#8c2d25] text-lg tracking-[0.2em] leading-tight">----</span>
+                    </div>
+                    <div class="flex items-center gap-1 border-l border-[#c9bba5] pl-2">
+                        <button onclick="copyRoomCode()" title="Kopiera rumskod" class="text-[#5c5044] hover:text-[#241e19] text-xs p-1.5 border border-transparent hover:border-[#b5a68f]">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button onclick="copyStudentLink()" title="Kopiera direktlänk till eleverna" class="text-[#1e3a52] hover:text-[#241e19] text-xs p-1.5 border border-transparent hover:border-[#b5a68f]">
+                            <i class="fa-solid fa-link"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-3 py-1 border-l border-[#c9bba5]">
+                    <span class="text-[9px] uppercase tracking-[0.18em] text-[#5c5044] block leading-none">Seglats</span>
+                    <span id="ui-round" class="font-display font-semibold text-[#241e19] text-base">1 / 3 (1595)</span>
+                </div>
+
+                <div class="px-3 py-1 border-l border-[#c9bba5]">
+                    <span class="text-[9px] uppercase tracking-[0.18em] text-[#5c5044] block leading-none">Skede</span>
+                    <span id="ui-phase" class="font-display font-semibold text-[#1e3a52] text-base">Redarkontor</span>
+                </div>
+
+                <button onclick="openResetConfirm()" title="Starta om" class="text-xs bg-[#f3ebd9] hover:bg-[#8c2d25] text-[#5c5044] hover:text-[#faf5ea] px-2.5 py-2 border border-[#b5a68f] transition">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Huvudyta Lärare -->
+        <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+            <!-- Vänster: Sjökort & Hamnjournal -->
+            <section class="flex-1 flex flex-col p-3 sm:p-4 gap-3.5 overflow-y-auto">
+                <!-- Kartvy -->
+                <div class="relative w-full aspect-[16/9] max-h-[62vh] overflow-hidden map-container">
+                    <!-- Kartusch (titelruta i 1600-talsstil) -->
+                    <div class="absolute top-3.5 left-3.5 bg-[#faf5ea]/95 border border-[#4a3f35] outline outline-1 outline-[#b5a68f] -outline-offset-3 px-3.5 py-2 pointer-events-none z-10">
+                        <span class="font-display text-xs sm:text-sm text-[#241e19] font-semibold uppercase tracking-[0.14em] block">Sjökort öfver Ostindien</span>
+                        <div class="flex items-center gap-4 text-[11px] text-[#5c5044] mt-1">
+                            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-[#1e3a52] inline-block"></span> Indien-rutten</span>
+                            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-[#8c2d25] inline-block"></span> Java-rutten</span>
+                        </div>
+                    </div>
+
+                    <!-- SVG Världskarta & Rutter i Blaeu-kopparsticksstil -->
+                    <svg id="world-map" viewBox="0 0 1000 560" class="w-full h-full object-cover select-none">
+                        <defs>
+                            <!-- Subtil pappersstruktur -->
+                            <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+                                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" />
+                            </filter>
+                            <linearGradient id="land-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f1e6ce" />
+                                <stop offset="55%" stop-color="#e4d4b4" />
+                                <stop offset="100%" stop-color="#d4bf99" />
+                            </linearGradient>
+                            <radialGradient id="sea-grad" cx="50%" cy="50%" r="72%">
+                                <stop offset="0%" stop-color="#d5dfdc" />
+                                <stop offset="68%" stop-color="#c3d0cc" />
+                                <stop offset="100%" stop-color="#aebdb8" />
+                            </radialGradient>
+                            <!-- Kontinenter som återanvändbar grupp för dubbla kustlinjer -->
+                            <g id="land-paths">
+                                <path d="M 162,148 L 152,145 L 150,132 L 160,124 L 178,122 L 182,110 L 195,103 L 208,95 L 222,92 L 228,82 L 225,65 L 238,48 L 256,35 L 278,32 L 288,45 L 275,62 L 262,78 L 272,82 L 286,68 L 308,54 L 355,46 L 440,36 L 560,34 L 710,44 L 845,62 L 910,95 L 875,135 L 835,152 L 820,175 L 800,192 L 775,205 L 752,218 L 732,222 L 718,238 L 705,255 L 692,262 L 682,250 L 678,235 L 664,238 L 656,262 L 668,284 L 660,290 L 646,274 L 638,248 L 626,232 L 610,224 L 594,234 L 582,255 L 568,274 L 554,284 L 542,272 L 532,248 L 520,224 L 502,214 L 478,205 L 456,214 L 444,205 L 450,192 L 434,185 L 418,195 L 402,218 L 378,228 L 365,212 L 354,188 L 348,175 L 368,166 L 380,152 L 355,146 L 325,148 L 310,156 L 296,148 L 285,156 L 272,148 L 266,136 L 256,144 L 245,152 L 236,144 L 244,132 L 228,128 L 214,134 L 200,136 L 188,148 L 172,152 Z" />
+                                <path d="M 184,96 L 194,82 L 202,86 L 204,100 L 198,108 L 186,108 Z" />
+                                <path d="M 172,94 L 181,90 L 182,102 L 173,104 Z" />
+                                <path d="M 164,166 L 188,160 L 218,160 L 246,166 L 264,175 L 294,176 L 324,176 L 340,182 L 354,208 L 368,232 L 396,238 L 410,244 L 402,262 L 382,284 L 366,306 L 362,334 L 348,358 L 336,386 L 318,412 L 296,428 L 276,432 L 264,420 L 256,395 L 248,362 L 238,332 L 232,302 L 222,282 L 204,274 L 178,274 L 154,264 L 138,246 L 136,222 L 146,198 L 154,180 Z" />
+                                <path d="M 382,356 L 394,344 L 400,362 L 392,390 L 380,394 L 376,374 Z" />
+                                <path d="M 562,288 L 570,288 L 571,298 L 563,299 Z" />
+                                <path d="M 642,282 L 656,288 L 682,314 L 692,326 L 682,332 L 664,316 L 642,294 Z" />
+                                <path d="M 696,332 L 732,338 L 748,342 L 746,350 L 722,348 L 694,340 Z" />
+                                <path d="M 712,286 L 738,274 L 758,284 L 756,312 L 732,320 L 712,310 Z" />
+                                <path d="M 768,296 L 784,294 L 782,306 L 792,310 L 782,318 L 774,328 L 766,318 Z" />
+                                <path d="M 802,304 L 812,306 L 810,316 L 800,314 Z" />
+                                <path d="M 818,322 L 838,324 L 835,332 L 816,328 Z" />
+                                <path d="M 764,228 L 778,236 L 782,258 L 770,264 L 762,248 Z" />
+                                <path d="M 858,154 L 874,140 L 882,152 L 872,174 L 856,180 L 852,168 Z" />
+                                <path d="M 766,408 L 808,396 L 836,386 L 866,396 L 888,424 L 896,456 L 882,488 L 858,500 L 832,486 L 804,480 L 768,486 L 744,468 L 746,436 Z" />
+                            </g>
+                        </defs>
+
+                        <rect width="1000" height="560" fill="url(#sea-grad)" />
+
+                        <!-- Loxodromer (klassiska kompasslinjer i bläck) -->
+                        <g stroke="#3d4f52" stroke-width="0.45" opacity="0.24">
+                            <line x1="110" y1="360" x2="1000" y2="360" /><line x1="110" y1="360" x2="110" y2="0" />
+                            <line x1="110" y1="360" x2="110" y2="560" /><line x1="110" y1="360" x2="0" y2="360" />
+                            <line x1="110" y1="360" x2="470" y2="0" /><line x1="110" y1="360" x2="700" y2="0" />
+                            <line x1="110" y1="360" x2="1000" y2="120" /><line x1="110" y1="360" x2="310" y2="560" />
+                            <line x1="560" y1="395" x2="0" y2="395" /><line x1="560" y1="395" x2="1000" y2="395" />
+                            <line x1="560" y1="395" x2="560" y2="0" /><line x1="560" y1="395" x2="560" y2="560" />
+                            <line x1="560" y1="395" x2="165" y2="0" /><line x1="560" y1="395" x2="955" y2="0" />
+                            <line x1="560" y1="395" x2="395" y2="560" /><line x1="560" y1="395" x2="725" y2="560" />
+                        </g>
+
+                        <!-- Gradnät & Ekvator -->
+                        <g stroke="#4a5859" stroke-width="0.5" opacity="0.35">
+                            <line x1="0" y1="150" x2="1000" y2="150" />
+                            <line x1="0" y1="295" x2="1000" y2="295" stroke-dasharray="5,3" stroke="#364244" opacity="0.7" />
+                            <text x="16" y="289" fill="#364244" font-size="8.5" font-family="EB Garamond, serif" font-style="italic" letter-spacing="2">Aequator</text>
+                            <line x1="0" y1="440" x2="1000" y2="440" />
+                            <line x1="250" y1="0" x2="250" y2="560" />
+                            <line x1="500" y1="0" x2="500" y2="560" />
+                            <line x1="750" y1="0" x2="750" y2="560" />
+                        </g>
+
+                        <!-- Kompassros i kopparsticksstil -->
+                        <g transform="translate(82, 475) scale(0.78)" opacity="0.75">
+                            <circle r="34" fill="none" stroke="#3a3026" stroke-width="1" />
+                            <circle r="29" fill="none" stroke="#3a3026" stroke-width="0.5" stroke-dasharray="2,2" />
+                            <polygon points="0,-38 5,-7 0,-11 -5,-7" fill="#8c2d25" stroke="#241e19" stroke-width="0.6" />
+                            <polygon points="0,38 5,7 0,11 -5,7" fill="#faf5ea" stroke="#241e19" stroke-width="0.6" />
+                            <polygon points="38,0 7,5 11,0 7,-5" fill="#faf5ea" stroke="#241e19" stroke-width="0.6" />
+                            <polygon points="-38,0 -7,5 -11,0 -7,-5" fill="#faf5ea" stroke="#241e19" stroke-width="0.6" />
+                            <circle r="3.5" fill="#241e19" />
+                            <text y="-43" text-anchor="middle" fill="#241e19" font-size="11" font-family="EB Garamond, serif" font-weight="bold">N</text>
+                        </g>
+
+                        <text x="64" y="242" font-size="15" class="ocean-label" transform="rotate(-12 64 242)">OCEANUS ATLANTICUS</text>
+                        <text x="415" y="385" font-size="16" class="ocean-label">OCEANUS INDICUS</text>
+
+                        <!-- Dubbla kustlinjer + Pergamentkontinenter -->
+                        <use href="#land-paths" class="landmass-coast-outer" />
+                        <use href="#land-paths" class="landmass" />
+
+                        <!-- Tunna bläckrutter (ej animerade myrstigar) -->
+                        <path id="path-india" class="route-line" stroke="#1e3a52" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.85"
+                              d="M 216,102 C 165,125 110,200 120,280 C 130,360 215,442 280,442 C 350,442 415,355 462,308 C 500,270 532,265 544,268 C 528,280 495,300 458,332 C 410,375 352,452 280,452 C 205,452 118,365 106,280 C 95,195 155,118 216,102" />
+                        <path id="path-java" class="route-line" stroke="#8c2d25" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.85"
+                              d="M 216,102 C 165,125 110,200 120,280 C 130,360 215,442 280,442 C 385,468 545,462 638,408 C 685,380 704,352 712,338 C 696,358 672,390 628,418 C 538,472 380,478 280,452 C 205,452 118,365 106,280 C 95,195 155,118 216,102" />
+
+                        <!-- Hamnar (bläckcirklar med tydlig typografi) -->
+                        <g transform="translate(216, 102)">
+                            <circle r="4.5" fill="#8c2d25" stroke="#241e19" stroke-width="1.2" />
+                            <text x="9" y="-3" fill="#241e19" font-size="11.5" font-family="EB Garamond, serif" font-weight="700">Amsterdam</text>
+                        </g>
+                        <g transform="translate(280, 442)">
+                            <circle r="4" fill="#241e19" stroke="#faf5ea" stroke-width="1" />
+                            <text x="0" y="18" text-anchor="middle" fill="#241e19" font-size="10.5" font-family="EB Garamond, serif" font-weight="600">Godahoppsudden</text>
+                        </g>
+                        <g transform="translate(544, 268)">
+                            <circle r="4.5" fill="#1e3a52" stroke="#faf5ea" stroke-width="1.2" />
+                            <text x="9" y="-4" fill="#1e3a52" font-size="11.5" font-family="EB Garamond, serif" font-weight="700">Indien</text>
+                        </g>
+                        <g transform="translate(712, 338)">
+                            <circle r="4.5" fill="#8c2d25" stroke="#faf5ea" stroke-width="1.2" />
+                            <text x="10" y="-5" fill="#8c2d25" font-size="11.5" font-family="EB Garamond, serif" font-weight="700">Java (Batavia)</text>
+                        </g>
+
+                        <!-- Subtil papperskornighet över hela sjökortet -->
+                        <rect width="1000" height="560" filter="url(#paper-grain)" pointer-events="none" />
+
+                        <!-- Skeppslager -->
+                        <g id="ships-layer"></g>
+                    </svg>
+                </div>
+
+                <!-- Hamnjournal & Börsnotering i Amsterdam -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 flex-1 min-h-[168px]">
+                    <div class="ledger-sheet p-3.5 flex flex-col">
+                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[#241e19] border-b border-[#c9bba5] pb-1.5 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-feather-pointed text-[#8c2d25] text-xs"></i> Hamnjournal
+                        </h3>
+                        <div id="voyage-log" class="flex-1 overflow-y-auto space-y-1.5 text-xs text-[#241e19] pr-1 max-h-40">
+                            <div class="text-[#5c5044] italic">Redarkontoret i Amsterdam är öppet. Deltagare kan ansluta med rumskoden för tilldelning av rollkort.</div>
+                        </div>
+                    </div>
+                    <div class="ledger-sheet p-3.5 flex flex-col">
+                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[#241e19] border-b border-[#c9bba5] pb-1.5 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-[#9a6b2f] text-xs"></i> Börsnotering i Amsterdam
+                        </h3>
+                        <div id="market-rates" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Höger: Lärarens Kontrollpanel -->
+            <aside class="w-full lg:w-[440px] xl:w-[480px] bg-[#faf5ea] border-t-2 lg:border-t-0 lg:border-l-2 border-[#4a3f35] flex flex-col z-10">
+
+                <!-- LÄRARE FAS 1: LOBBY -->
+                <div id="panel-lobby" class="p-4 flex-1 flex flex-col gap-4 overflow-y-auto">
+                    <!-- Elevräknare i liggare-stil -->
+                    <div class="border-y border-[#8a7b68] py-2.5 grid grid-cols-3 divide-x divide-[#c9bba5] text-center bg-[#f3ebd9]/70">
+                        <div class="px-2">
+                            <span class="text-[10px] uppercase tracking-[0.14em] text-[#5c5044] block">Deltagare</span>
+                            <span id="lobby-students-in" class="font-display text-xl font-bold text-[#241e19]">0</span>
+                            <span id="lobby-students-total" class="text-xs text-[#5c5044]">/ 24</span>
+                        </div>
+                        <div class="px-2">
+                            <span class="text-[10px] uppercase tracking-[0.14em] text-[#5c5044] block">I kompani</span>
+                            <span id="lobby-students-grouped" class="font-display text-xl font-bold text-[#2c553b]">0</span>
+                            <span class="text-[10px] text-[#5c5044] block leading-none" id="lobby-students-mingling">0 utan bolag</span>
+                        </div>
+                        <div class="px-2">
+                            <span class="text-[10px] uppercase tracking-[0.14em] text-[#5c5044] block">Anslutna</span>
+                            <span id="lobby-devices-connected" class="font-display text-xl font-bold text-[#1e3a52]">0</span>
+                            <span class="text-[10px] text-[#5c5044] block leading-none">enheter</span>
+                        </div>
+                    </div>
+
+                    <!-- Spelinställningar -->
+                    <div class="grid grid-cols-2 gap-3 pb-3 border-b border-[#d4c7b0]">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-[#5c5044] mb-1">Antal seglatser</label>
+                            <select id="setting-max-rounds" onchange="updateSettings()" class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-2.5 py-1.5 text-xs text-[#241e19] focus:outline-none focus:border-[#1e3a52]">
+                                <option value="2">2 seglatser</option>
+                                <option value="3" selected>3 seglatser (Standard)</option>
+                                <option value="4">4 seglatser</option>
+                                <option value="5">5 seglatser</option>
+                                <option value="6">6 seglatser</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-[#5c5044] mb-1">Kortlek (Antal elever)</label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="setting-deck-size" value="24" min="4" max="40" onchange="rebuildDeckIfUnused()"
+                                       class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-2.5 py-1.5 text-xs text-[#241e19] focus:outline-none focus:border-[#1e3a52]">
+                                <span id="deck-remaining-badge" class="text-[11px] whitespace-nowrap text-[#5c5044] italic">24 kvar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flikar i Lärarlobbyn -->
+                    <div class="flex border-b border-[#8a7b68]">
+                        <button id="tab-lobby-companies" onclick="setLobbyTab('companies')" class="flex-1 py-2 font-display uppercase tracking-wider text-xs font-semibold bg-[#241e19] text-[#faf5ea] transition">
+                            Kompanier (<span id="comp-count">0</span>)
+                        </button>
+                        <button id="tab-lobby-cards" onclick="setLobbyTab('cards')" class="flex-1 py-2 font-display uppercase tracking-wider text-xs font-semibold text-[#5c5044] hover:text-[#241e19] transition">
+                            Rollkort (<span id="cards-count">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- Flik A: Bildade Kompanier -->
+                    <div id="lobby-tab-companies" class="flex-1 flex flex-col gap-2.5 min-h-[200px]">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] uppercase tracking-wider text-[#5c5044]">Registrerade bolag</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="addRandomCompany()" class="text-[11px] bg-[#2c553b] hover:bg-[#21422d] text-[#faf5ea] px-2.5 py-1 font-medium transition">
+                                    + Slumpat kompani
+                                </button>
+                                <button onclick="openManualCompanyModal()" class="text-[11px] bg-[#f3ebd9] hover:bg-[#e6dac1] text-[#241e19] border border-[#8a7b68] px-2 py-1 transition">+ Manuellt</button>
+                                <button onclick="loadDemoCompanies()" class="text-[11px] text-[#8c2d25] hover:underline px-1">4 Demo</button>
+                            </div>
+                        </div>
+                        <div id="lobby-company-list" class="divide-y divide-[#d4c7b0] border-t border-b border-[#d4c7b0] flex-1 overflow-y-auto max-h-[42vh]"></div>
+                    </div>
+
+                    <!-- Flik B: Utdelade Rollkort -->
+                    <div id="lobby-tab-cards" class="hidden flex-1 flex flex-col gap-2 min-h-[200px]">
+                        <p class="text-xs text-[#5c5044] italic">
+                            Översikt över utdelade investerarkoder. Använd soptunnan för att stryka eventuella dubbletter.
+                        </p>
+                        <div id="lobby-cards-list" class="divide-y divide-[#d4c7b0] border-t border-b border-[#d4c7b0] flex-1 overflow-y-auto max-h-[42vh]"></div>
+                    </div>
+
+                    <button id="btn-start-planning" onclick="startPlanningPhase()" disabled
+                            class="w-full bg-[#1e3a52] disabled:bg-[#cfc5b4] disabled:text-[#7c7063] hover:bg-[#162c3f] text-[#faf5ea] font-display uppercase tracking-[0.15em] font-semibold py-3 px-4 text-sm transition mt-auto">
+                        Öppna Hamnen (Seglats 1)
+                    </button>
+                </div>
+
+                <!-- LÄRARE FAS 2: INKÖPSÖVERSIKT -->
+                <div id="panel-planning" class="hidden p-4 flex-1 flex flex-col gap-3.5 overflow-y-auto">
+                    <div class="border-b border-[#c9bba5] pb-2.5">
+                        <h2 class="font-display text-xl font-semibold text-[#241e19]">Utrustning i Hamnen</h2>
+                        <p class="text-xs text-[#5c5044] mt-0.5">
+                            Direktörerna förbereder skepp, besättning och last. Använd pennikonen vid behov av lärarstöd.
+                        </p>
+                    </div>
+
+                    <div id="teacher-planning-list" class="divide-y divide-[#d4c7b0] border-b border-[#d4c7b0] flex-1 overflow-y-auto"></div>
+
+                    <div class="pt-2 space-y-2 mt-auto">
+                        <div id="teacher-ready-summary" class="text-xs text-[#5c5044] text-center uppercase tracking-wider">0 av 0 kompanier klara</div>
+                        <button id="btn-launch-expedition" onclick="launchExpedition()" disabled
+                                class="w-full bg-[#8c2d25] disabled:bg-[#cfc5b4] disabled:text-[#7c7063] hover:bg-[#70221c] text-[#faf5ea] font-display uppercase tracking-[0.16em] font-semibold py-3 px-4 text-sm transition">
+                            Kasta Loss — Avfärd
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LÄRARE FAS 3: SEGLATS PÅGÅR -->
+                <div id="panel-sailing" class="hidden p-5 flex-1 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-[#c9bba5] pb-2">
+                            <h2 class="font-display text-xl font-semibold text-[#241e19]">Expedition pågår</h2>
+                            <span id="sailing-progress-text" class="text-xs font-semibold text-[#1e3a52] border border-[#1e3a52] px-2 py-0.5">0%</span>
+                        </div>
+                        <p class="text-xs text-[#5c5044] italic">
+                            Skeppen löper ut mot Asien. Inträffade händelser pausar sjökortet för gemensam genomgång.
+                        </p>
+                        <div id="sailing-status-list" class="space-y-3"></div>
+                    </div>
+                    <div class="border-t border-[#c9bba5] pt-3 text-xs text-[#5c5044]">
+                        Tangentbord: Tryck <strong>Enter</strong> eller <strong>Mellanslag</strong> för att fortsätta efter en händelse.
+                    </div>
+                </div>
+
+                <!-- LÄRARE FAS 4: BOKSLUT & RESULTAT -->
+                <div id="panel-results" class="hidden p-4 flex-1 flex flex-col gap-3.5 overflow-y-auto">
+                    <div class="border-b border-[#c9bba5] pb-2.5">
+                        <h2 class="font-display text-xl font-semibold text-[#241e19]">Bokslut i Amsterdam</h2>
+                        <p id="round-narrative" class="text-xs text-[#241e19] mt-2 bg-[#f3ebd9] p-3 border-l-2 border-[#8c2d25] leading-relaxed italic"></p>
+                    </div>
+
+                    <div id="results-list" class="divide-y divide-[#d4c7b0] border-b border-[#d4c7b0] flex-1 overflow-y-auto"></div>
+
+                    <div class="space-y-2 pt-2">
+                        <button id="btn-next-round" onclick="prepareNextRound()" class="w-full bg-[#1e3a52] hover:bg-[#162c3f] text-[#faf5ea] font-display uppercase tracking-[0.15em] font-semibold py-3 px-4 text-sm transition">
+                            Nästa Handelsår
+                        </button>
+                        <button id="btn-voc-finale" onclick="showVocFinale()" class="hidden w-full bg-[#8c2d25] hover:bg-[#70221c] text-[#faf5ea] font-display uppercase tracking-[0.15em] font-semibold py-3 px-4 text-sm transition">
+                            Sammanslagning: Bilda VOC (1602)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LÄRARE FAS 5: VOC EPILOG (1602) -->
+                <div id="panel-voc" class="hidden p-5 flex-1 flex flex-col justify-between overflow-y-auto">
+                    <div class="space-y-4">
+                        <div class="text-center p-4 bg-[#f3ebd9] border border-[#8a7b68] outline outline-1 outline-[#c9bba5] -outline-offset-4">
+                            <p class="text-[10px] uppercase tracking-[0.25em] text-[#8c2d25] font-semibold">Den 20 mars 1602</p>
+                            <h2 class="font-display text-2xl font-semibold text-[#241e19] mt-1">Vereenigde Oostindische Compagnie</h2>
+                            <p class="text-xs text-[#5c5044] mt-2 leading-relaxed">
+                                Hård konkurrens drev upp priserna i Asien och sjöfartens risker var omfattande. Generalstaterna förenar nu edra kompanier till världens första börsnoterade aktiebolag med statligt handelsmonopol.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xs uppercase tracking-[0.18em] text-[#5c5044] border-b border-[#c9bba5] pb-1 mb-2">Slutkapital & Ägarandel i VOC</h3>
+                            <div id="final-leaderboard" class="divide-y divide-[#d4c7b0]"></div>
+                        </div>
+                    </div>
+                    <button onclick="openResetConfirm()" class="w-full bg-[#241e19] hover:bg-[#3d332a] text-[#faf5ea] font-display uppercase tracking-widest py-3 px-4 text-xs transition mt-4">
+                        Avsluta & Påbörja nytt spel
+                    </button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         ELEVVY (MOBIL / CHROMEBOOK)
+    ====================================================================== -->
+    <div id="view-student" class="hidden min-h-screen flex flex-col bg-[#f3ebd9]">
+        <!-- Elev Header -->
+        <header class="bg-[#faf5ea] border-b-2 border-[#4a3f35] px-4 py-2.5 flex items-center justify-between sticky top-0 z-20">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-compass text-[#1e3a52] text-lg"></i>
+                <div>
+                    <div class="font-display text-base font-semibold text-[#241e19] leading-tight">Ostindiehandeln</div>
+                    <div id="student-conn-status" class="text-[11px] text-[#2c553b] flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 bg-[#2c553b] inline-block"></span> Rum <span id="student-room-label"></span>
+                    </div>
+                </div>
+            </div>
+            <div id="student-round-badge" class="font-display text-xs uppercase tracking-wider border border-[#8a7b68] bg-[#f3ebd9] px-2.5 py-1 text-[#241e19]">
+                Redarkontor
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-xl w-full mx-auto p-4 flex flex-col gap-4">
+
+            <!-- ELEV STEG 1: DRA ROLLKORT ELLER ÅTERANSLUT -->
+            <div id="stu-panel-draw" class="space-y-4">
+                <div class="engraved-frame p-6 space-y-4">
+                    <div class="text-center space-y-1 border-b border-[#d4c7b0] pb-3">
+                        <i class="fa-solid fa-scroll text-[#8c2d25] text-xl"></i>
+                        <h2 class="font-display text-2xl font-semibold text-[#241e19]">Tilldelning av Rollkort</h2>
+                        <p class="text-xs text-[#5c5044]">
+                            Ange ditt namn för att dra din familjs ställning och likvida medel i Amsterdam. Endast ett kort per deltagare.
+                        </p>
+                    </div>
+                    <div class="space-y-3">
+                        <input type="text" id="stu-input-name" placeholder="För- och efternamn"
+                               class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-3.5 py-2.5 text-sm text-[#241e19] focus:outline-none focus:border-[#1e3a52]">
+                        <button onclick="studentRequestCard()" class="w-full bg-[#8c2d25] hover:bg-[#70221c] text-[#faf5ea] font-display uppercase tracking-[0.15em] font-semibold py-3 px-4 text-sm transition">
+                            Dra rollkort
+                        </button>
+                        <div id="stu-draw-error" class="hidden text-xs text-[#8c2d25] text-center"></div>
+                    </div>
+                </div>
+
+                <!-- Återanslut som Direktör -->
+                <div class="ledger-sheet p-4 space-y-2.5">
+                    <div class="text-xs font-semibold text-[#241e19] flex items-center gap-1.5">
+                        <i class="fa-solid fa-life-ring text-[#1e3a52]"></i> Överta direktörsroll (vid bruten förbindelse)
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="stu-takeover-pin" maxlength="4" placeholder="Kompaniets PIN"
+                               class="flex-1 bg-[#f3ebd9] border border-[#8a7b68] px-3 py-2 text-xs text-[#241e19] focus:outline-none focus:border-[#1e3a52]">
+                        <button onclick="studentTakeoverCompany()" class="bg-[#1e3a52] hover:bg-[#162c3f] text-[#faf5ea] font-display uppercase tracking-wider px-4 py-2 text-xs transition">
+                            Överta
+                        </button>
+                    </div>
+                    <div id="stu-takeover-error" class="hidden text-xs text-[#8c2d25]"></div>
+                </div>
+            </div>
+
+            <!-- ELEV STEG 2: VISA ROLLKORT -->
+            <div id="stu-panel-card" class="hidden space-y-4">
+                <div class="engraved-frame p-6 text-center space-y-3">
+                    <span class="font-display text-[11px] uppercase tracking-[0.22em] text-[#8c2d25] font-semibold">Personligt Rollkort • 1595</span>
+                    <h2 id="stu-card-title" class="font-display text-2xl font-semibold text-[#241e19]">Handelsfamilj</h2>
+                    <div id="stu-card-wealth" class="font-display text-3xl font-bold text-[#2c553b]">0 gulden</div>
+                    <p id="stu-card-desc" class="text-xs text-[#5c5044] italic"></p>
+                    <div class="bg-[#f3ebd9] border border-[#8a7b68] p-3 mt-2">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#5c5044] block">Investerarkod</span>
+                        <span id="stu-card-code" class="font-display text-3xl font-bold tracking-[0.25em] text-[#241e19]">----</span>
+                    </div>
+                    <p class="text-xs text-[#5c5044] pt-1 leading-relaxed">
+                        Förhandla med andra köpmän i rummet. Utse <strong>en direktör</strong> som registrerar bolaget med samtliga delägares investerarkoder.
+                    </p>
+                </div>
+
+                <button onclick="showStudentFormCompany()" class="w-full bg-[#1e3a52] hover:bg-[#162c3f] text-[#faf5ea] font-display uppercase tracking-[0.15em] font-semibold py-3.5 px-4 text-sm transition">
+                    Jag är Direktör — Bilda Kompani
+                </button>
+            </div>
+
+            <!-- ELEV STEG 3: BILDA KOMPANI (DIREKTÖR) -->
+            <div id="stu-panel-create" class="hidden engraved-frame p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-[#c9bba5] pb-2">
+                    <h2 class="font-display text-xl font-semibold text-[#241e19]">Stifta Handelskompani</h2>
+                    <button onclick="showStudentPanel('stu-panel-card')" class="text-xs text-[#5c5044] hover:text-[#241e19] underline">Tillbaka</button>
+                </div>
+
+                <div class="flex items-center gap-3.5">
+                    <div id="stu-emblem-preview" class="w-14 h-14 flex items-center justify-center text-2xl border-2 border-[#241e19] shrink-0"
+                         style="background-color: #8c2d25; color: #f3ebd9;">
+                        <i class="fa-solid fa-anchor"></i>
+                    </div>
+                    <div class="flex-1 space-y-2">
+                        <input type="text" id="stu-comp-name" placeholder="Kompaniets namn (t.ex. Compagnie van Verre)"
+                               class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-3 py-2 text-sm text-[#241e19] focus:outline-none focus:border-[#1e3a52]">
+                        <input type="text" id="stu-comp-director" placeholder="Direktörens namn"
+                               class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-3 py-1.5 text-xs text-[#241e19] focus:outline-none focus:border-[#1e3a52]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-[#5c5044] mb-1">Emblem</label>
+                        <select id="stu-comp-icon" onchange="updateStudentEmblemPreview()" class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-2 py-2 text-xs text-[#241e19]">
+                            <option value="anchor">Ankare</option>
+                            <option value="crown">Krona</option>
+                            <option value="compass">Kompass</option>
+                            <option value="shield">Sköld</option>
+                            <option value="ship">Skepp</option>
+                            <option value="star">Stjärna</option>
+                            <option value="sun">Sol</option>
+                            <option value="gem">Ädelsten</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-[#5c5044] mb-1">Bakgrund</label>
+                        <input type="color" id="stu-comp-bg" value="#8c2d25" oninput="updateStudentEmblemPreview()" class="w-full h-9 bg-[#f3ebd9] border border-[#8a7b68] p-1 cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-[#5c5044] mb-1">Symbolfärg</label>
+                        <input type="color" id="stu-comp-fg" value="#f3ebd9" oninput="updateStudentEmblemPreview()" class="w-full h-9 bg-[#f3ebd9] border border-[#8a7b68] p-1 cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Delägare -->
+                <div class="bg-[#f3ebd9] p-3 border border-[#b5a68f] space-y-2.5">
+                    <label class="block font-display text-xs uppercase tracking-wider font-semibold text-[#241e19]">Delägarnas Investerarkoder</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="stu-add-code-input" maxlength="4" placeholder="4-siffrig kod"
+                               class="flex-1 bg-[#faf5ea] border border-[#8a7b68] px-3 py-2 text-xs text-[#241e19] uppercase">
+                        <button onclick="studentAddCodeToDraft()" class="bg-[#241e19] hover:bg-[#3d332a] text-[#faf5ea] font-display uppercase tracking-wider px-3.5 py-2 text-xs">
+                            Lägg till
+                        </button>
+                    </div>
+                    <div id="stu-draft-codes-list" class="space-y-1"></div>
+                </div>
+
+                <div id="stu-create-error" class="hidden text-xs text-[#8c2d25] bg-[#f8e6e4] border border-[#8c2d25] p-2.5"></div>
+
+                <button onclick="studentSubmitCompany()" class="w-full bg-[#2c553b] hover:bg-[#21422d] text-[#faf5ea] font-display uppercase tracking-[0.15em] font-semibold py-3 px-4 text-sm transition">
+                    Registrera Bolag
+                </button>
+            </div>
+
+            <!-- ELEV STEG 4: VÄNTAR / DELÄGARVY -->
+            <div id="stu-panel-waiting" class="hidden engraved-frame p-6 text-center space-y-3">
+                <div id="stu-wait-icon" class="text-2xl text-[#1e3a52]"><i class="fa-solid fa-anchor"></i></div>
+                <h2 id="stu-wait-title" class="font-display text-2xl font-semibold text-[#241e19]">Bolag registrerat</h2>
+                <p id="stu-wait-msg" class="text-xs text-[#5c5044] leading-relaxed"></p>
+                <div id="stu-wait-extra" class="text-xs text-[#241e19] pt-2"></div>
+            </div>
+
+            <!-- ELEV STEG 5: INKÖPSPANEL (DIREKTÖR) -->
+            <div id="stu-panel-planning" class="hidden space-y-4 pb-6">
+                <div id="stu-plan-header" class="ledger-sheet p-3.5 flex items-center justify-between"></div>
+
+                <!-- Steg A: Skepp -->
+                <div class="ledger-sheet p-3.5 space-y-2.5">
+                    <h3 class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#241e19] border-b border-[#d4c7b0] pb-1">I. Val av Fartyg</h3>
+                    <div id="stu-ship-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Steg B: Besättning -->
+                <div class="ledger-sheet p-3.5 space-y-2.5">
+                    <h3 class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#241e19] border-b border-[#d4c7b0] pb-1">II. Mönstring av Besättning</h3>
+                    <div id="stu-crew-options" class="grid grid-cols-1 gap-1.5"></div>
+                </div>
+
+                <!-- Steg C: Destination & Last -->
+                <div id="stu-step-c-box" class="ledger-sheet p-3.5 space-y-2.5 transition-colors">
+                    <div class="flex items-center justify-between border-b border-[#d4c7b0] pb-1">
+                        <h3 class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#241e19]">III. Handelsrutt & Last</h3>
+                        <span id="stu-cargo-badge" class="text-xs font-semibold text-[#1e3a52]">0 / 0 ton</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="studentSetDest('java')" id="stu-dest-java" class="p-2.5 border text-left transition">
+                            <div class="font-display font-semibold text-sm text-[#8c2d25]">Java (Indonesien)</div>
+                            <div class="text-[11px] text-[#5c5044]">Peppar, Nejlika, Muskot</div>
+                        </button>
+                        <button type="button" onclick="studentSetDest('india')" id="stu-dest-india" class="p-2.5 border text-left transition">
+                            <div class="font-display font-semibold text-sm text-[#1e3a52]">Indien</div>
+                            <div class="text-[11px] text-[#5c5044]">Kanel, Bomull, Siden</div>
+                        </button>
+                    </div>
+                    <div id="stu-goods-list" class="divide-y divide-[#d4c7b0] border-t border-[#d4c7b0]"></div>
+                </div>
+
+                <!-- Summering & Validering -->
+                <div class="engraved-frame p-4 space-y-2.5 sticky bottom-2">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-[#5c5044]">Total utrustningskostnad:</span>
+                        <span id="stu-plan-cost" class="font-semibold text-[#241e19]">0 g</span>
+                    </div>
+                    <div class="flex justify-between text-xs border-b border-[#d4c7b0] pb-2">
+                        <span class="text-[#5c5044]">Kvarstående kassa:</span>
+                        <span id="stu-plan-rem" class="font-semibold text-[#2c553b]">0 g</span>
+                    </div>
+                    <div id="stu-plan-val" class="hidden p-2.5 text-xs space-y-1 border"></div>
+                    <button id="stu-btn-ready" onclick="studentToggleReady()" class="w-full py-3 px-4 font-display uppercase tracking-[0.15em] font-semibold text-sm transition">
+                        Bekräfta & Klar för avfärd
+                    </button>
+                </div>
+            </div>
+
+            <!-- ELEV STEG 6: BOKSLUT / SEGLATSSTATUS -->
+            <div id="stu-panel-status" class="hidden space-y-4">
+                <div id="stu-status-card" class="engraved-frame p-5 space-y-3"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         MODALER (HÄNDELSE-SPLASH, LÄRAR-OVERRIDE, MANUELLT KOMPANI, BEKRÄFTA)
+    ====================================================================== -->
+
+    <!-- 1. Händelse-Splashscreen (Förberedd med bildplats) -->
+    <div id="event-splash-modal" class="hidden fixed inset-0 z-50 bg-[#241e19]/70 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div id="splash-card" class="max-w-lg w-full engraved-frame overflow-hidden">
+            <div id="splash-image-wrap" class="hidden w-full h-44 bg-[#e6dac1] overflow-hidden border-b border-[#8a7b68]">
+                <img id="splash-image" src="" alt="Historisk illustration" class="w-full h-full object-cover"
+                     onerror="document.getElementById('splash-image-wrap').classList.add('hidden')">
+            </div>
+            <div id="splash-header" class="px-6 py-4 flex items-center gap-4 border-b border-[#b5a68f] bg-[#f3ebd9]">
+                <div id="splash-icon" class="w-12 h-12 bg-[#faf5ea] border border-[#4a3f35] flex items-center justify-center text-xl text-[#8c2d25] shrink-0">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+                <div>
+                    <div id="splash-company-row" class="flex items-center gap-2 mb-0.5"></div>
+                    <h2 id="splash-title" class="font-display text-2xl font-semibold text-[#241e19]">Rapport från sjön</h2>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="splash-narrative" class="text-sm sm:text-base text-[#241e19] leading-relaxed"></p>
+                <div id="splash-impact-box" class="p-3.5 border-l-2 border-[#8c2d25] bg-[#f3ebd9]">
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-[#5c5044] block mb-1">Verkan på expeditionen</span>
+                    <div id="splash-impact" class="text-sm font-semibold text-[#241e19]"></div>
+                </div>
+                <button onclick="closeEventSplash()" class="w-full bg-[#241e19] hover:bg-[#3d332a] text-[#faf5ea] font-display uppercase tracking-[0.18em] font-semibold py-3 px-5 text-xs transition flex items-center justify-center gap-2">
+                    <span>Fortsätt seglatsen</span>
+                    <i class="fa-solid fa-angle-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Lärarens Nöd-Override Modal -->
+    <div id="override-modal" class="hidden fixed inset-0 z-40 bg-[#241e19]/65 flex items-center justify-center p-4">
+        <div class="max-w-lg w-full max-h-[90vh] engraved-frame flex flex-col overflow-hidden">
+            <div class="px-5 py-3 bg-[#f3ebd9] border-b border-[#b5a68f] flex items-center justify-between">
+                <h3 id="override-title" class="font-display text-lg font-semibold text-[#241e19]">Redigera expedition</h3>
+                <button onclick="closeOverrideModal()" class="text-[#5c5044] hover:text-[#241e19]"><i class="fa-solid fa-xmark text-base"></i></button>
+            </div>
+            <div id="override-body" class="p-4 overflow-y-auto space-y-3.5 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- 3. Skapa Kompani Manuellt (Lärare) -->
+    <div id="manual-comp-modal" class="hidden fixed inset-0 z-40 bg-[#241e19]/65 flex items-center justify-center p-4">
+        <div class="max-w-md w-full engraved-frame p-5 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-[#c9bba5] pb-2">
+                <h3 class="font-display text-lg font-semibold text-[#241e19]">Registrera Kompani Manuellt</h3>
+                <button onclick="document.getElementById('manual-comp-modal').classList.add('hidden')" class="text-[#5c5044] hover:text-[#241e19]"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="text" id="man-name" placeholder="Kompaniets namn" class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-3 py-2 text-sm text-[#241e19]">
+            <input type="text" id="man-director" placeholder="Direktörens namn" class="w-full bg-[#f3ebd9] border border-[#8a7b68] px-3 py-2 text-sm text-[#241e19]">
+            <div class="grid grid-cols-2 gap-2">
+                <select id="man-wealth" class="bg-[#f3ebd9] border border-[#8a7b68] px-2.5 py-2 text-xs text-[#241e19]">
+                    <option value="200000">200 000 g (Handelseliten)</option>
+                    <option value="175000" selected>175 000 g (Sammanslaget)</option>
+                    <option value="125000">125 000 g</option>
+                    <option value="100000">100 000 g</option>
+                </select>
+                <select id="man-icon" class="bg-[#f3ebd9] border border-[#8a7b68] px-2.5 py-2 text-xs text-[#241e19]">
+                    <option value="anchor">Ankare</option><option value="crown">Krona</option><option value="compass">Kompass</option>
+                    <option value="shield">Sköld</option><option value="ship">Skepp</option><option value="star">Stjärna</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-[10px] uppercase tracking-wider text-[#5c5044]">Bakgrund</label><input type="color" id="man-bg" value="#1e3a52" class="w-full h-8 bg-[#f3ebd9] border border-[#8a7b68]"></div>
+                <div><label class="text-[10px] uppercase tracking-wider text-[#5c5044]">Symbolfärg</label><input type="color" id="man-fg" value="#f3ebd9" class="w-full h-8 bg-[#f3ebd9] border border-[#8a7b68]"></div>
+            </div>
+            <button onclick="addManualCompany()" class="w-full bg-[#241e19] hover:bg-[#3d332a] text-[#faf5ea] font-display uppercase tracking-widest py-2.5 text-xs">Lägg till bolag</button>
+        </div>
+    </div>
+
+    <!-- 4. Bekräfta omstart -->
+    <div id="reset-confirm-modal" class="hidden fixed inset-0 z-50 bg-[#241e19]/65 flex items-center justify-center p-4">
+        <div class="max-w-sm w-full engraved-frame p-5 space-y-4 text-center">
+            <div class="text-2xl text-[#8c2d25]"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3 class="font-display text-xl font-semibold text-[#241e19]">Nollställa klassrummet?</h3>
+            <p class="text-xs text-[#5c5044]">Samtliga kompanier, utdelade rollkort och resultat raderas.</p>
+            <div class="flex gap-2">
+                <button onclick="document.getElementById('reset-confirm-modal').classList.add('hidden')" class="flex-1 bg-[#e6dac1] hover:bg-[#d8cab0] text-[#241e19] border border-[#8a7b68] py-2 text-xs font-display uppercase tracking-wider">Avbryt</button>
+                <button onclick="confirmResetGame()" class="flex-1 bg-[#8c2d25] hover:bg-[#70221c] text-[#faf5ea] py-2 text-xs font-display uppercase tracking-wider">Nollställ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diskret notis -->
+    <div id="mini-toast" class="hidden fixed bottom-4 right-4 z-50 bg-[#241e19] text-[#faf5ea] border border-[#9a6b2f] px-4 py-2.5 text-xs shadow-lg"></div>
+
+    <script>
+        /* =========================================================================
+           1. KONFIGURATION & HISTORISKA BILDPLATSER
+        ========================================================================= */
+
+        const TEACHER_PIN = '1602';
+
+        // Förberedda bildplatser för historiska kopparstick / målningar
+        const EVENT_IMAGES = {
+            pirates: '',
+            storm: '',
+            battle: '',
+            mutiny: '',
+            scurvy: '',
+            wind: '',
+            sunk: ''
+        };
+
+        const SHIPS = {
+            fluyt: {
+                id: 'fluyt', name: 'Fluyt', cost: 50000, capacity: 200, upkeepPer100t: 10000,
+                speed: 0.85, combat: 1, icon: 'fa-ship',
+                image: '',
+                desc: 'Fraktfartyg (200 t). Låg driftkostnad, sårbar vid angrepp.'
+            },
+            jaktskepp: {
+                id: 'jaktskepp', name: 'Jaktskepp', cost: 75000, capacity: 100, upkeepPer100t: 10000,
+                speed: 1.35, combat: 3, icon: 'fa-sailboat',
+                image: '',
+                desc: 'Snabbseglare (100 t). Undkommer lättare kapare.'
+            },
+            galeon: {
+                id: 'galeon', name: 'Handelsgaleon', cost: 100000, capacity: 300, upkeepPer100t: 20000,
+                speed: 1.0, combat: 4, icon: 'fa-shield-halved',
+                image: '',
+                desc: 'Bestyckat (300 t). Dubbelt underhåll, gott självförsvar.'
+            },
+            ostindie: {
+                id: 'ostindie', name: 'Ostindiefarare', cost: 180000, capacity: 600, upkeepPer100t: 30000,
+                speed: 0.9, combat: 6, icon: 'fa-chess-rook',
+                image: '',
+                desc: 'Tungt bestyckad (600 t). Tredubbelt underhåll, störst lastrum.'
+            }
+        };
+
+        const CREWS = {
+            convicts: { id: 'convicts', name: 'Straffångar & Tvångsrekryterade', cost: 0, riskMod: 0.25, combatMod: -1, desc: 'Ingen extra hyra. Förhöjd risk för myteri och förlisning.' },
+            standard: { id: 'standard', name: 'Ordinarie sjömän', cost: 10000, riskMod: 0.0, combatMod: 0, desc: 'Pålitligt manskap under normala sjöförhållanden.' },
+            veterans: { id: 'veterans', name: 'Erfarna specialister', cost: 25000, riskMod: -0.20, combatMod: 2, desc: 'Hög hyra. Stark sjömanskap vid stormar och strid.' }
+        };
+
+        const GOODS = {
+            peppar:  { id: 'peppar',  name: 'Peppar',       dest: 'java',  costPer100t: 50000 },
+            nejlika: { id: 'nejlika', name: 'Nejlika',      dest: 'java',  costPer100t: 75000 },
+            muskot:  { id: 'muskot',  name: 'Muskotnöt',    dest: 'java',  costPer100t: 100000 },
+            kanel:   { id: 'kanel',   name: 'Kanel',        dest: 'india', costPer100t: 150000 },
+            bomull:  { id: 'bomull',  name: 'Bomullstyger', dest: 'india', costPer100t: 250000 },
+            siden:   { id: 'siden',   name: 'Sidentyger',   dest: 'india', costPer100t: 1000000 }
+        };
+
+        const SYMBOLS = {
+            anchor:  { label: 'Ankare',   fa: 'fa-anchor',       svgPath: 'M 0,-6 A 1.8,1.8 0 1,1 0,-2.4 A 1.8,1.8 0 1,1 0,-6 M 0,-2.4 L 0,6 M -3.5,-1 L 3.5,-1 M -5.5,2.5 C -4.5,6.5 4.5,6.5 5.5,2.5' },
+            crown:   { label: 'Krona',    fa: 'fa-crown',        svgPath: 'M -6,4 L -7,-3 L -3,0 L 0,-5 L 3,0 L 7,-3 L 6,4 Z' },
+            compass: { label: 'Kompass',  fa: 'fa-compass',      svgPath: 'M 0,-6.5 L 2,-2 L 6.5,0 L 2,2 L 0,6.5 L -2,2 L -6.5,0 L -2,-2 Z' },
+            shield:  { label: 'Sköld',    fa: 'fa-shield-halved',svgPath: 'M 0,-6.5 L 5.5,-4 L 5,1 C 4.5,4.5 0,6.8 0,6.8 C 0,6.8 -4.5,4.5 -5,1 L -5.5,-4 Z' },
+            ship:    { label: 'Skepp',    fa: 'fa-sailboat',     svgPath: 'M -6,3 L 6,3 L 4,6 L -4,6 Z M -0.5,2 L -0.5,-6 L 5,1 Z M -1.5,2 L -1.5,-4 L -5,1 Z' },
+            star:    { label: 'Stjärna',  fa: 'fa-star',         svgPath: 'M 0,-6.5 L 1.8,-2 L 6.5,-2 L 2.8,1 L 4.2,5.8 L 0,3 L -4.2,5.8 L -2.8,1 L -6.5,-2 L -1.8,-2 Z' },
+            sun:     { label: 'Sol',      fa: 'fa-sun',          svgPath: 'M 0,-3.5 A 3.5,3.5 0 1,1 0,3.5 A 3.5,3.5 0 1,1 0,-3.5 M 0,-6.5 L 0,-5 M 0,5 L 0,6.5 M -6.5,0 L -5,0 M 5,0 L 6.5,0' },
+            gem:     { label: 'Ädelsten', fa: 'fa-gem',          svgPath: 'M -4,-5 L 4,-5 L 6.5,-1 L 0,6.5 L -6.5,-1 Z' }
+        };
+
+        const ROUND_EVENTS = {
+            1: {
+                year: 1595,
+                narrative: "Handelshuset de Graeffs skepp förliser med sin stora last muskot och nejlika på hemväg från Java. Bristen driver upp börspriserna i Amsterdam.",
+                rates: { peppar: 2.0, muskot: 4.0, nejlika: 4.0, kanel: 3.0, bomull: 3.0, siden: 3.0 }
+            },
+            2: {
+                year: 1598,
+                narrative: "Kapare och sjörövare härjade längs Java-rutten vilket höll kryddpriserna uppe. Samtidigt pressade kinesiska tyger ned priset på indisk bomull och siden.",
+                rates: { peppar: 4.0, muskot: 4.0, nejlika: 4.0, kanel: 2.0, bomull: 1.5, siden: 1.5 }
+            },
+            3: {
+                year: 1601,
+                narrative: "Ett stort utbud av kryddor från Java sänker priserna. Efterapningar av kinesiska tyger får dock Europas elit att söka äkta indiskt siden till varje pris.",
+                rates: { peppar: 2.0, muskot: 2.0, nejlika: 2.0, kanel: 4.0, bomull: 4.0, siden: 8.0 }
+            }
+        };
+
+        const ROLE_TYPES = [
+            { title: 'Handelseliten', wealth: 200000, desc: 'Endast ett fåtal familjer i Nederländerna besitter en förmögenhet i denna storleksklass.' },
+            { title: 'Rik handelsfamilj', wealth: 100000, desc: 'Flera generationers framgångsrik handel har byggt ett betydande kapital.' },
+            { title: 'Välbärgad handelsfamilj', wealth: 75000, desc: 'Goda likvida medel i Amsterdam, men kompanjoner krävs för ostindiefart.' },
+            { title: 'Nyrik handelsfamilj', wealth: 50000, desc: 'Nyligen etablerad i långväga handel med målet att växa.' }
+        ];
+
+        /* =========================================================================
+           2. GLOBAL STATE
+        ========================================================================= */
+        const STORAGE_KEY_HOST = 'ostindie_host_state_v2';
+        const STORAGE_KEY_STU  = 'ostindie_stu_session_v2';
+
+        let appMode = null;
+        let peer = null;
+        let hostConns = {};
+        let stuConn = null;
+
+        let state = {
+            roomCode: '',
+            phase: 'lobby',
+            round: 1,
+            maxRounds: 3,
+            deckSize: 24,
+            deck: [],
+            issuedCards: [],
+            companies: [],
+            currentRates: { peppar: 2.0, nejlika: 3.0, muskot: 3.5, kanel: 2.5, bomull: 2.5, siden: 3.5 },
+            isPaused: false,
+            eventQueue: [],
+            animationFrameId: null
+        };
+
+        let stu = {
+            roomCode: '',
+            card: null,
+            companyId: null,
+            isDirector: false,
+            companyData: null,
+            draftCodes: [],
+            phase: 'lobby',
+            round: 1,
+            maxRounds: 3,
+            roundNarrative: '',
+            vocLeaderboard: []
+        };
+
+        let overrideCompanyId = null;
+
+        /* =========================================================================
+           3. HJÄLPFUNKTIONER
+        ========================================================================= */
+        function formatGold(num) {
+            return Math.round(num).toLocaleString('sv-SE') + ' g';
+        }
+
+        function rand4Digits() {
+            return String(Math.floor(1000 + Math.random() * 9000));
+        }
+
+        function showMiniToast(msg) {
+            const el = document.getElementById('mini-toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function renderBadgeHTML(comp, sizeClass = 'w-8 h-8 text-sm') {
+            const sym = SYMBOLS[comp.iconId] || SYMBOLS.anchor;
+            return `<div class="${sizeClass} flex items-center justify-center shrink-0 border border-[#241e19]"
+                         style="background-color: ${comp.bgColor}; color: ${comp.fgColor};">
+                        <i class="fa-solid ${sym.fa}"></i>
+                    </div>`;
+        }
+
+        function generateDeck(size) {
+            const deck = [];
+            const nElite = Math.max(1, Math.round(size * 0.12));
+            const nRich  = Math.max(1, Math.round(size * 0.22));
+            const nWell  = Math.max(1, Math.round(size * 0.30));
+            const nNew   = Math.max(1, size - nElite - nRich - nWell);
+
+            for (let i = 0; i < nElite; i++) deck.push({ ...ROLE_TYPES[0] });
+            for (let i = 0; i < nRich;  i++) deck.push({ ...ROLE_TYPES[1] });
+            for (let i = 0; i < nWell;  i++) deck.push({ ...ROLE_TYPES[2] });
+            for (let i = 0; i < nNew;   i++) deck.push({ ...ROLE_TYPES[3] });
+
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            return deck;
+        }
+
+        function saveHostState() {
+            if (appMode !== 'teacher') return;
+            try {
+                const toSave = {
+                    roomCode: state.roomCode,
+                    phase: state.phase === 'sailing' ? 'planning' : state.phase,
+                    round: state.round,
+                    maxRounds: state.maxRounds,
+                    deckSize: state.deckSize,
+                    deck: state.deck,
+                    issuedCards: state.issuedCards,
+                    companies: state.companies,
+                    currentRates: state.currentRates
+                };
+                localStorage.setItem(STORAGE_KEY_HOST, JSON.stringify(toSave));
+            } catch (e) {}
+        }
+
+        function calculatePlanCosts(comp) {
+            const ship = SHIPS[comp.plan.shipId];
+            const crew = CREWS[comp.plan.crewId];
+            const needToBuyShip = comp.ownedShip !== comp.plan.shipId;
+            const shipCost = needToBuyShip ? ship.cost : 0;
+
+            let totalTons = 0;
+            let cargoCost = 0;
+            Object.entries(comp.plan.cargo).forEach(([gId, tons]) => {
+                if (tons > 0 && GOODS[gId].dest === comp.plan.destination) {
+                    totalTons += tons;
+                    cargoCost += (tons / 100) * GOODS[gId].costPer100t;
+                }
+            });
+
+            const effectiveTonsForUpkeep = Math.max(100, totalTons);
+            const upkeepCost = (effectiveTonsForUpkeep / 100) * ship.upkeepPer100t;
+            const crewCost = crew.cost;
+            const totalCost = shipCost + upkeepCost + crewCost + cargoCost;
+
+            return {
+                shipCost, upkeepCost, crewCost, cargoCost,
+                totalCost, totalTons,
+                remainingGold: comp.cash - totalCost,
+                needToBuyShip
+            };
+        }
+
+        /* =========================================================================
+           4. START & PEERJS NÄTVERK
+        ========================================================================= */
+        function toggleTeacherLoginBox() {
+            const box = document.getElementById('teacher-login-box');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('input-teacher-pin').focus();
+            }
+        }
+
+        function verifyTeacherPin() {
+            const entered = document.getElementById('input-teacher-pin').value.trim();
+            const errEl = document.getElementById('teacher-pin-error');
+            if (entered !== TEACHER_PIN) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+            document.getElementById('teacher-pin-step').classList.add('hidden');
+            document.getElementById('teacher-actions-step').classList.remove('hidden');
+        }
+
+        function startAsTeacher(resume) {
+            appMode = 'teacher';
+            document.getElementById('view-start').classList.add('hidden');
+            document.getElementById('view-teacher').classList.remove('hidden');
+
+            if (resume) {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_HOST));
+                    if (saved && saved.roomCode) {
+                        Object.assign(state, saved);
+                        state.isPaused = false;
+                        state.eventQueue = [];
+                    }
+                } catch (e) {}
+            } else {
+                state.roomCode = rand4Digits();
+                state.phase = 'lobby';
+                state.round = 1;
+                state.maxRounds = 3;
+                state.deckSize = 24;
+                state.deck = generateDeck(24);
+                state.issuedCards = [];
+                state.companies = [];
+                saveHostState();
+            }
+
+            document.getElementById('ui-room-code').textContent = state.roomCode;
+            document.getElementById('setting-max-rounds').value = state.maxRounds;
+            document.getElementById('setting-deck-size').value = state.deckSize;
+
+            initHostPeer();
+            syncTeacherUI();
+        }
+
+        function initHostPeer() {
+            const badge = document.getElementById('host-net-badge');
+            try {
+                if (peer) peer.destroy();
+                peer = new Peer('ostindie-v2-' + state.roomCode);
+
+                peer.on('open', () => {
+                    badge.innerHTML = `<span class="w-2 h-2 bg-[#2c553b] inline-block"></span> Förbindelse öppen (PeerJS)`;
+                    badge.className = 'inline-flex items-center gap-1.5 text-[#2c553b]';
+                });
+
+                peer.on('connection', (conn) => {
+                    hostConns[conn.peer] = conn;
+                    renderLobby();
+                    conn.on('data', (msg) => handleHostMessage(conn, msg));
+                    conn.on('close', () => { delete hostConns[conn.peer]; renderLobby(); });
+                });
+
+                peer.on('error', () => {
+                    badge.innerHTML = `<span class="w-2 h-2 bg-[#9a6b2f] inline-block"></span> Lokalt läge`;
+                    badge.className = 'inline-flex items-center gap-1.5 text-[#9a6b2f]';
+                });
+            } catch (e) {
+                badge.textContent = 'Lokalt läge';
+            }
+        }
+
+        function copyRoomCode() {
+            const tmp = document.createElement('input');
+            tmp.value = state.roomCode;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showMiniToast('Rumskod ' + state.roomCode + ' kopierad.');
+        }
+
+        function copyStudentLink() {
+            const baseUrl = window.location.href.split('?')[0];
+            const link = `${baseUrl}?rum=${state.roomCode}`;
+            const tmp = document.createElement('input');
+            tmp.value = link;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showMiniToast('Elevlänk för rum ' + state.roomCode + ' kopierad.');
+        }
+
+        function broadcastToStudents() {
+            const roundInfo = ROUND_EVENTS[state.round] || { narrative: '' };
+            const totalVocCapital = state.companies.reduce((s, c) => s + c.cash, 0) || 1;
+            const vocLeaderboard = [...state.companies]
+                .sort((a, b) => b.cash - a.cash)
+                .map(c => ({ id: c.id, name: c.name, cash: c.cash, pct: ((c.cash / totalVocCapital) * 100).toFixed(1) }));
+
+            Object.values(hostConns).forEach(conn => {
+                if (conn.open) {
+                    conn.send({
+                        type: 'SYNC',
+                        phase: state.phase,
+                        round: state.round,
+                        maxRounds: state.maxRounds,
+                        companies: state.companies,
+                        issuedCards: state.issuedCards,
+                        roundNarrative: roundInfo.narrative || '',
+                        vocLeaderboard
+                    });
+                }
+            });
+            saveHostState();
+        }
+
+        function handleHostMessage(conn, msg) {
+            if (!msg || !msg.type) return;
+
+            if (msg.type === 'HELLO') {
+                broadcastToStudents();
+            }
+            else if (msg.type === 'DRAW_CARD') {
+                const cleanName = (msg.name || '').trim();
+                if (!cleanName) {
+                    conn.send({ type: 'DRAW_RESULT', ok: false, error: 'Ange namn före tilldelning.' });
+                    return;
+                }
+                const existing = state.issuedCards.find(c => c.name.toLowerCase() === cleanName.toLowerCase());
+                if (existing) {
+                    conn.send({ type: 'DRAW_RESULT', ok: true, card: existing });
+                    return;
+                }
+                if (state.deck.length === 0) {
+                    state.deck.push({ ...ROLE_TYPES[3] });
+                }
+                const drawn = state.deck.pop();
+                let code = rand4Digits();
+                while (state.issuedCards.some(c => c.code === code)) code = rand4Digits();
+
+                const cardObj = {
+                    code, name: cleanName,
+                    title: drawn.title, wealth: drawn.wealth, desc: drawn.desc,
+                    usedByCompanyId: null
+                };
+                state.issuedCards.push(cardObj);
+                conn.send({ type: 'DRAW_RESULT', ok: true, card: cardObj });
+                renderLobby();
+                broadcastToStudents();
+            }
+            else if (msg.type === 'VALIDATE_CODE') {
+                const code = String(msg.code || '').trim();
+                const card = state.issuedCards.find(c => c.code === code);
+                if (!card) {
+                    conn.send({ type: 'CODE_VALIDATED', ok: false, error: 'Koden ' + code + ' saknas i liggaren.' });
+                } else if (card.usedByCompanyId) {
+                    conn.send({ type: 'CODE_VALIDATED', ok: false, error: 'Koden ' + code + ' är redan bunden till ett annat bolag.' });
+                } else {
+                    conn.send({ type: 'CODE_VALIDATED', ok: true, card });
+                }
+            }
+            else if (msg.type === 'CREATE_COMPANY') {
+                const { name, director, bgColor, fgColor, iconId, codes } = msg;
+                if (!name || !director || !codes || codes.length === 0) {
+                    conn.send({ type: 'CREATE_RESULT', ok: false, error: 'Ange bolagsnamn, direktör samt minst en investerarkod.' });
+                    return;
+                }
+                const uniqueCodes = [...new Set(codes)];
+                const matchedCards = [];
+                for (const code of uniqueCodes) {
+                    const card = state.issuedCards.find(c => c.code === code);
+                    if (!card) {
+                        conn.send({ type: 'CREATE_RESULT', ok: false, error: `Investerarkod ${code} saknas.` });
+                        return;
+                    }
+                    if (card.usedByCompanyId) {
+                        conn.send({ type: 'CREATE_RESULT', ok: false, error: `Investerarkod ${code} (${card.name}) är redan använd.` });
+                        return;
+                    }
+                    matchedCards.push(card);
+                }
+
+                const totalWealth = matchedCards.reduce((sum, c) => sum + c.wealth, 0);
+                const compId = 'comp_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+                let pin = rand4Digits();
+                while (state.companies.some(c => c.pin === pin)) pin = rand4Digits();
+
+                const shareholders = matchedCards.map(c => ({
+                    name: c.name,
+                    code: c.code,
+                    initialWealth: c.wealth,
+                    sharePct: Math.round((c.wealth / totalWealth) * 100)
+                }));
+
+                matchedCards.forEach(c => { c.usedByCompanyId = compId; });
+
+                const newComp = {
+                    id: compId,
+                    name: name.trim(),
+                    director: director.trim(),
+                    pin,
+                    bgColor, fgColor, iconId,
+                    cash: totalWealth,
+                    ownedShip: null,
+                    shareholders,
+                    plan: { shipId: 'fluyt', crewId: 'standard', destination: 'java', cargo: {}, ready: false },
+                    voyage: null,
+                    lastResult: null
+                };
+                state.companies.push(newComp);
+                addLog(`<strong>${newComp.name}</strong> inskrivet i handelsregistret av direktör ${newComp.director} (${formatGold(totalWealth)}).`, 'info');
+                conn.send({ type: 'CREATE_RESULT', ok: true, company: newComp });
+                renderLobby();
+                broadcastToStudents();
+            }
+            else if (msg.type === 'TAKEOVER_COMPANY') {
+                const pin = String(msg.pin || '').trim();
+                const comp = state.companies.find(c => c.pin === pin);
+                if (!comp) {
+                    conn.send({ type: 'TAKEOVER_RESULT', ok: false, error: 'Inget bolag motsvarar PIN ' + pin + '.' });
+                } else {
+                    conn.send({ type: 'TAKEOVER_RESULT', ok: true, company: comp });
+                    broadcastToStudents();
+                }
+            }
+            else if (msg.type === 'UPDATE_PLAN') {
+                if (state.phase !== 'planning') return;
+                const comp = state.companies.find(c => c.id === msg.companyId);
+                if (!comp) return;
+                comp.plan = msg.plan;
+                renderTeacherPlanning();
+                broadcastToStudents();
+            }
+        }
+
+        /* =========================================================================
+           5. LÄRARENS LOBBY & INSTÄLLNINGAR
+        ========================================================================= */
+        function updateSettings() {
+            state.maxRounds = parseInt(document.getElementById('setting-max-rounds').value, 10) || 3;
+            updateHeaderStats();
+            broadcastToStudents();
+        }
+
+        function rebuildDeckIfUnused() {
+            const newSize = Math.max(4, Math.min(40, parseInt(document.getElementById('setting-deck-size').value, 10) || 24));
+            state.deckSize = newSize;
+            const remainingNeeded = Math.max(0, newSize - state.issuedCards.length);
+            state.deck = generateDeck(remainingNeeded);
+            renderLobby();
+            saveHostState();
+        }
+
+        function setLobbyTab(tab) {
+            const isComp = tab === 'companies';
+            document.getElementById('lobby-tab-companies').classList.toggle('hidden', !isComp);
+            document.getElementById('lobby-tab-cards').classList.toggle('hidden', isComp);
+            document.getElementById('tab-lobby-companies').className = `flex-1 py-2 font-display uppercase tracking-wider text-xs font-semibold transition ${isComp ? 'bg-[#241e19] text-[#faf5ea]' : 'text-[#5c5044] hover:text-[#241e19]'}`;
+            document.getElementById('tab-lobby-cards').className = `flex-1 py-2 font-display uppercase tracking-wider text-xs font-semibold transition ${!isComp ? 'bg-[#241e19] text-[#faf5ea]' : 'text-[#5c5044] hover:text-[#241e19]'}`;
+        }
+
+        function openManualCompanyModal() {
+            document.getElementById('manual-comp-modal').classList.remove('hidden');
+        }
+
+        function addManualCompany() {
+            const name = document.getElementById('man-name').value.trim() || `Kompani ${state.companies.length + 1}`;
+            const director = document.getElementById('man-director').value.trim() || 'Lärarstyrd';
+            const cash = parseInt(document.getElementById('man-wealth').value, 10);
+            const iconId = document.getElementById('man-icon').value;
+            const bgColor = document.getElementById('man-bg').value;
+            const fgColor = document.getElementById('man-fg').value;
+
+            state.companies.push({
+                id: 'comp_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+                name, director, pin: rand4Digits(),
+                bgColor, fgColor, iconId, cash,
+                ownedShip: null,
+                shareholders: [{ name: director, code: 'MAN', initialWealth: cash, sharePct: 100 }],
+                plan: { shipId: 'fluyt', crewId: 'standard', destination: 'java', cargo: {}, ready: false },
+                voyage: null, lastResult: null
+            });
+            document.getElementById('man-name').value = '';
+            document.getElementById('man-director').value = '';
+            document.getElementById('manual-comp-modal').classList.add('hidden');
+            renderLobby();
+            broadcastToStudents();
+        }
+
+        function loadDemoCompanies() {
+            state.companies = [
+                { id: 'c1', name: 'Compagnie van Verre', director: 'Willem', pin: '1111', cash: 200000, bgColor: '#8c2d25', fgColor: '#f3ebd9', iconId: 'anchor', ownedShip: null, shareholders: [{name:'Willem', sharePct:60}, {name:'Anna', sharePct:40}], plan: { shipId: 'fluyt', crewId: 'standard', destination: 'java', cargo: { peppar: 100, nejlika: 100 }, ready: false } },
+                { id: 'c2', name: 'De Gouden Leeuw', director: 'Astrid', pin: '2222', cash: 250000, bgColor: '#9a6b2f', fgColor: '#faf5ea', iconId: 'crown', ownedShip: null, shareholders: [{name:'Astrid', sharePct:50}, {name:'Erik', sharePct:50}], plan: { shipId: 'galeon', crewId: 'veterans', destination: 'java', cargo: { peppar: 100 }, ready: false } },
+                { id: 'c3', name: 'Hoorns Sjöfart', director: 'Lukas', pin: '3333', cash: 225000, bgColor: '#1e3a52', fgColor: '#faf5ea', iconId: 'compass', ownedShip: null, shareholders: [{name:'Lukas', sharePct:100}], plan: { shipId: 'jaktskepp', crewId: 'standard', destination: 'india', cargo: { kanel: 100 }, ready: false } },
+                { id: 'c4', name: 'Zeelands Rederi', director: 'Maja', pin: '4444', cash: 325000, bgColor: '#2c553b', fgColor: '#f3ebd9', iconId: 'shield', ownedShip: null, shareholders: [{name:'Maja', sharePct:55}, {name:'Noah', sharePct:45}], plan: { shipId: 'fluyt', crewId: 'convicts', destination: 'india', cargo: { bomull: 100 }, ready: false } }
+            ];
+            addLog('Fyra exempelbolag inskrivna för provsegling.', 'info');
+            renderLobby();
+            broadcastToStudents();
+        }
+
+        function addRandomCompany() {
+            const compNames = [
+                'Compagnie van Verre', 'De Gouden Leeuw', 'Amsterdams Handelsgille',
+                'Brabantse Compagnie', 'Batavia Rederi', 'Enkhuizens Flotta',
+                'Rotterdams Kryddbolag', 'Hoorns Sjöfart', 'Zeelands Sjöfarare',
+                'Delfts Handelshus', 'Nordstjärnan', 'Kapstadens Rederi'
+            ];
+            const studentNames = [
+                'Willem', 'Astrid', 'Lukas', 'Maja', 'Cornelis', 'Freja',
+                'Hendrik', 'Elsa', 'Pieter', 'Linnea', 'Jan', 'Klara',
+                'Oskar', 'Sanna', 'Bram', 'Alva', 'Nils', 'Tove'
+            ];
+            const palettes = [
+                { bg: '#8c2d25', fg: '#f3ebd9' }, { bg: '#1e3a52', fg: '#faf5ea' },
+                { bg: '#2c553b', fg: '#f3ebd9' }, { bg: '#9a6b2f', fg: '#faf5ea' },
+                { bg: '#4a3556', fg: '#f3ebd9' }, { bg: '#6e323c', fg: '#faf5ea' },
+                { bg: '#274c52', fg: '#f3ebd9' }, { bg: '#3b352e', fg: '#e6dac1' }
+            ];
+
+            const usedNames = new Set(state.companies.map(c => c.name));
+            const availableNames = compNames.filter(n => !usedNames.has(n));
+            const name = availableNames.length
+                ? availableNames[Math.floor(Math.random() * availableNames.length)]
+                : `Handelskompani Nr ${state.companies.length + 1}`;
+
+            const memberCount = 2 + Math.floor(Math.random() * 3);
+            const compId = 'comp_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+            const matchedCards = [];
+
+            for (let i = 0; i < memberCount; i++) {
+                if (state.deck.length === 0) {
+                    state.deck.push({ ...ROLE_TYPES[Math.floor(Math.random() * ROLE_TYPES.length)] });
+                }
+                const drawn = state.deck.pop();
+                let code = rand4Digits();
+                while (state.issuedCards.some(c => c.code === code)) code = rand4Digits();
+                const sName = studentNames[Math.floor(Math.random() * studentNames.length)];
+
+                const cardObj = {
+                    code, name: sName,
+                    title: drawn.title, wealth: drawn.wealth, desc: drawn.desc,
+                    usedByCompanyId: compId
+                };
+                state.issuedCards.push(cardObj);
+                matchedCards.push(cardObj);
+            }
+
+            const totalWealth = matchedCards.reduce((sum, c) => sum + c.wealth, 0);
+            const shareholders = matchedCards.map(c => ({
+                name: c.name,
+                code: c.code,
+                initialWealth: c.wealth,
+                sharePct: Math.round((c.wealth / totalWealth) * 100)
+            }));
+
+            const palette = palettes[state.companies.length % palettes.length];
+            const iconKeys = Object.keys(SYMBOLS);
+            const iconId = iconKeys[Math.floor(Math.random() * iconKeys.length)];
+            let pin = rand4Digits();
+            while (state.companies.some(c => c.pin === pin)) pin = rand4Digits();
+
+            const newComp = {
+                id: compId,
+                name,
+                director: matchedCards[0].name,
+                pin,
+                bgColor: palette.bg,
+                fgColor: palette.fg,
+                iconId,
+                cash: totalWealth,
+                ownedShip: null,
+                isRandomBot: true,
+                shareholders,
+                plan: { shipId: 'fluyt', crewId: 'standard', destination: 'java', cargo: {}, ready: false },
+                voyage: null,
+                lastResult: null
+            };
+
+            generateValidRandomPlan(newComp);
+            state.companies.push(newComp);
+            const shipName = SHIPS[newComp.plan.shipId].name;
+            const destName = newComp.plan.destination === 'java' ? 'Java' : 'Indien';
+            addLog(`<strong>${newComp.name}</strong> (${memberCount} delägare, ${formatGold(totalWealth)}) utrustat med ${shipName} mot ${destName}.`, 'info');
+            renderLobby();
+            broadcastToStudents();
+        }
+
+        function generateValidRandomPlan(comp) {
+            if (comp.cash < 60000 && !comp.ownedShip) {
+                comp.cash += 100000;
+                addLog(`Wisselbank i Amsterdam beviljade nödkredit (+100 000 g) till <strong>${comp.name}</strong>.`, 'info');
+            }
+
+            const allShips = Object.values(SHIPS);
+            const affordableShips = allShips.filter(s => {
+                const shipCost = comp.ownedShip === s.id ? 0 : s.cost;
+                return (shipCost + s.upkeepPer100t + 50000) <= comp.cash;
+            });
+
+            let chosenShip;
+            if (comp.ownedShip && affordableShips.some(s => s.id === comp.ownedShip) && Math.random() < 0.65) {
+                chosenShip = SHIPS[comp.ownedShip];
+            } else if (affordableShips.length > 0) {
+                chosenShip = affordableShips[Math.floor(Math.random() * affordableShips.length)];
+            } else {
+                chosenShip = comp.ownedShip ? SHIPS[comp.ownedShip] : SHIPS.fluyt;
+            }
+
+            const shipCost = comp.ownedShip === chosenShip.id ? 0 : chosenShip.cost;
+
+            const affordableCrews = Object.values(CREWS).filter(cr =>
+                (shipCost + chosenShip.upkeepPer100t + cr.cost + 50000) <= comp.cash
+            );
+            const chosenCrew = affordableCrews.length > 0
+                ? affordableCrews[Math.floor(Math.random() * affordableCrews.length)]
+                : CREWS.convicts;
+
+            const canAffordIndia = (shipCost + chosenShip.upkeepPer100t + chosenCrew.cost + GOODS.kanel.costPer100t) <= comp.cash;
+            const dest = (canAffordIndia && Math.random() < 0.45) ? 'india' : 'java';
+
+            const destGoods = Object.values(GOODS).filter(g => g.dest === dest);
+            const cargo = {};
+            let totalTons = 0;
+            let cargoCost = 0;
+            const maxSteps = chosenShip.capacity / 100;
+            const desiredSteps = 1 + Math.floor(Math.random() * maxSteps);
+
+            for (let step = 0; step < desiredSteps; step++) {
+                const nextTons = totalTons + 100;
+                const nextUpkeep = (nextTons / 100) * chosenShip.upkeepPer100t;
+                const remainingForGoods = comp.cash - (shipCost + chosenCrew.cost + nextUpkeep + cargoCost);
+                const buyableGoods = destGoods.filter(g => g.costPer100t <= remainingForGoods);
+                if (buyableGoods.length === 0) break;
+
+                const pick = buyableGoods[Math.floor(Math.random() * buyableGoods.length)];
+                cargo[pick.id] = (cargo[pick.id] || 0) + 100;
+                cargoCost += pick.costPer100t;
+                totalTons = nextTons;
+            }
+
+            if (totalTons === 0) {
+                comp.plan = { shipId: chosenShip.id, crewId: 'convicts', destination: 'java', cargo: { peppar: 100 }, ready: false };
+            } else {
+                comp.plan = { shipId: chosenShip.id, crewId: chosenCrew.id, destination: dest, cargo, ready: true };
+            }
+
+            const check = calculatePlanCosts(comp);
+            comp.plan.ready = (check.remainingGold >= 0 && check.totalTons > 0);
+        }
+
+        function removeCompany(compId) {
+            state.companies = state.companies.filter(c => c.id !== compId);
+            state.issuedCards.forEach(card => {
+                if (card.usedByCompanyId === compId) card.usedByCompanyId = null;
+            });
+            renderLobby();
+            broadcastToStudents();
+        }
+
+        function revokeCard(code) {
+            const idx = state.issuedCards.findIndex(c => c.code === code);
+            if (idx === -1) return;
+            const removed = state.issuedCards[idx];
+            if (removed.usedByCompanyId) return;
+            state.issuedCards.splice(idx, 1);
+            state.deck.push({ title: removed.title, wealth: removed.wealth, desc: removed.desc });
+            renderLobby();
+            broadcastToStudents();
+        }
+
+        function renderLobby() {
+            document.getElementById('comp-count').textContent = state.companies.length;
+            document.getElementById('cards-count').textContent = state.issuedCards.length;
+            document.getElementById('deck-remaining-badge').textContent = `${state.deck.length} kvar`;
+            document.getElementById('btn-start-planning').disabled = state.companies.length === 0;
+
+            const totalStudentsIn = state.issuedCards.length;
+            const groupedStudents = state.issuedCards.filter(c => c.usedByCompanyId).length;
+            const minglingStudents = Math.max(0, totalStudentsIn - groupedStudents);
+            const connectedDevices = Object.keys(hostConns).length;
+
+            const elIn = document.getElementById('lobby-students-in');
+            if (elIn) {
+                elIn.textContent = totalStudentsIn;
+                document.getElementById('lobby-students-total').textContent = `/ ${state.deckSize}`;
+                document.getElementById('lobby-students-grouped').textContent = groupedStudents;
+                document.getElementById('lobby-students-mingling').textContent = `${minglingStudents} utan bolag`;
+                document.getElementById('lobby-devices-connected').textContent = connectedDevices;
+            }
+
+            const compList = document.getElementById('lobby-company-list');
+            if (state.companies.length === 0) {
+                compList.innerHTML = `<div class="text-xs text-[#5c5044] italic text-center py-6">Inga bolag inskrivna ännu.</div>`;
+            } else {
+                compList.innerHTML = state.companies.map(c => {
+                    const memberCount = (c.shareholders || []).length;
+                    const membersSummary = (c.shareholders || []).map(s => `${s.name} (${s.sharePct}%)`).join(', ');
+                    return `
+                        <div class="py-2.5 px-1 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                ${renderBadgeHTML(c, 'w-8 h-8 text-sm')}
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-display font-semibold text-base text-[#241e19] truncate">${c.name}</span>
+                                        <span class="text-[11px] text-[#5c5044] shrink-0">(${memberCount} delägare)</span>
+                                        ${c.isRandomBot ? `<span class="text-[9px] uppercase tracking-wider border border-[#1e3a52] text-[#1e3a52] px-1 shrink-0">Auto</span>` : ''}
+                                    </div>
+                                    <div class="text-xs text-[#2c553b] font-semibold">
+                                        ${formatGold(c.cash)} <span class="text-[#5c5044] font-normal">• Dir. ${c.director} • PIN ${c.pin}</span>
+                                    </div>
+                                    <div class="text-[11px] text-[#5c5044] italic truncate" title="${membersSummary}">${membersSummary}</div>
+                                </div>
+                            </div>
+                            <button onclick="removeCompany('${c.id}')" title="Stryk bolag" class="text-[#968776] hover:text-[#8c2d25] p-1.5 shrink-0">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const cardsList = document.getElementById('lobby-cards-list');
+            if (state.issuedCards.length === 0) {
+                cardsList.innerHTML = `<div class="text-xs text-[#5c5044] italic text-center py-6">Inga rollkort utdelade ännu.</div>`;
+            } else {
+                cardsList.innerHTML = state.issuedCards.map(card => `
+                    <div class="flex items-center justify-between py-2 px-1 text-xs">
+                        <div>
+                            <span class="font-semibold text-[#241e19]">${card.name}</span>
+                            <span class="text-[#5c5044] italic ml-1">— ${card.title}</span>
+                            <div class="text-[11px] text-[#2c553b] font-semibold">${formatGold(card.wealth)} <span class="text-[#5c5044] font-normal">• Kod ${card.code}</span></div>
+                        </div>
+                        ${card.usedByCompanyId
+                            ? `<span class="text-[10px] uppercase tracking-wider text-[#2c553b] font-semibold">I bolag</span>`
+                            : `<button onclick="revokeCard('${card.code}')" title="Stryk dubblett" class="text-[#968776] hover:text-[#8c2d25] p-1.5"><i class="fa-solid fa-trash"></i></button>`
+                        }
+                    </div>
+                `).join('');
+            }
+        }
+
+        /* =========================================================================
+           6. LÄRARENS INKÖPSFAS & NÖD-OVERRIDE
+        ========================================================================= */
+        function startPlanningPhase() {
+            state.phase = 'planning';
+            state.companies.forEach(c => {
+                if (c.isRandomBot) {
+                    generateValidRandomPlan(c);
+                } else {
+                    if (c.ownedShip) c.plan.shipId = c.ownedShip;
+                    c.plan.ready = false;
+                }
+            });
+            syncTeacherUI();
+            broadcastToStudents();
+        }
+
+        function renderTeacherPlanning() {
+            const list = document.getElementById('teacher-planning-list');
+            const readyCount = state.companies.filter(c => c.plan.ready).length;
+
+            list.innerHTML = state.companies.map(c => {
+                const memberCount = (c.shareholders || []).length;
+                return `
+                <div class="py-3 px-1.5 flex items-center justify-between gap-2 ${c.plan.ready ? 'bg-[#e6efe9]/60' : ''}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        ${renderBadgeHTML(c, 'w-8 h-8 text-sm')}
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-display font-semibold text-base text-[#241e19] truncate">${c.name}</span>
+                                <span class="text-[11px] text-[#5c5044] shrink-0">(${memberCount})</span>
+                            </div>
+                            <div class="text-xs text-[#5c5044]">
+                                Dir. ${c.director} • Kassa: <span class="text-[#2c553b] font-semibold">${formatGold(c.cash)}</span>
+                                ${c.ownedShip ? `• ${SHIPS[c.ownedShip].name}` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[11px] uppercase tracking-wider font-semibold px-2 py-0.5 border ${c.plan.ready ? 'border-[#2c553b] text-[#2c553b] bg-[#faf5ea]' : 'border-[#b5a68f] text-[#5c5044]'}">
+                            ${c.plan.ready ? 'Klar' : 'Utrustar'}
+                        </span>
+                        <button onclick="openOverrideModal('${c.id}')" title="Redigera åt bolaget"
+                                class="p-1.5 text-[#1e3a52] hover:bg-[#e6dac1] border border-[#b5a68f] text-xs">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            document.getElementById('teacher-ready-summary').textContent = `${readyCount} av ${state.companies.length} bolag klara för avfärd`;
+            document.getElementById('btn-launch-expedition').disabled = (state.companies.length === 0 || readyCount < state.companies.length);
+        }
+
+        function openOverrideModal(compId) {
+            overrideCompanyId = compId;
+            document.getElementById('override-modal').classList.remove('hidden');
+            renderOverrideModal();
+        }
+
+        function closeOverrideModal() {
+            overrideCompanyId = null;
+            document.getElementById('override-modal').classList.add('hidden');
+        }
+
+        function renderOverrideModal() {
+            const c = state.companies.find(x => x.id === overrideCompanyId);
+            if (!c) return;
+            const costs = calculatePlanCosts(c);
+            const ship = SHIPS[c.plan.shipId];
+            document.getElementById('override-title').textContent = `${c.name} (${formatGold(c.cash)})`;
+
+            const errors = [];
+            if (costs.remainingGold < 0) errors.push(`Över budget med ${formatGold(Math.abs(costs.remainingGold))}.`);
+            if (costs.totalTons === 0) errors.push('Ingen last vald (minst 100 ton).');
+            const isValid = errors.length === 0;
+
+            document.getElementById('override-body').innerHTML = `
+                <div class="flex justify-between items-center bg-[#f3ebd9] p-2.5 border border-[#b5a68f] text-xs">
+                    <span class="text-[#5c5044]">Provsegling:</span>
+                    <button onclick="overrideAutoFill()" class="bg-[#1e3a52] hover:bg-[#162c3f] text-[#faf5ea] px-2.5 py-1 text-[11px] font-display uppercase tracking-wider">
+                        Slumpa giltig utrustning
+                    </button>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-display text-xs uppercase tracking-wider text-[#241e19] font-semibold">I. Fartyg</label>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        ${Object.values(SHIPS).map(s => `
+                            <button onclick="overrideSetShip('${s.id}')" class="p-2 border text-left text-xs ${c.plan.shipId === s.id ? 'bg-[#e6dac1] border-[#241e19] font-semibold' : 'bg-[#faf5ea] border-[#c9bba5] text-[#5c5044]'}">
+                                <div>${s.name}</div>
+                                <div class="text-[10px] font-normal">${c.ownedShip === s.id ? 'I ägo (0 g)' : formatGold(s.cost)} • ${s.capacity} t</div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-display text-xs uppercase tracking-wider text-[#241e19] font-semibold">II. Besättning</label>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        ${Object.values(CREWS).map(cr => `
+                            <button onclick="overrideSetCrew('${cr.id}')" class="p-2 border text-left text-[11px] ${c.plan.crewId === cr.id ? 'bg-[#e6dac1] border-[#241e19] font-semibold' : 'bg-[#faf5ea] border-[#c9bba5] text-[#5c5044]'}">
+                                <div class="truncate">${cr.name.split(' ')[0]}</div>
+                                <div class="text-[10px] font-normal">${formatGold(cr.cost)}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-display uppercase tracking-wider text-[#241e19] font-semibold">III. Rutt & Last</span>
+                        <span class="text-[#1e3a52] font-semibold">${costs.totalTons} / ${ship.capacity} ton</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="overrideSetDest('java')" class="p-2 border text-xs font-display uppercase tracking-wider ${c.plan.destination === 'java' ? 'bg-[#8c2d25] text-[#faf5ea] border-[#8c2d25]' : 'bg-[#faf5ea] border-[#c9bba5] text-[#5c5044]'}">Java</button>
+                        <button onclick="overrideSetDest('india')" class="p-2 border text-xs font-display uppercase tracking-wider ${c.plan.destination === 'india' ? 'bg-[#1e3a52] text-[#faf5ea] border-[#1e3a52]' : 'bg-[#faf5ea] border-[#c9bba5] text-[#5c5044]'}">Indien</button>
+                    </div>
+                    <div class="divide-y divide-[#d4c7b0] border-t border-b border-[#d4c7b0]">
+                        ${Object.values(GOODS).filter(g => g.dest === c.plan.destination).map(g => {
+                            const t = c.plan.cargo[g.id] || 0;
+                            return `
+                                <div class="flex items-center justify-between py-2 text-xs">
+                                    <span>${g.name} <span class="text-[#5c5044]">(${formatGold(g.costPer100t)})</span></span>
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="overrideAdjustCargo('${g.id}', -100)" class="w-7 h-7 border border-[#8a7b68] bg-[#f3ebd9] font-bold">-</button>
+                                        <span class="w-10 text-center font-semibold">${t} t</span>
+                                        <button onclick="overrideAdjustCargo('${g.id}', 100)" class="w-7 h-7 border border-[#8a7b68] bg-[#f3ebd9] font-bold">+</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                <div class="bg-[#f3ebd9] p-3 border border-[#b5a68f] space-y-2 text-xs">
+                    <div class="flex justify-between"><span>Kostnad:</span><span class="font-semibold">${formatGold(costs.totalCost)}</span></div>
+                    <div class="flex justify-between"><span>Kvarstående kassa:</span><span class="font-semibold ${costs.remainingGold < 0 ? 'text-[#8c2d25]' : 'text-[#2c553b]'}">${formatGold(costs.remainingGold)}</span></div>
+                    ${!isValid ? `<div class="text-[#8c2d25] border-l-2 border-[#8c2d25] pl-2">${errors.join(' ')}</div>` : ''}
+                    <button onclick="overrideToggleReady()" ${!isValid && !c.plan.ready ? 'disabled' : ''}
+                            class="w-full py-2.5 font-display uppercase tracking-wider font-semibold ${c.plan.ready ? 'bg-[#e6dac1] text-[#241e19] border border-[#241e19]' : (isValid ? 'bg-[#2c553b] hover:bg-[#21422d] text-[#faf5ea]' : 'bg-[#cfc5b4] text-[#7c7063] cursor-not-allowed')}">
+                        ${c.plan.ready ? 'Klar — Klicka för att låsa upp' : 'Spara & Markera Klar'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function overrideAutoFill() {
+            const c = state.companies.find(x => x.id === overrideCompanyId);
+            if (!c) return;
+            generateValidRandomPlan(c);
+            renderOverrideModal(); renderTeacherPlanning(); broadcastToStudents();
+        }
+        function overrideSetShip(id) {
+            const c = state.companies.find(x => x.id === overrideCompanyId);
+            c.plan.shipId = id; c.plan.cargo = {}; c.plan.ready = false;
+            renderOverrideModal(); renderTeacherPlanning(); broadcastToStudents();
+        }
+        function overrideSetCrew(id) {
+            const c = state.companies.find(x => x.id === overrideCompanyId);
+            c.plan.crewId = id; c.plan.ready = false;
+            renderOverrideModal(); renderTeacherPlanning(); broadcastToStudents();
+        }
+        function overrideSetDest(d) {
+            const c = state.companies.find(x => x.id === overrideCompanyId);
+            c.plan.destination = d; c.plan.cargo = {}; c.plan.ready = false;
+            renderOverrideModal(); renderTeacherPlanning(); broadcastToStudents();
+        }
+        function overrideAdjustCargo(gId, delta) {
+            const c = state.companies.find(x => x.id === overrideCompanyId);
+            const ship = SHIPS[c.plan.shipId];
+            const curTotal = Object.values(c.plan.cargo).reduce((a, b) => a + b, 0);
+            const cur = c.plan.cargo[gId] || 0;
+            if (delta > 0 && curTotal + delta > ship.capacity) return;
+            if (delta < 0 && cur + delta < 0) return;
+            c.plan.cargo[gId] = cur + delta; c.plan.ready = false;
+            renderOverrideModal(); renderTeacherPlanning(); broadcastToStudents();
+        }
+        function overrideToggleReady() {
+            const c = state.companies.find(x => x.id === overrideCompanyId);
+            const costs = calculatePlanCosts(c);
+            if (!c.plan.ready && (costs.remainingGold < 0 || costs.totalTons === 0)) return;
+            c.plan.ready = !c.plan.ready;
+            renderOverrideModal(); renderTeacherPlanning(); broadcastToStudents();
+            if (c.plan.ready) closeOverrideModal();
+        }
+
+        /* =========================================================================
+           7. SEGLATSSIMULERING, SJÖKORT & HÄNDELSE-SPLASHSCREEN
+        ========================================================================= */
+        let lastFrameTime = 0;
+
+        function launchExpedition() {
+            state.phase = 'sailing';
+            state.isPaused = false;
+            state.eventQueue = [];
+            const shipsLayer = document.getElementById('ships-layer');
+            shipsLayer.innerHTML = '';
+
+            addLog(`<strong>Seglats ${state.round} — Avfärd.</strong> Flottan löper ut från Amsterdam.`, 'header');
+
+            state.companies.forEach((c, idx) => {
+                const costs = calculatePlanCosts(c);
+                const ship = SHIPS[c.plan.shipId];
+                c.cash -= costs.totalCost;
+                c.ownedShip = c.plan.shipId;
+
+                const pathEl = document.getElementById(c.plan.destination === 'java' ? 'path-java' : 'path-india');
+                const pathLen = pathEl.getTotalLength();
+
+                c.voyage = {
+                    progress: 0,
+                    speed: ship.speed * 0.085,
+                    sunk: false,
+                    finished: false,
+                    cargoMultiplier: 1.0,
+                    cargoSnapshot: { ...c.plan.cargo },
+                    pathEl,
+                    pathLen,
+                    triggersDone: [false, false, false],
+                    eventsLog: [],
+                    offsetY: (idx - (state.companies.length - 1) / 2) * 5
+                };
+
+                // Medallion-markör i bläck & sigillstil
+                const sym = SYMBOLS[c.iconId] || SYMBOLS.anchor;
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.setAttribute('id', 'ship-marker-' + c.id);
+                g.setAttribute('class', 'ship-marker');
+                g.innerHTML = `
+                    <circle r="11" fill="${c.bgColor}" stroke="#241e19" stroke-width="1.6" />
+                    <circle r="9.2" fill="none" stroke="${c.fgColor}" stroke-width="0.5" opacity="0.65" />
+                    <path d="${sym.svgPath}" fill="none" stroke="${c.fgColor}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                `;
+                shipsLayer.appendChild(g);
+            });
+
+            syncTeacherUI();
+            broadcastToStudents();
+
+            lastFrameTime = performance.now();
+            if (state.animationFrameId) cancelAnimationFrame(state.animationFrameId);
+            state.animationFrameId = requestAnimationFrame(animateSailing);
+        }
+
+        function animateSailing(now) {
+            const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+            lastFrameTime = now;
+
+            if (!state.isPaused && state.phase === 'sailing') {
+                let allDone = true;
+                let sumProgress = 0;
+
+                state.companies.forEach(c => {
+                    const v = c.voyage;
+                    if (!v) return;
+                    if (!v.finished && !v.sunk) {
+                        allDone = false;
+                        v.progress = Math.min(1, v.progress + v.speed * dt);
+
+                        const zones = [0.25, 0.50, 0.75];
+                        zones.forEach((z, zIdx) => {
+                            if (!v.triggersDone[zIdx] && v.progress >= z && !v.sunk) {
+                                v.triggersDone[zIdx] = true;
+                                triggerVoyageEvent(c, zIdx);
+                            }
+                        });
+
+                        if (v.progress >= 1 && !v.sunk) {
+                            v.finished = true;
+                            addLog(`<strong>${c.name}</strong> har anlöpt Amsterdam med behållen last.`, 'good');
+                        }
+                    }
+
+                    const pt = v.pathEl.getPointAtLength(v.progress * v.pathLen);
+                    const marker = document.getElementById('ship-marker-' + c.id);
+                    if (marker) {
+                        marker.setAttribute('transform', `translate(${pt.x}, ${pt.y + v.offsetY})`);
+                        if (v.sunk) marker.setAttribute('opacity', '0.3');
+                    }
+
+                    sumProgress += (v.sunk || v.finished) ? 1 : v.progress;
+                });
+
+                const pct = state.companies.length ? Math.round((sumProgress / state.companies.length) * 100) : 100;
+                document.getElementById('sailing-progress-text').textContent = pct + '%';
+                renderSailingStatus();
+
+                if (allDone && state.eventQueue.length === 0 && !state.isPaused) {
+                    finishVoyageAndCalculateResults();
+                    return;
+                }
+            }
+
+            if (state.phase === 'sailing') {
+                state.animationFrameId = requestAnimationFrame(animateSailing);
+            }
+        }
+
+        function triggerVoyageEvent(comp, zoneIdx) {
+            const ship = SHIPS[comp.plan.shipId];
+            const crew = CREWS[comp.plan.crewId];
+            const v = comp.voyage;
+
+            // Runda 2: Piraträder i Sundasundet mot obeväpnade Fluyt
+            if (state.round === 2 && zoneIdx === 2 && comp.plan.destination === 'java' && comp.plan.shipId === 'fluyt') {
+                v.sunk = true;
+                comp.ownedShip = null;
+                const msg = `Sjörövare i Sundasundet uppbringar er långsamma Fluyt. Både fartyg och last går förlorade.`;
+                v.eventsLog.push(msg);
+                addLog(`<strong>${comp.name}:</strong> ${msg}`, 'bad');
+                queueEventSplash(comp, 'fa-skull-crossbones', 'Kapning i Sundasundet', msg, 'Totalförlust av fartyg och last.', 'bad', 'pirates');
+                return;
+            }
+
+            const eventChance = 0.40 + crew.riskMod;
+            if (Math.random() > eventChance) return;
+
+            const roll = Math.random();
+            if (zoneIdx === 0) {
+                if (roll < 0.55) {
+                    const defense = ship.combat + crew.combatMod;
+                    if (defense >= 3) {
+                        const msg = `Engelska kapare söker borda fartyget i Engelska kanalen, men bestyckning och manskap avvisar anfallet.`;
+                        v.eventsLog.push(msg);
+                        addLog(`<strong>${comp.name}:</strong> Kapare avvisade i Engelska kanalen.`, 'good');
+                        queueEventSplash(comp, 'fa-shield-halved', 'Kapare i Engelska kanalen', msg, 'Inga förluster — expeditionen fortsätter oskadd.', 'good', 'battle');
+                    } else {
+                        v.cargoMultiplier *= 0.7;
+                        const msg = `Kapare hinner ikapp ert svagt bestyckade fartyg och beslagtar delar av last och proviant.`;
+                        v.eventsLog.push(msg);
+                        addLog(`<strong>${comp.name}:</strong> Plundrat av kapare (-30% lastvärde).`, 'warn');
+                        queueEventSplash(comp, 'fa-anchor', 'Plundring till sjöss', msg, 'Lastens försäljningsvärde minskar med 30%.', 'warn', 'pirates');
+                    }
+                } else {
+                    v.speed *= 1.25;
+                    const msg = `Stadiga nordostpassader utanför Kanarieöarna förkortar överfarten söderut.`;
+                    v.eventsLog.push(msg);
+                    addLog(`<strong>${comp.name}:</strong> Gynnsam passadvind på Atlanten.`, 'good');
+                    queueEventSplash(comp, 'fa-wind', 'Gynnsamma Passadvindar', msg, 'Ökad hastighet längs rutten mot Godahoppsudden.', 'good', 'wind');
+                }
+            } else if (zoneIdx === 1) {
+                if (comp.plan.crewId === 'convicts' && roll < 0.45) {
+                    v.cargoMultiplier *= 0.65;
+                    const msg = `Myteri bryter ut bland de tvångsrekryterade vid Godahoppsudden. Ordningen återställs, men lastrummet skadas svårt.`;
+                    v.eventsLog.push(msg);
+                    addLog(`<strong>${comp.name}:</strong> Myteri ombord (-35% last).`, 'bad');
+                    queueEventSplash(comp, 'fa-fire', 'Myteri vid Godahoppsudden', msg, '35% av lasten förloras under oroligheterna.', 'bad', 'mutiny');
+                } else if (roll < 0.75) {
+                    if (comp.plan.crewId === 'veterans') {
+                        const msg = `Svår storm rasar vid Godahoppsudden, men er erfarna besättning håller skutan på rätt köl.`;
+                        v.eventsLog.push(msg);
+                        addLog(`<strong>${comp.name}:</strong> Storm bemästrad vid Godahoppsudden.`, 'good');
+                        queueEventSplash(comp, 'fa-cloud-bolt', 'Storm vid Godahoppsudden', msg, 'Besättningen räddar både fartyg och last.', 'good', 'storm');
+                    } else if (roll < 0.14) {
+                        v.sunk = true;
+                        comp.ownedShip = null;
+                        const msg = `Fartyget slås sönder mot klipporna i svår sjögång vid Godahoppsudden. Hela expeditionen går förlorad.`;
+                        v.eventsLog.push(msg);
+                        addLog(`<strong>${comp.name}:</strong> Förlist vid Godahoppsudden.`, 'bad');
+                        queueEventSplash(comp, 'fa-water', 'Skeppsbrott vid Godahoppsudden', msg, 'Totalförlust av fartyg och last.', 'bad', 'sunk');
+                    } else {
+                        v.cargoMultiplier *= 0.75;
+                        const msg = `Hård sjö vid Godahoppsudden skadar skrovet och havsvatten tränger in i lastrummet.`;
+                        v.eventsLog.push(msg);
+                        addLog(`<strong>${comp.name}:</strong> Vattenskadad last vid Godahoppsudden (-25%).`, 'warn');
+                        queueEventSplash(comp, 'fa-cloud-rain', 'Stormskador vid Kap', msg, '25% av lasten förstörs av havsvatten.', 'warn', 'storm');
+                    }
+                }
+            } else {
+                if (roll < 0.5) {
+                    v.cargoMultiplier *= 0.85;
+                    const msg = `Skörbjugg försvagar manskapet under överfarten över Indiska oceanen, vilket försenar lastning och skötsel.`;
+                    v.eventsLog.push(msg);
+                    addLog(`<strong>${comp.name}:</strong> Skörbjugg ombord (-15% last).`, 'warn');
+                    queueEventSplash(comp, 'fa-kit-medical', 'Skörbjugg ombord', msg, '15% minskat lastvärde till följd av sjukdom.', 'warn', 'scurvy');
+                } else {
+                    const msg = `Fördelaktiga avtal med lokala handelsmän i hamnen säkrar varor av högsta kvalitet.`;
+                    v.cargoMultiplier *= 1.15;
+                    v.eventsLog.push(msg);
+                    addLog(`<strong>${comp.name}:</strong> Gynnsam upphandling i Asien (+15% värde).`, 'good');
+                    queueEventSplash(comp, 'fa-coins', 'Fördelaktig Upphandling', msg, '+15% på lastens försäljningsvärde i Amsterdam.', 'good', 'wind');
+                }
+            }
+        }
+
+        function queueEventSplash(comp, faIcon, title, narrative, impact, severity, imageKey) {
+            state.eventQueue.push({ comp, faIcon, title, narrative, impact, severity, imageKey });
+            broadcastToStudents();
+            if (!state.isPaused) {
+                showNextEventSplash();
+            }
+        }
+
+        function showNextEventSplash() {
+            if (state.eventQueue.length === 0) {
+                state.isPaused = false;
+                document.getElementById('event-splash-modal').classList.add('hidden');
+                return;
+            }
+            state.isPaused = true;
+            const ev = state.eventQueue.shift();
+
+            const iconColors = { bad: 'text-[#8c2d25] border-[#8c2d25]', warn: 'text-[#9a6b2f] border-[#9a6b2f]', good: 'text-[#2c553b] border-[#2c553b]' };
+            const impactBorders = { bad: 'border-[#8c2d25]', warn: 'border-[#9a6b2f]', good: 'border-[#2c553b]' };
+
+            const imgUrl = EVENT_IMAGES[ev.imageKey] || '';
+            const imgWrap = document.getElementById('splash-image-wrap');
+            if (imgUrl) {
+                document.getElementById('splash-image').src = imgUrl;
+                imgWrap.classList.remove('hidden');
+            } else {
+                imgWrap.classList.add('hidden');
+            }
+
+            const iconEl = document.getElementById('splash-icon');
+            iconEl.className = `w-12 h-12 bg-[#faf5ea] border flex items-center justify-center text-xl shrink-0 ${iconColors[ev.severity] || 'text-[#241e19] border-[#4a3f35]'}`;
+            iconEl.innerHTML = `<i class="fa-solid ${ev.faIcon}"></i>`;
+
+            document.getElementById('splash-impact-box').className = `p-3.5 border-l-2 bg-[#f3ebd9] ${impactBorders[ev.severity] || 'border-[#4a3f35]'}`;
+            document.getElementById('splash-company-row').innerHTML = `${renderBadgeHTML(ev.comp, 'w-5 h-5 text-[10px]')} <span class="text-xs font-display uppercase tracking-widest text-[#5c5044]">${ev.comp.name}</span>`;
+            document.getElementById('splash-title').textContent = ev.title;
+            document.getElementById('splash-narrative').textContent = ev.narrative;
+            document.getElementById('splash-impact').textContent = ev.impact;
+
+            document.getElementById('event-splash-modal').classList.remove('hidden');
+        }
+
+        function closeEventSplash() {
+            if (state.eventQueue.length > 0) {
+                showNextEventSplash();
+            } else {
+                state.isPaused = false;
+                document.getElementById('event-splash-modal').classList.add('hidden');
+                lastFrameTime = performance.now();
+            }
+        }
+
+        function renderSailingStatus() {
+            const el = document.getElementById('sailing-status-list');
+            el.innerHTML = state.companies.map(c => {
+                const v = c.voyage || { progress: 0, sunk: false, finished: false };
+                const pct = Math.round(v.progress * 100);
+                const statusBadge = v.sunk
+                    ? `<span class="text-[11px] uppercase tracking-wider font-semibold text-[#8c2d25]">Förlist</span>`
+                    : (v.finished ? `<span class="text-[11px] uppercase tracking-wider font-semibold text-[#2c553b]">I hamn</span>` : `<span class="text-xs text-[#5c5044]">${pct}%</span>`);
+                return `
+                    <div class="space-y-1.5 border-b border-[#d4c7b0] pb-2.5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                ${renderBadgeHTML(c, 'w-6 h-6 text-xs')}
+                                <span class="font-display font-semibold text-sm text-[#241e19]">${c.name}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <div class="w-full h-1.5 bg-[#e6dac1] overflow-hidden">
+                            <div class="h-full transition-all duration-150 ${v.sunk ? 'bg-[#8c2d25]' : (v.finished ? 'bg-[#2c553b]' : 'bg-[#1e3a52]')}" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================================
+           8. BOKSLUT, NÖDKREDIT & VOC-FINAL
+        ========================================================================= */
+        function getRoundMarketInfo(roundNum) {
+            if (ROUND_EVENTS[roundNum]) return ROUND_EVENTS[roundNum];
+            const randRate = (min, max) => Number((min + Math.random() * (max - min)).toFixed(1));
+            return {
+                year: 1594 + roundNum,
+                narrative: `Handelsåret ${1594 + roundNum}: Nya flottor anlöper Europas hamnar och skapar kraftiga prissvängningar på börsen i Amsterdam.`,
+                rates: {
+                    peppar: randRate(1.5, 4.0), nejlika: randRate(1.5, 4.5), muskot: randRate(2.0, 4.5),
+                    kanel: randRate(2.0, 4.5), bomull: randRate(1.5, 4.5), siden: randRate(2.0, 7.0)
+                }
+            };
+        }
+
+        function finishVoyageAndCalculateResults() {
+            state.phase = 'results';
+            const roundInfo = getRoundMarketInfo(state.round);
+            state.currentRates = roundInfo.rates;
+
+            state.companies.forEach(c => {
+                const v = c.voyage;
+                let grossRevenue = 0;
+                if (!v.sunk) {
+                    Object.entries(v.cargoSnapshot).forEach(([gId, tons]) => {
+                        if (tons > 0) {
+                            const buyCost = (tons / 100) * GOODS[gId].costPer100t;
+                            grossRevenue += buyCost * (roundInfo.rates[gId] || 2.0) * v.cargoMultiplier;
+                        }
+                    });
+                }
+                c.cash += Math.round(grossRevenue);
+                c.lastResult = {
+                    sunk: v.sunk,
+                    grossRevenue: Math.round(grossRevenue),
+                    cargoMultiplier: v.cargoMultiplier,
+                    eventsLog: v.eventsLog
+                };
+            });
+
+            document.getElementById('round-narrative').textContent = roundInfo.narrative;
+            syncTeacherUI();
+            broadcastToStudents();
+        }
+
+        function grantEmergencyLoan(compId) {
+            const c = state.companies.find(x => x.id === compId);
+            if (!c) return;
+            c.cash += 100000;
+            addLog(`Wisselbank i Amsterdam beviljade nödkredit om 100 000 g till <strong>${c.name}</strong>.`, 'info');
+            renderResults();
+            broadcastToStudents();
+        }
+
+        function renderResults() {
+            const sorted = [...state.companies].sort((a, b) => b.cash - a.cash);
+            document.getElementById('results-list').innerHTML = sorted.map((c, idx) => {
+                const r = c.lastResult || { sunk: false, grossRevenue: 0 };
+                const needsLoan = c.cash < 60000 && !c.ownedShip;
+                return `
+                    <div class="py-3 px-1 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-display text-sm text-[#5c5044] w-5">${idx + 1}.</span>
+                                ${renderBadgeHTML(c, 'w-7 h-7 text-xs')}
+                                <div>
+                                    <div class="font-display font-semibold text-base text-[#241e19]">${c.name}</div>
+                                    <div class="text-[11px] text-[#5c5044]">Dir. ${c.director}</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-bold text-[#2c553b]">${formatGold(c.cash)}</div>
+                                <div class="text-[11px] ${r.sunk ? 'text-[#8c2d25]' : 'text-[#5c5044]'}">
+                                    ${r.sunk ? 'Fartyg & last förlorade' : `Intäkt: +${formatGold(r.grossRevenue)}`}
+                                </div>
+                            </div>
+                        </div>
+                        ${needsLoan ? `
+                            <button onclick="grantEmergencyLoan('${c.id}')" class="w-full bg-[#f3ebd9] hover:bg-[#e6dac1] text-[#1e3a52] border border-[#1e3a52] py-1.5 text-xs font-display uppercase tracking-wider transition">
+                                Bevilja nödkredit från Wisselbank (+100 000 g)
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const isFinal = state.round >= state.maxRounds;
+            document.getElementById('btn-next-round').classList.toggle('hidden', isFinal);
+            document.getElementById('btn-voc-finale').classList.toggle('hidden', !isFinal);
+        }
+
+        function prepareNextRound() {
+            state.round += 1;
+            state.phase = 'planning';
+            state.companies.forEach(c => {
+                if (c.isRandomBot) {
+                    generateValidRandomPlan(c);
+                } else {
+                    c.plan.ready = false;
+                    c.plan.cargo = {};
+                    if (c.ownedShip) c.plan.shipId = c.ownedShip;
+                    else c.plan.shipId = 'fluyt';
+                }
+            });
+            document.getElementById('ships-layer').innerHTML = '';
+            syncTeacherUI();
+            broadcastToStudents();
+        }
+
+        function showVocFinale() {
+            state.phase = 'voc';
+            const totalCapital = state.companies.reduce((sum, c) => sum + c.cash, 0) || 1;
+            const sorted = [...state.companies].sort((a, b) => b.cash - a.cash);
+
+            document.getElementById('final-leaderboard').innerHTML = sorted.map((c, i) => {
+                const share = ((c.cash / totalCapital) * 100).toFixed(1);
+                return `
+                    <div class="flex items-center justify-between py-2.5 px-1">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-display font-bold text-[#8c2d25] w-5">${i + 1}.</span>
+                            ${renderBadgeHTML(c, 'w-8 h-8 text-sm')}
+                            <div>
+                                <div class="font-display font-semibold text-base text-[#241e19]">${c.name}</div>
+                                <div class="text-xs text-[#5c5044]">Ägarandel i VOC: <strong class="text-[#241e19]">${share}%</strong></div>
+                            </div>
+                        </div>
+                        <div class="font-bold text-[#2c553b] text-sm">${formatGold(c.cash)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            syncTeacherUI();
+            broadcastToStudents();
+        }
+
+        function syncTeacherUI() {
+            updateHeaderStats();
+            renderMarketRates();
+            ['panel-lobby', 'panel-planning', 'panel-sailing', 'panel-results', 'panel-voc'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            if (state.phase === 'lobby') { document.getElementById('panel-lobby').classList.remove('hidden'); renderLobby(); }
+            if (state.phase === 'planning') { document.getElementById('panel-planning').classList.remove('hidden'); renderTeacherPlanning(); }
+            if (state.phase === 'sailing') { document.getElementById('panel-sailing').classList.remove('hidden'); renderSailingStatus(); }
+            if (state.phase === 'results') { document.getElementById('panel-results').classList.remove('hidden'); renderResults(); }
+            if (state.phase === 'voc') { document.getElementById('panel-voc').classList.remove('hidden'); }
+        }
+
+        function updateHeaderStats() {
+            const year = (ROUND_EVENTS[state.round] && ROUND_EVENTS[state.round].year) || (1594 + state.round);
+            document.getElementById('ui-round').textContent = `${state.round} / ${state.maxRounds} (${year})`;
+            const phaseNames = { lobby: 'Redarkontor', planning: 'Hamnen', sailing: 'Till sjöss', results: 'Bokslut', voc: 'VOC (1602)' };
+            document.getElementById('ui-phase').textContent = phaseNames[state.phase] || state.phase;
+        }
+
+        function renderMarketRates() {
+            document.getElementById('market-rates').innerHTML = Object.values(GOODS).map(g => {
+                const rate = state.currentRates[g.id] || 2.0;
+                const pct = Math.round(rate * 100);
+                const color = pct >= 400 ? 'text-[#2c553b]' : (pct <= 150 ? 'text-[#8c2d25]' : 'text-[#241e19]');
+                return `
+                    <div class="bg-[#f3ebd9] p-2 border border-[#c9bba5] flex flex-col justify-between">
+                        <span class="text-[11px] text-[#5c5044] truncate">${g.name}</span>
+                        <span class="font-display font-bold text-base ${color}">${pct}%</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addLog(html, type = 'info') {
+            const logEl = document.getElementById('voyage-log');
+            const div = document.createElement('div');
+            const styles = {
+                header: 'font-display uppercase tracking-wider text-[#241e19] font-semibold border-b border-[#8a7b68] pb-1 pt-2',
+                bad: 'text-[#8c2d25] pl-2 border-l-2 border-[#8c2d25]',
+                good: 'text-[#2c553b] pl-2 border-l-2 border-[#2c553b]',
+                warn: 'text-[#7c5320] pl-2 border-l-2 border-[#9a6b2f]',
+                info: 'text-[#241e19]'
+            };
+            div.className = styles[type] || styles.info;
+            div.innerHTML = html;
+            logEl.prepend(div);
+        }
+
+        function openResetConfirm() { document.getElementById('reset-confirm-modal').classList.remove('hidden'); }
+        function confirmResetGame() {
+            document.getElementById('reset-confirm-modal').classList.add('hidden');
+            if (state.animationFrameId) cancelAnimationFrame(state.animationFrameId);
+            try { localStorage.removeItem(STORAGE_KEY_HOST); } catch (e) {}
+            startAsTeacher(false);
+            document.getElementById('ships-layer').innerHTML = '';
+            document.getElementById('voyage-log').innerHTML = `<div class="text-[#5c5044] italic">Nytt redarkontor öppnat. Rumskod: ${state.roomCode}.</div>`;
+        }
+
+        /* =========================================================================
+           9. ELEVKLIENT (MOBIL / CHROMEBOOK)
+        ========================================================================= */
+        function connectAsStudent() {
+            const code = document.getElementById('input-join-room').value.trim();
+            const errEl = document.getElementById('start-join-error');
+            if (code.length !== 4) {
+                errEl.textContent = 'Ange den fyrsiffriga rumskoden från storbilden.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+            stu.roomCode = code;
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_STU));
+                if (saved && saved.roomCode === code) {
+                    stu.card = saved.card || null;
+                    stu.companyId = saved.companyId || null;
+                    stu.isDirector = !!saved.isDirector;
+                }
+            } catch (e) {}
+
+            appMode = 'student';
+            document.getElementById('view-start').classList.add('hidden');
+            document.getElementById('view-student').classList.remove('hidden');
+            document.getElementById('student-room-label').textContent = code;
+
+            initStudentPeer();
+        }
+
+        function saveStudentSession() {
+            try {
+                localStorage.setItem(STORAGE_KEY_STU, JSON.stringify({
+                    roomCode: stu.roomCode,
+                    card: stu.card,
+                    companyId: stu.companyId,
+                    isDirector: stu.isDirector
+                }));
+            } catch (e) {}
+        }
+
+        function initStudentPeer() {
+            const statusEl = document.getElementById('student-conn-status');
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-[#9a6b2f]"></i> Ansluter till rum ${stu.roomCode}...`;
+
+            peer = new Peer();
+            peer.on('open', () => {
+                stuConn = peer.connect('ostindie-v2-' + stu.roomCode);
+                stuConn.on('open', () => {
+                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 bg-[#2c553b] inline-block"></span> Ansluten • Rum ${stu.roomCode}`;
+                    stuConn.send({ type: 'HELLO' });
+                    renderStudentView();
+                });
+                stuConn.on('data', (msg) => handleStudentMessage(msg));
+                stuConn.on('close', () => {
+                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 bg-[#8c2d25] inline-block"></span> Förbindelse bruten — återansluter...`;
+                    setTimeout(initStudentPeer, 3000);
+                });
+            });
+            peer.on('error', () => {
+                statusEl.innerHTML = `<span class="w-1.5 h-1.5 bg-[#8c2d25] inline-block"></span> Rum ${stu.roomCode} kunde ej nås.`;
+            });
+        }
+
+        function handleStudentMessage(msg) {
+            if (msg.type === 'SYNC') {
+                stu.phase = msg.phase;
+                stu.round = msg.round;
+                stu.maxRounds = msg.maxRounds;
+                stu.roundNarrative = msg.roundNarrative;
+                stu.vocLeaderboard = msg.vocLeaderboard || [];
+
+                if (stu.card && !stu.companyId) {
+                    const updatedCard = (msg.issuedCards || []).find(c => c.code === stu.card.code);
+                    if (updatedCard && updatedCard.usedByCompanyId) {
+                        stu.companyId = updatedCard.usedByCompanyId;
+                        saveStudentSession();
+                    }
+                }
+                if (stu.companyId) {
+                    stu.companyData = (msg.companies || []).find(c => c.id === stu.companyId) || null;
+                }
+                renderStudentView();
+            }
+            else if (msg.type === 'DRAW_RESULT') {
+                const err = document.getElementById('stu-draw-error');
+                if (!msg.ok) { err.textContent = msg.error; err.classList.remove('hidden'); return; }
+                err.classList.add('hidden');
+                stu.card = msg.card;
+                saveStudentSession();
+                renderStudentView();
+            }
+            else if (msg.type === 'CODE_VALIDATED') {
+                const err = document.getElementById('stu-create-error');
+                if (!msg.ok) { err.textContent = msg.error; err.classList.remove('hidden'); return; }
+                err.classList.add('hidden');
+                if (!stu.draftCodes.some(c => c.code === msg.card.code)) {
+                    stu.draftCodes.push(msg.card);
+                    renderStudentDraftCodes();
+                }
+                document.getElementById('stu-add-code-input').value = '';
+            }
+            else if (msg.type === 'CREATE_RESULT') {
+                const err = document.getElementById('stu-create-error');
+                if (!msg.ok) { err.textContent = msg.error; err.classList.remove('hidden'); return; }
+                err.classList.add('hidden');
+                stu.companyId = msg.company.id;
+                stu.companyData = msg.company;
+                stu.isDirector = true;
+                saveStudentSession();
+                renderStudentView();
+            }
+            else if (msg.type === 'TAKEOVER_RESULT') {
+                const err = document.getElementById('stu-takeover-error');
+                if (!msg.ok) { err.textContent = msg.error; err.classList.remove('hidden'); return; }
+                err.classList.add('hidden');
+                stu.companyId = msg.company.id;
+                stu.companyData = msg.company;
+                stu.isDirector = true;
+                saveStudentSession();
+                renderStudentView();
+            }
+        }
+
+        function showStudentPanel(panelId) {
+            ['stu-panel-draw', 'stu-panel-card', 'stu-panel-create', 'stu-panel-waiting', 'stu-panel-planning', 'stu-panel-status']
+                .forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById(panelId).classList.remove('hidden');
+        }
+
+        function renderStudentView() {
+            const badge = document.getElementById('student-round-badge');
+            badge.textContent = stu.phase === 'lobby' ? 'Redarkontor' : `Seglats ${stu.round}/${stu.maxRounds}`;
+
+            if (!stu.companyId) {
+                if (!stu.card) {
+                    showStudentPanel('stu-panel-draw');
+                } else {
+                    document.getElementById('stu-card-title').textContent = stu.card.title;
+                    document.getElementById('stu-card-wealth').textContent = formatGold(stu.card.wealth);
+                    document.getElementById('stu-card-desc').textContent = stu.card.desc;
+                    document.getElementById('stu-card-code').textContent = stu.card.code;
+                    if (document.getElementById('stu-panel-create').classList.contains('hidden')) {
+                        showStudentPanel('stu-panel-card');
+                    }
+                }
+                return;
+            }
+
+            const comp = stu.companyData;
+            if (!comp) return;
+
+            if (stu.phase === 'lobby') {
+                showStudentPanel('stu-panel-waiting');
+                document.getElementById('stu-wait-icon').innerHTML = `<i class="fa-solid fa-landmark"></i>`;
+                document.getElementById('stu-wait-title').textContent = comp.name;
+                document.getElementById('stu-wait-msg').innerHTML = stu.isDirector
+                    ? `Ni för befäl som <strong>Direktör</strong> för ${comp.name} (${formatGold(comp.cash)}). Inväntar öppning av hamnen.`
+                    : `Ni är delägare i <strong>${comp.name}</strong>. Direktör ${comp.director} handhar bolagets utrustning.`;
+                document.getElementById('stu-wait-extra').innerHTML = stu.isDirector
+                    ? `<span class="bg-[#f3ebd9] border border-[#8a7b68] px-3 py-1.5 inline-block">Återställnings-PIN: <strong class="font-display tracking-widest text-[#1e3a52]">${comp.pin}</strong></span>`
+                    : '';
+            }
+            else if (stu.phase === 'planning') {
+                if (!stu.isDirector) {
+                    showStudentPanel('stu-panel-waiting');
+                    document.getElementById('stu-wait-icon').innerHTML = `<i class="fa-solid fa-ship"></i>`;
+                    document.getElementById('stu-wait-title').textContent = 'Utrustning i hamnen';
+                    document.getElementById('stu-wait-msg').innerHTML = `Rådgör med direktör <strong>${comp.director}</strong> kring fartyg, besättning och last för <strong>${comp.name}</strong>.`;
+                    document.getElementById('stu-wait-extra').textContent = `Bolagets kassa: ${formatGold(comp.cash)}`;
+                } else {
+                    showStudentPanel('stu-panel-planning');
+                    renderStudentPlanning(comp);
+                }
+            }
+            else if (stu.phase === 'sailing') {
+                showStudentPanel('stu-panel-status');
+                const v = comp.voyage || { sunk: false, eventsLog: [] };
+                document.getElementById('stu-status-card').innerHTML = `
+                    <div class="text-center space-y-1.5 border-b border-[#d4c7b0] pb-3">
+                        <div class="text-2xl ${v.sunk ? 'text-[#8c2d25]' : 'text-[#1e3a52]'}"><i class="fa-solid ${v.sunk ? 'fa-skull-crossbones' : 'fa-sailboat'}"></i></div>
+                        <h2 class="font-display text-2xl font-semibold text-[#241e19]">Följ sjökortet på storbilden</h2>
+                        <p class="text-xs text-[#5c5044]">${comp.name} är ute till sjöss (Seglats ${stu.round}).</p>
+                    </div>
+                    <div class="space-y-2 pt-1">
+                        <div class="font-display text-xs uppercase tracking-wider text-[#5c5044]">Rapporter från ert fartyg</div>
+                        ${(v.eventsLog && v.eventsLog.length)
+                            ? v.eventsLog.map(l => `<div class="text-xs bg-[#f3ebd9] p-2.5 border-l-2 border-[#4a3f35]">${l}</div>`).join('')
+                            : `<div class="text-xs text-[#5c5044] italic">Inga särskilda händelser inrapporterade ännu.</div>`}
+                    </div>
+                `;
+            }
+            else if (stu.phase === 'results') {
+                showStudentPanel('stu-panel-status');
+                const r = comp.lastResult || { sunk: false, grossRevenue: 0 };
+                document.getElementById('stu-status-card').innerHTML = `
+                    <div class="text-center space-y-2">
+                        <div class="flex justify-center">${renderBadgeHTML(comp, 'w-11 h-11 text-lg')}</div>
+                        <h2 class="font-display text-2xl font-semibold text-[#241e19]">Bokslut — Seglats ${stu.round}</h2>
+                        <p class="text-xs text-[#241e19] bg-[#f3ebd9] p-3 border-l-2 border-[#8c2d25] italic text-left">${stu.roundNarrative}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-center pt-2">
+                        <div class="bg-[#f3ebd9] p-3 border border-[#b5a68f]">
+                            <span class="text-[10px] uppercase tracking-wider text-[#5c5044] block">Försäljning</span>
+                            <span class="font-display text-lg font-bold ${r.sunk ? 'text-[#8c2d25]' : 'text-[#241e19]'}">${r.sunk ? '0 g (Förlist)' : '+' + formatGold(r.grossRevenue)}</span>
+                        </div>
+                        <div class="bg-[#f3ebd9] p-3 border border-[#b5a68f]">
+                            <span class="text-[10px] uppercase tracking-wider text-[#5c5044] block">Ny kassa</span>
+                            <span class="font-display text-lg font-bold text-[#2c553b]">${formatGold(comp.cash)}</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#5c5044] italic text-center">Inväntar nästa handelsår.</p>
+                `;
+            }
+            else if (stu.phase === 'voc') {
+                showStudentPanel('stu-panel-status');
+                const myEntry = stu.vocLeaderboard.find(x => x.id === comp.id);
+                document.getElementById('stu-status-card').innerHTML = `
+                    <div class="text-center space-y-2">
+                        <div class="text-2xl text-[#8c2d25]"><i class="fa-solid fa-landmark"></i></div>
+                        <h2 class="font-display text-2xl font-semibold text-[#241e19]">År 1602: VOC Bildas</h2>
+                        <p class="text-xs text-[#5c5044]">Ert bolag <strong>${comp.name}</strong> uppgår i det förenade kompaniet med ett kapital om <strong class="text-[#2c553b]">${formatGold(comp.cash)}</strong>.</p>
+                        ${myEntry ? `<div class="font-display text-2xl font-bold text-[#8c2d25] pt-1">${myEntry.pct}% ägarandel i VOC</div>` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        function studentRequestCard() {
+            const name = document.getElementById('stu-input-name').value.trim();
+            if (!stuConn || !stuConn.open) return;
+            stuConn.send({ type: 'DRAW_CARD', name });
+        }
+
+        function studentTakeoverCompany() {
+            const pin = document.getElementById('stu-takeover-pin').value.trim();
+            if (!stuConn || !stuConn.open) return;
+            stuConn.send({ type: 'TAKEOVER_COMPANY', pin });
+        }
+
+        function showStudentFormCompany() {
+            stu.draftCodes = stu.card ? [stu.card] : [];
+            document.getElementById('stu-comp-director').value = stu.card ? stu.card.name : '';
+            renderStudentDraftCodes();
+            updateStudentEmblemPreview();
+            showStudentPanel('stu-panel-create');
+        }
+
+        function updateStudentEmblemPreview() {
+            const bg = document.getElementById('stu-comp-bg').value;
+            const fg = document.getElementById('stu-comp-fg').value;
+            const iconId = document.getElementById('stu-comp-icon').value;
+            const sym = SYMBOLS[iconId] || SYMBOLS.anchor;
+            const prev = document.getElementById('stu-emblem-preview');
+            prev.style.backgroundColor = bg;
+            prev.style.color = fg;
+            prev.innerHTML = `<i class="fa-solid ${sym.fa}"></i>`;
+        }
+
+        function studentAddCodeToDraft() {
+            const code = document.getElementById('stu-add-code-input').value.trim();
+            if (code.length !== 4 || !stuConn) return;
+            stuConn.send({ type: 'VALIDATE_CODE', code });
+        }
+
+        function renderStudentDraftCodes() {
+            const total = stu.draftCodes.reduce((s, c) => s + c.wealth, 0);
+            document.getElementById('stu-draft-codes-list').innerHTML = stu.draftCodes.map(c => `
+                <div class="flex items-center justify-between text-xs bg-[#faf5ea] px-2.5 py-1.5 border border-[#c9bba5]">
+                    <span><strong>${c.name}</strong> (${c.code})</span>
+                    <span class="text-[#2c553b] font-semibold">${formatGold(c.wealth)}</span>
+                </div>
+            `).join('') + `<div class="text-right text-xs font-semibold text-[#241e19] pt-1">Samlat kapital: ${formatGold(total)}</div>`;
+        }
+
+        function studentSubmitCompany() {
+            if (!stuConn || !stuConn.open) return;
+            stuConn.send({
+                type: 'CREATE_COMPANY',
+                name: document.getElementById('stu-comp-name').value.trim(),
+                director: document.getElementById('stu-comp-director').value.trim(),
+                bgColor: document.getElementById('stu-comp-bg').value,
+                fgColor: document.getElementById('stu-comp-fg').value,
+                iconId: document.getElementById('stu-comp-icon').value,
+                codes: stu.draftCodes.map(c => c.code)
+            });
+        }
+
+        function renderStudentPlanning(comp) {
+            const costs = calculatePlanCosts(comp);
+            const ship = SHIPS[comp.plan.shipId];
+
+            document.getElementById('stu-plan-header').innerHTML = `
+                <div class="flex items-center gap-2.5">
+                    ${renderBadgeHTML(comp, 'w-10 h-10 text-lg')}
+                    <div>
+                        <div class="font-display font-semibold text-lg text-[#241e19] leading-tight">${comp.name}</div>
+                        <div class="text-[11px] text-[#5c5044]">${comp.ownedShip ? `I ägo: ${SHIPS[comp.ownedShip].name}` : 'Inget eget fartyg'}</div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="text-[10px] uppercase tracking-wider text-[#5c5044] block">Kassa</span>
+                    <span class="font-display font-bold text-[#2c553b] text-lg">${formatGold(comp.cash)}</span>
+                </div>
+            `;
+
+            document.getElementById('stu-ship-options').innerHTML = Object.values(SHIPS).map(s => {
+                const isSel = comp.plan.shipId === s.id;
+                const isOwned = comp.ownedShip === s.id;
+                const imgHTML = s.image
+                    ? `<img src="${s.image}" alt="${s.name}" class="w-full h-20 object-cover mb-2 border border-[#8a7b68]" onerror="this.style.display='none'">`
+                    : '';
+                return `
+                    <button type="button" onclick="studentSetShip('${s.id}')" class="p-2.5 border text-left transition ${isSel ? 'bg-[#e6dac1] border-[#241e19] ring-1 ring-[#241e19]' : 'bg-[#faf5ea] border-[#c9bba5]'}">
+                        ${imgHTML}
+                        <div class="flex justify-between items-center mb-0.5">
+                            <span class="font-display font-semibold text-sm text-[#241e19]"><i class="fa-solid ${s.icon} text-[#1e3a52] mr-1.5 text-xs"></i>${s.name}</span>
+                            <span class="text-[11px] font-semibold ${isOwned ? 'text-[#2c553b]' : 'text-[#8c2d25]'}">${isOwned ? 'I ägo (0 g)' : formatGold(s.cost)}</span>
+                        </div>
+                        <div class="text-[11px] text-[#5c5044] leading-tight">${s.desc}</div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('stu-crew-options').innerHTML = Object.values(CREWS).map(cr => {
+                const isSel = comp.plan.crewId === cr.id;
+                return `
+                    <button type="button" onclick="studentSetCrew('${cr.id}')" class="p-2.5 border text-left transition flex justify-between items-center ${isSel ? 'bg-[#e6dac1] border-[#241e19]' : 'bg-[#faf5ea] border-[#c9bba5]'}">
+                        <div>
+                            <div class="font-display font-semibold text-sm text-[#241e19]">${cr.name}</div>
+                            <div class="text-[11px] text-[#5c5044]">${cr.desc}</div>
+                        </div>
+                        <span class="text-xs font-semibold text-[#241e19] ml-2 shrink-0">${formatGold(cr.cost)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const isJava = comp.plan.destination === 'java';
+            document.getElementById('stu-dest-java').className = `p-2.5 border text-left transition ${isJava ? 'bg-[#f4e5e3] border-[#8c2d25]' : 'bg-[#faf5ea] border-[#c9bba5] opacity-65'}`;
+            document.getElementById('stu-dest-india').className = `p-2.5 border text-left transition ${!isJava ? 'bg-[#e3eaef] border-[#1e3a52]' : 'bg-[#faf5ea] border-[#c9bba5] opacity-65'}`;
+            document.getElementById('stu-cargo-badge').textContent = `Last: ${costs.totalTons} / ${ship.capacity} ton`;
+
+            document.getElementById('stu-goods-list').innerHTML = Object.values(GOODS).filter(g => g.dest === comp.plan.destination).map(g => {
+                const tons = comp.plan.cargo[g.id] || 0;
+                return `
+                    <div class="flex items-center justify-between py-2.5">
+                        <div>
+                            <div class="text-sm font-medium text-[#241e19]">${g.name}</div>
+                            <div class="text-[11px] text-[#5c5044]">${formatGold(g.costPer100t)} per 100 ton</div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="studentAdjustCargo('${g.id}', -100)" class="w-8 h-8 border border-[#8a7b68] bg-[#f3ebd9] hover:bg-[#e6dac1] text-[#241e19] font-bold">-</button>
+                            <span class="w-12 text-center text-xs font-semibold text-[#241e19]">${tons} t</span>
+                            <button onclick="studentAdjustCargo('${g.id}', 100)" class="w-8 h-8 border border-[#8a7b68] bg-[#f3ebd9] hover:bg-[#e6dac1] text-[#241e19] font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('stu-plan-cost').textContent = formatGold(costs.totalCost);
+            const remEl = document.getElementById('stu-plan-rem');
+            remEl.textContent = formatGold(costs.remainingGold);
+            remEl.className = `font-semibold ${costs.remainingGold < 0 ? 'text-[#8c2d25]' : 'text-[#2c553b]'}`;
+
+            const errors = [];
+            if (costs.remainingGold < 0) errors.push(`<div><strong>Övertrasserad kassa (${formatGold(Math.abs(costs.remainingGold))}).</strong> Minska lasten eller välj enklare utrustning.</div>`);
+            if (costs.totalTons === 0) errors.push(`<div><strong>Lastrummet är tomt.</strong> Välj minst 100 ton handelsvaror i avsnitt III.</div>`);
+
+            const isValid = errors.length === 0;
+            const valBox = document.getElementById('stu-plan-val');
+            if (!isValid) {
+                valBox.className = 'p-2.5 text-xs space-y-1 border-l-2 border-[#8c2d25] bg-[#f8e6e4] text-[#8c2d25]';
+                valBox.innerHTML = errors.join('');
+            } else if (!comp.plan.ready) {
+                valBox.className = 'p-2.5 text-xs border-l-2 border-[#2c553b] bg-[#e6efe9] text-[#2c553b]';
+                valBox.innerHTML = `Expedition godkänd för avfärd.`;
+            } else {
+                valBox.className = 'hidden';
+            }
+
+            const btn = document.getElementById('stu-btn-ready');
+            if (comp.plan.ready) {
+                btn.disabled = false;
+                btn.textContent = 'Anmäld klar — Klicka för att ändra';
+                btn.className = 'w-full py-3 px-4 font-display uppercase tracking-[0.14em] font-semibold text-xs transition bg-[#e6dac1] text-[#241e19] border border-[#241e19]';
+            } else if (!isValid) {
+                btn.disabled = true;
+                btn.textContent = 'Åtgärda brister ovan';
+                btn.className = 'w-full py-3 px-4 font-display uppercase tracking-[0.14em] font-semibold text-xs transition bg-[#cfc5b4] text-[#7c7063] cursor-not-allowed';
+            } else {
+                btn.disabled = false;
+                btn.textContent = 'Anmäl klar för avfärd';
+                btn.className = 'w-full py-3 px-4 font-display uppercase tracking-[0.14em] font-semibold text-xs transition bg-[#2c553b] hover:bg-[#21422d] text-[#faf5ea]';
+            }
+        }
+
+        function pushStudentPlan() {
+            if (!stuConn || !stuConn.open || !stu.companyData) return;
+            stuConn.send({ type: 'UPDATE_PLAN', companyId: stu.companyData.id, plan: stu.companyData.plan });
+            renderStudentPlanning(stu.companyData);
+        }
+
+        function studentSetShip(id) { stu.companyData.plan.shipId = id; stu.companyData.plan.cargo = {}; stu.companyData.plan.ready = false; pushStudentPlan(); }
+        function studentSetCrew(id) { stu.companyData.plan.crewId = id; stu.companyData.plan.ready = false; pushStudentPlan(); }
+        function studentSetDest(d)  { stu.companyData.plan.destination = d; stu.companyData.plan.cargo = {}; stu.companyData.plan.ready = false; pushStudentPlan(); }
+        function studentAdjustCargo(gId, delta) {
+            const c = stu.companyData;
+            const ship = SHIPS[c.plan.shipId];
+            const curTotal = Object.values(c.plan.cargo).reduce((a, b) => a + b, 0);
+            const cur = c.plan.cargo[gId] || 0;
+            if (delta > 0 && curTotal + delta > ship.capacity) return;
+            if (delta < 0 && cur + delta < 0) return;
+            c.plan.cargo[gId] = cur + delta;
+            c.plan.ready = false;
+            pushStudentPlan();
+        }
+        function studentToggleReady() {
+            const costs = calculatePlanCosts(stu.companyData);
+            if (!stu.companyData.plan.ready && (costs.remainingGold < 0 || costs.totalTons === 0)) return;
+            stu.companyData.plan.ready = !stu.companyData.plan.ready;
+            pushStudentPlan();
+        }
+
+        /* =========================================================================
+           10. INITIALISERING & TANGENTBORDSGENVÄGAR
+        ========================================================================= */
+        document.addEventListener('keydown', (e) => {
+            if (appMode === 'teacher' && state.isPaused && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                closeEventSplash();
+            }
+        });
+
+        window.onload = function() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_HOST));
+                if (saved && saved.roomCode) {
+                    document.getElementById('saved-room-label').textContent = 'Rum ' + saved.roomCode;
+                    document.getElementById('btn-resume-teacher').classList.remove('hidden');
+                }
+            } catch (e) {}
+
+            const params = new URLSearchParams(window.location.search);
+            const roomParam = params.get('rum');
+            if (roomParam && roomParam.trim().length === 4) {
+                document.getElementById('input-join-room').value = roomParam.trim();
+                connectAsStudent();
+            } else if (params.has('larare')) {
+                toggleTeacherLoginBox();
+            }
+        };
+    </script>
+</body>
+</html>
