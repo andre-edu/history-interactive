@@ -486,10 +486,75 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
   .ep small{display:none}
   .ep{font-size:.58rem}
 }
+
+/* ---------- OMBYGGNAD: paradoxerna först, resten hopfällbart ---------- */
+.hero-ingress{max-width:760px}
+.hero-question{max-width:700px;margin:28px auto 0;text-align:center;color:var(--gold-bright);font-size:1.6rem;font-weight:600;line-height:1.4}
+.hero-after{margin-top:28px;font-size:1.12rem}
+.pxcontent{max-height:none;transition:none}
+.pxpanel.collapsed .pxcontent{max-height:0;opacity:0}
+.sortwrap{padding:22px 26px 24px;border-top:1px solid rgba(193,154,61,.4)}
+.sortwrap > b{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.16em;color:var(--gold-bright);display:block;margin-bottom:6px}
+.sort-intro{font-size:1.05rem;color:#CBBD9C;margin-bottom:14px}
+.slist{list-style:none;display:grid;gap:12px}
+.sitem{border:1px solid rgba(193,154,61,.35);background:rgba(36,27,19,.55);padding:14px 16px}
+.sitem .stext{font-size:1.12rem;color:#EDE2C8}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sbtns button{
+  font-family:'Cinzel',serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;
+  padding:8px 12px;cursor:pointer;color:#EDE2C8;background:transparent;border:1px solid rgba(193,154,61,.55);
+}
+.sbtns button:hover:not(:disabled){background:rgba(193,154,61,.18)}
+.sbtns button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sbtns button:disabled{cursor:default;opacity:.45}
+.sitem.right{border-color:var(--laurel-bright)}
+.sitem.wrong{border-color:var(--pompeii-bright)}
+.sbtns button.correct{opacity:1;background:rgba(107,122,76,.45);border-color:var(--laurel-bright)}
+.sbtns button.miss{opacity:1;background:rgba(156,58,40,.4);border-color:var(--pompeii-bright)}
+.sfb{margin-top:10px;font-size:1.02rem;color:#DCD0B2}
+.sfb b{font-family:'Cinzel',serif;letter-spacing:.08em;font-size:.8rem;color:var(--gold-bright)}
+.sfb a{color:var(--gold-bright);font-style:italic}
+.sidelabel{display:block;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.2em;margin-bottom:4px}
+.pxside.a .sidelabel{color:var(--gold-bright)}
+.pxside.b .sidelabel{color:#D98A6B}
+.sbtns button[data-s="a"]{border-color:var(--gold)}
+.sbtns button[data-s="b"]{border-color:#D98A6B}
+.sres{margin-top:14px;font-size:1.08rem;color:var(--gold-bright);min-height:1.2em}
+.sredo{margin-left:12px;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.1em;padding:6px 12px;cursor:pointer;color:#EDE2C8;background:transparent;border:1px solid rgba(193,154,61,.55)}
+.sredo:hover{background:rgba(193,154,61,.18)}
+.more{background:var(--marble)}
+.more-head{max-width:960px;margin:0 auto;padding:60px 24px 0;text-align:center}
+.more-head h2{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.14em;color:var(--pompeii)}
+.more-head p{color:var(--ink-soft);margin-top:10px;font-size:1.15rem}
+.fold{margin-top:28px}
+.foldhead{max-width:960px;margin:0 auto;padding:0 24px}
+.foldbtn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;
+  font-family:'Cinzel',serif;font-weight:700;font-size:1rem;letter-spacing:.1em;color:var(--ink);
+  background:linear-gradient(180deg,#EAE1CB,#E0D4B8);border:2px solid var(--bronze);padding:16px 20px;cursor:pointer;
+}
+.foldbtn small{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1rem;letter-spacing:.02em;color:var(--ink-soft);margin-top:2px}
+.foldbtn:hover{background:rgba(193,154,61,.25)}
+.foldbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.foldbtn svg{width:18px;height:18px;flex-shrink:0;transition:transform .2s}
+.foldbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.foldbody[hidden]{display:none}
+.foldbody .section-head{padding-top:36px}
+.tcard.flash,.pcard.flash{box-shadow:0 0 0 4px var(--gold),0 10px 26px rgba(42,33,26,.2)}
+@media (prefers-reduced-motion: reduce){.foldbtn svg{transition:none}}
+@media (max-width:780px){
+  h1{font-size:clamp(2rem,9.5vw,3.2rem);letter-spacing:.08em;text-indent:.08em}
+  .hero-eyebrow{font-size:.7rem;letter-spacing:.18em;text-indent:.18em}
+  .hero-sub{letter-spacing:.12em;text-indent:.12em}
+  .hero-years{letter-spacing:.12em;text-indent:.12em}
+  .inscription{padding:40px 16px 36px}
+  .sortwrap{padding:18px 14px 20px}
+  .pxhead{padding-left:14px;gap:12px}
+  .pxhead svg{width:44px;height:44px}
+}
 </style>
 </head>
 <body>
-<!-- ==================== HERO ==================== -->
 <header class="hero">
   <div class="inscription">
     <div class="hero-eyebrow">SENATVS·POPVLVSQVE·ROMANVS</div>
@@ -513,13 +578,133 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
       </g>
     </svg>
   </div>
-  <p class="hero-ingress">En by av herdar på Palatinen växte till en storstad med en miljon invånare och ett rike med
-  <strong>50–100 miljoner människor</strong>, från Skottland till Eufrat. Rom byggde vägar, lagar och legioner, men bar
-  också på inre motsättningar som till slut blev dess undergång. Följ hela förloppet i tidslinjen, möt personerna i galleriet
-  och undersök de fem <strong>paradoxer</strong> som löper genom Roms historia.</p>
+  <p class="hero-ingress">I Rom kunde en frigiven slav bli medborgare. Det var otänkbart i Grekland.<br>
+  Rom lät också korsfästa 6 000 slavar längs Via Appia efter Spartacus uppror år&nbsp;71&nbsp;f.Kr.</p>
+  <p class="hero-question">Hur kunde Rom både ge slavar en väg till medborgarskap och korsfästa 6 000 av dem?</p>
+  <p class="hero-ingress hero-after">Det här är den första av fem paradoxer i Roms historia. Du går igenom dem en i taget.</p>
 </header>
 
-<!-- ==================== STICKY EPOK-LINJE ==================== -->
+<section class="paradoxes" id="paradoxes">
+  <div class="section-head">
+    <h2>Paradoxernas Rom</h2>
+    <div class="rule"></div>
+    <p class="section-intro">Varje paradox har två sidor som drar åt olika håll. Läs båda, sortera sedan fyra påståenden efter vilken sida de stödjer och läs diskussionsfrågan. En paradox är uppslagen åt gången.</p>
+  </div>
+
+  <div class="pxpanel" id="px1">
+    <div class="pxhead" role="button" tabindex="0" aria-expanded="true" aria-controls="px1-content">
+      <svg class="anim-chain" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#C19A3D" stroke-width="3.4"><ellipse cx="14" cy="32" rx="8" ry="11"/><ellipse cx="30" cy="32" rx="8" ry="11"/><g class="link-open"><path d="M40 21 a8 11 0 0 1 8 11 a8 11 0 0 1 -8 11"/></g></g></svg>
+      <div><h3>I · FRIGIVNING ↔ SLAVERIET SOM BAS</h3><div class="pxyears">ca 146–71 f.Kr., och hela rikets historia</div></div>
+      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="pxcontent" id="px1-content">
+    <div class="pxbody">
+      <div class="pxside a"><span class="sidelabel">SIDA A</span><h4>VÄGEN TILL FRIHET</h4>
+        <p>Rom var faktiskt antikens mest öppna samhälle för den som var ofri. En slav som blev frigiven blev inte bara
+        fri, utan också romersk medborgare. Det var otänkbart i Grekland. Frigivna kunde driva affärer, och deras
+        barn kunde klättra i samhället.</p>
+        <p>Den här möjligheten att avancera var en av Roms styrkor: i stället för att bara stänga ute besegrade folk
+        tog Rom upp dem i gemenskapen.</p></div>
+      <div class="pxside b"><span class="sidelabel">SIDA B</span><h4>EKONOMIN BYGGDE PÅ SLAVARBETE</h4>
+        <p>Samtidigt byggde hela ekonomin på slaveri. Hundratusentals krigsfångar slet i gruvor och på de stora godsen,
+        och en enda senator kunde äga 400 slavar. Enligt lagen var en slav inte en människa utan en ägodel.</p>
+        <p>Frigivning av enskilda slavar rubbade inget i systemet, och ett uppror mot det besvarades med våld: när Spartacus uppror krossades år 71 f.Kr. korsfästes 6 000 människor längs Via Appia som en varning till andra.</p></div>
+    </div>
+    <div class="sortwrap"></div>
+    <div class="pxq"><b>ATT DISKUTERA</b>Varför kunde Rom låta enskilda slavar bli fria men slog ner ett uppror mot slaveriet? Känner du till något system i vår egen tid som låter enskilda ta sig ut men inte tål att grunden ifrågasätts?</div>
+    </div>
+  </div>
+
+  <div class="pxpanel collapsed" id="px2">
+    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px2-content">
+      <svg class="anim-fasces" viewBox="0 0 64 64" aria-hidden="true"><g class="fa-fasces" stroke="#C19A3D" stroke-width="3" fill="none"><line x1="26" y1="10" x2="26" y2="54"/><line x1="32" y1="8" x2="32" y2="56"/><line x1="38" y1="10" x2="38" y2="54"/><line x1="22" y1="20" x2="42" y2="16" stroke-width="2.4"/><line x1="22" y1="46" x2="42" y2="42" stroke-width="2.4"/><path d="M38 18 q10 -2 10 8" stroke-width="2.6"/></g><g class="fa-crown" stroke="#C19A3D" stroke-width="3" fill="none" opacity="0"><path d="M14 44 L20 24 L28 38 L32 18 L36 38 L44 24 L50 44 Z"/><circle cx="32" cy="14" r="2.6" fill="#C19A3D"/></g></svg>
+      <div><h3>II · FOLKSTYRE ↔ DE RIKAS STYRE</h3><div class="pxyears">509–27 f.Kr.</div></div>
+      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="pxcontent" id="px2-content">
+    <div class="pxbody">
+      <div class="pxside a"><span class="sidelabel">SIDA A</span><h4>REPUBLIKENS FOLKSTYRE</h4>
+        <p>När kungen drevs bort 509 f.Kr. byggdes republiken, <button class="term" data-term="res-publica">res publica</button>, så att ingen skulle kunna härska ensam. Två konsuler valdes för ett år i taget. Efter ståndskampen fick plebejerna folktribuner som kunde stoppa beslut, och till slut kunde även plebejer bli konsuler.</p></div>
+      <div class="pxside b"><span class="sidelabel">SIDA B</span><h4>DE RIKAS STYRE</h4>
+        <p>Men i folkförsamlingen röstade man efter förmögenhet. De rikaste röstade först, och ofta var saken avgjord innan de fattiga fick säga sitt. Senaten, ett råd av tidigare ledare, kunde formellt bara ge råd, men dess beslut följdes nästan alltid som lag. När bröderna Tiberius och Gaius Gracchus försökte dela ut jord till de fattiga mördades båda.</p></div>
+    </div>
+    <div class="sortwrap"></div>
+    <div class="pxq"><b>ATT DISKUTERA</b>Räknas det som folkstyre om alla får rösta men de rikaste röstar först? Augustus lät senaten och valen finnas kvar men samlade makten hos sig själv. Vad fanns då att ta över?</div>
+    </div>
+  </div>
+
+  <div class="pxpanel collapsed" id="px3">
+    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px3-content">
+      <svg class="anim-scale" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#C19A3D" stroke-width="3" fill="none"><line x1="32" y1="12" x2="32" y2="54"/><line x1="24" y1="54" x2="40" y2="54" stroke-width="3.6"/></g><g class="beam"><g stroke="#C19A3D" stroke-width="2.8" fill="none"><line x1="10" y1="18" x2="54" y2="18"/><line x1="10" y1="18" x2="10" y2="26"/><path d="M4 30 a7 5 0 0 0 12 0"/><line x1="54" y1="18" x2="54" y2="26"/><path d="M48 30 a7 5 0 0 0 12 0"/></g><circle cx="32" cy="18" r="3" fill="#C19A3D"/></g></svg>
+      <div><h3>III · PAX ROMANA ↔ ERÖVRINGSFRED</h3><div class="pxyears">27 f.Kr.–117 e.Kr.</div></div>
+      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="pxcontent" id="px3-content">
+    <div class="pxbody">
+      <div class="pxside a"><span class="sidelabel">SIDA A</span><h4>FREDENS ÅRHUNDRADEN</h4>
+        <p>I nästan 200 år rådde fred inom riket. Handeln blomstrade, städerna växte, och samma mynt och lagar gällde
+        från Skottland till Syrien. Aldrig förr hade så många människor fått leva i fred så länge. Fredstiden räknas från Augustus, som gjorde slut på inbördeskrigen genom att vinna slaget vid Actium år 31 f.Kr.</p></div>
+      <div class="pxside b"><span class="sidelabel">SIDA B</span><h4>FRED GENOM SVÄRDET</h4>
+        <p>Men freden var byggd på erövring. Under samma tid kuvades Gallien (ungefär dagens Frankrike) blodigt, Dakien (dagens Rumänien) erövrades och gränskrigen
+        pågick hela tiden. Forskare är oeniga än idag: försvarade Rom bara sig självt och sina vänner, eller var
+        romarna helt enkelt giriga och maktlystna? Freden gällde <em>inuti</em> riket. Vid gränserna talade svärden.</p></div>
+    </div>
+    <div class="sortwrap"></div>
+    <div class="pxq"><b>ATT DISKUTERA</b>”De skapar en ödemark och kallar det fred”, lät Tacitus en fiende till Rom säga. Är det verklig fred, om den bygger på att man först har krossat alla motståndare?</div>
+    </div>
+  </div>
+
+  <div class="pxpanel collapsed" id="px4">
+    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px4-content">
+      <svg class="anim-flame" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#C19A3D" stroke-width="3" fill="none"><path d="M16 46 h32 l-4 8 h-24 Z"/></g><path class="fl" d="M32 14 C38 24 42 28 42 35 a10 10 0 0 1 -20 0 C22 28 27 22 32 14 Z" fill="none" stroke="#C19A3D" stroke-width="3"/><path class="fl fl2" d="M32 26 C35 30 37 32 37 36 a5 5 0 0 1 -10 0 C27 32 30 30 32 26 Z" fill="#C19A3D" opacity=".85"/></svg>
+      <div><h3>IV · TOLERANS ↔ FÖRFÖLJELSE</h3><div class="pxyears">ca 60–313 e.Kr.</div></div>
+      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="pxcontent" id="px4-content">
+    <div class="pxbody">
+      <div class="pxside a"><span class="sidelabel">SIDA A</span><h4>RIKET SOM VÄLKOMNADE NYA GUDAR</h4>
+        <p>Rom var ovanligt öppet när det gällde religion. Gudar från Egypten, Mindre Asien och österut togs hela tiden
+        in i riket. Det viktiga var inte vad man trodde inne i huvudet, utan att man gjorde rätt offer. Så länge
+        gudarna hölls nöjda fick var och en dyrka vad de ville.</p></div>
+      <div class="pxside b"><span class="sidelabel">SIDA B</span><h4>RIKET SOM FÖRFÖLJDE</h4>
+        <p>Men de kristna vägrade offra till kejsaren, och det sågs inte som en trosfråga utan som svek mot staten.
+        Därför förföljdes de i omgångar. Sedan vände allt: Konstantin gjorde kristendomen tillåten år 313, och snart
+        var den statens egen religion. Nu var det i stället de gamla gudarna som trängdes undan.</p></div>
+    </div>
+    <div class="sortwrap"></div>
+    <div class="pxq"><b>ATT DISKUTERA</b>Rom förföljde inte de kristna för vad de trodde, utan för att de vägrade följa reglerna. Var Rom tolerant eller inte? Och varför blev det ofta mindre tolerant just när kristendomen väl hade vunnit?</div>
+    </div>
+  </div>
+
+  <div class="pxpanel collapsed" id="px5">
+    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px5-content">
+      <svg class="anim-column" viewBox="0 0 64 64" aria-hidden="true"><g class="col-stand" stroke="#C19A3D" stroke-width="3" fill="none"><line x1="12" y1="54" x2="52" y2="54"/><rect x="24" y="14" width="16" height="34"/><line x1="20" y1="14" x2="44" y2="14"/><line x1="20" y1="10" x2="44" y2="10"/><line x1="29" y1="18" x2="29" y2="44"/><line x1="35" y1="18" x2="35" y2="44"/></g><g class="col-arch" stroke="#C19A3D" stroke-width="3" fill="none" opacity="0"><line x1="12" y1="54" x2="52" y2="54"/><path d="M18 54 V30 a14 14 0 0 1 28 0 V54"/><path d="M24 54 V32 a8 8 0 0 1 16 0 V54"/><line x1="32" y1="10" x2="32" y2="18"/><line x1="28" y1="13" x2="36" y2="13"/></g></svg>
+      <div><h3>V · FALL ↔ TRANSFORMATION</h3><div class="pxyears">378–476 e.Kr., och därefter</div></div>
+      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="pxcontent" id="px5-content">
+    <div class="pxbody">
+      <div class="pxside a"><span class="sidelabel">SIDA A</span><h4>KATASTROFEN</h4>
+        <p>Sett från väst ser det ut som ett fall: armén krossas vid Adrianopel 378, Rom plundras 410 och den siste
+        kejsaren avsätts 476. Ekonomin rasar, städerna krymper, vägarna förfaller. Forskaren Demandt har räknat till
+        över 200 föreslagna orsaker till fallet, vilket kanske betyder att ingen enda av dem räcker som förklaring.</p></div>
+      <div class="pxside b"><span class="sidelabel">SIDA B</span><h4>FORTSÄTTNINGEN</h4>
+        <p>Men nyare forskning talar hellre om förvandling än om fall. Östra riket levde vidare i tusen år. De nya
+        germanska kungarna tog över romersk lag, latin och förvaltning. Kyrkan ärvde rikets uppbyggnad, och påven bär
+        än idag en gammal romersk titel. Latinet lever kvar i franskan, spanskan och italienskan. Föll Rom, eller
+        bytte det bara skepnad?</p></div>
+    </div>
+    <div class="sortwrap"></div>
+    <div class="pxq"><b>ATT DISKUTERA</b>Om romersk lag, latin och kyrka levde vidare långt efteråt, vad var det egentligen som ”föll” år 476? Och vem är det som bestämmer när en hel civilisation ska räknas som slut?</div>
+    </div>
+  </div>
+</section>
+
+<div class="more">
+<div class="more-head"><h2>Fördjupning och uppslag</h2><p>Det som paradoxerna bygger på. Öppna det du behöver.</p></div>
+<section class="fold">
+  <div class="foldhead"><button type="button" class="foldbtn" aria-expanded="false" aria-controls="fold-tl"><span>TIDSLINJEN<small>33 händelser, 753 f.Kr. till 536 e.Kr.</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="foldbody" id="fold-tl" hidden>
 <nav class="stickybar" aria-label="Epoker och filter">
   <div class="epochs" id="epochbar">
     <a class="ep" href="#ep1" style="flex-basis:19.8%" data-ep="1"><span class="ep-inner">Kungadömet<small>753–510 f.Kr.</small></span></a>
@@ -529,27 +714,13 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
     <a class="ep" href="#ep5" style="flex-basis:16.8%" data-ep="5"><span class="ep-inner">Pax Romana<small>27 f.Kr.–180 e.Kr.</small></span></a>
     <a class="ep" href="#ep6" style="flex-basis:24.1%" data-ep="6"><span class="ep-inner">Kris, dominat &amp; fall<small>180–476 e.Kr.</small></span></a>
     <div id="marker" style="left:0%"></div>
-    <button class="pdot" style="left:49.4%" data-px="px1" title="Paradox: Frihet och slaveri" aria-label="Paradox: Frihet och slaveri"></button>
-    <button class="pdot" style="left:57.7%" data-px="px2" title="Paradox: Res publica och envälde" aria-label="Paradox: Res publica och envälde"></button>
-    <button class="pdot" style="left:63.5%" data-px="px3" title="Paradox: Pax Romana och erövringsfred" aria-label="Paradox: Pax Romana och erövringsfred"></button>
-    <button class="pdot" style="left:75.9%" data-px="px4" title="Paradox: Tolerans och förföljelse" aria-label="Paradox: Tolerans och förföljelse"></button>
-    <button class="pdot" style="left:92%" data-px="px5" title="Paradox: Fall och transformation" aria-label="Paradox: Fall och transformation"></button>
-  </div>
-  <div class="filters">
-    <span class="flabel">VISA:</span>
-    <button class="chip" data-tag="politik">Politik</button>
-    <button class="chip" data-tag="militar">Militär &amp; expansion</button>
-    <button class="chip" data-tag="liv">Liv &amp; ekonomi</button>
   </div>
 </nav>
-
 <!-- ==================== TIDSLINJE ==================== -->
 <div class="section-head">
   <h2>Tidslinjen</h2>
   <div class="rule"></div>
-  <p class="section-intro">Varje händelse bär en av tre färger: brons för <b>politik</b>, rött för <b>militär &amp; expansion</b>,
-  lager för <b>liv &amp; ekonomi</b>. Kursiverade ord med prickad linje är begrepp: tryck på dem för en förklaring.
-  De gyllene ikonerna markerar Roms fem paradoxer.</p>
+  <p class="section-intro">Kursiverade ord med prickad linje är begrepp: tryck på dem för en förklaring. De gyllene ikonerna leder tillbaka till paradoxerna.</p>
 </div>
 
 <main class="wrap">
@@ -678,7 +849,7 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
   bönderna ut, de som hade varit ryggraden i Roms armé, och tvingades flytta in till staden utan arbete.</p>
 </article>
 
-<button class="pitem" data-px="px1" aria-label="Öppna paradoxen Frihet och slaveri">
+<button class="pitem" data-px="px1" aria-label="Öppna paradoxen Frigivning och slaveriet som bas">
   <span class="pring">
     <svg class="anim-chain" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <g fill="none" stroke="#C19A3D" stroke-width="3.4">
@@ -688,7 +859,7 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
       </g>
     </svg>
   </span>
-  <span class="plabel">PARADOX I<br>FRIHET ↔ SLAVERI</span>
+  <span class="plabel">PARADOX I<br>FRIGIVNING ↔ SLAVERIET SOM BAS</span>
 </button>
 
 <!-- ============ EPOK 4: REPUBLIKENS KRIS ============ -->
@@ -759,7 +930,7 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
   Men morden räddade ingenting. De ledde bara till nya inbördeskrig, ännu blodigare än förut.</p>
 </article>
 
-<button class="pitem" data-px="px2" aria-label="Öppna paradoxen Res publica och envälde">
+<button class="pitem" data-px="px2" aria-label="Öppna paradoxen Folkstyre och de rikas styre">
   <span class="pring">
     <svg class="anim-fasces" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <g class="fa-fasces" stroke="#C19A3D" stroke-width="3" fill="none">
@@ -773,7 +944,7 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
       </g>
     </svg>
   </span>
-  <span class="plabel">PARADOX II<br>RES PUBLICA ↔ ENVÄLDE</span>
+  <span class="plabel">PARADOX II<br>FOLKSTYRE ↔ DE RIKAS STYRE</span>
 </button>
 
 <article class="tcard left" data-tag="politik" id="t-augustus">
@@ -979,124 +1150,11 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
 
 </div><!-- /timeline -->
 </main>
-<!-- ==================== PARADOXERNA ==================== -->
-<section class="paradoxes" id="paradoxes">
-  <div class="section-head">
-    <h2>Paradoxernas Rom</h2>
-    <div class="rule"></div>
-    <p class="section-intro">Roms historia är byggd på motsatser. Fem spänningar löper genom hela förloppet, var och en markerad med sin ikon i tidslinjen. Tryck på en paradox för att fälla ut den och ställa sidorna mot varandra.</p>
-  </div>
-
-  <div class="pxpanel collapsed" id="px1">
-    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px1-content">
-      <svg class="anim-chain" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#C19A3D" stroke-width="3.4"><ellipse cx="14" cy="32" rx="8" ry="11"/><ellipse cx="30" cy="32" rx="8" ry="11"/><g class="link-open"><path d="M40 21 a8 11 0 0 1 8 11 a8 11 0 0 1 -8 11"/></g></g></svg>
-      <div><h3>I · FRIHET ↔ SLAVERI</h3><div class="pxyears">ca 146–71 f.Kr., och hela rikets historia</div></div>
-      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-    <div class="pxcontent" id="px1-content">
-    <div class="pxbody">
-      <div class="pxside a"><h4>VÄGEN TILL FRIHET</h4>
-        <p>Rom var faktiskt antikens mest öppna samhälle för den som var ofri. En slav som blev frigiven blev inte bara
-        fri, utan också romersk medborgare. Det var otänkbart i Grekland. Frigivna kunde driva affärer, och deras
-        barn kunde klättra i samhället.</p>
-        <p>Den här möjligheten att avancera var en av Roms styrkor: i stället för att bara stänga ute besegrade folk
-        tog Rom upp dem i gemenskapen.</p></div>
-      <div class="pxside b"><h4>SLAVSAMHÄLLETS BRUTALITET</h4>
-        <p>Samtidigt byggde hela ekonomin på slaveri. Hundratusentals krigsfångar slet i gruvor och på de stora godsen,
-        och en enda senator kunde äga 400 slavar. Enligt lagen var en slav inte en människa utan en ägodel.</p>
-        <p>När Spartacus uppror slogs ner år 71 f.Kr. korsfästes 6 000 människor längs en enda väg. Den frihet Rom
-        var så stolt över gällde alltså inte alla.</p></div>
-    </div>
-    <div class="pxq"><b>ATT DISKUTERA</b>Kan ett samhälle kallas ”fritt” om friheten bygger på att andra är ofria? Finns det något i vår egen tid där några få har det bra tack vare att andra har det dåligt?</div>
-    </div>
-  </div>
-
-  <div class="pxpanel collapsed" id="px2">
-    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px2-content">
-      <svg class="anim-fasces" viewBox="0 0 64 64" aria-hidden="true"><g class="fa-fasces" stroke="#C19A3D" stroke-width="3" fill="none"><line x1="26" y1="10" x2="26" y2="54"/><line x1="32" y1="8" x2="32" y2="56"/><line x1="38" y1="10" x2="38" y2="54"/><line x1="22" y1="20" x2="42" y2="16" stroke-width="2.4"/><line x1="22" y1="46" x2="42" y2="42" stroke-width="2.4"/><path d="M38 18 q10 -2 10 8" stroke-width="2.6"/></g><g class="fa-crown" stroke="#C19A3D" stroke-width="3" fill="none" opacity="0"><path d="M14 44 L20 24 L28 38 L32 18 L36 38 L44 24 L50 44 Z"/><circle cx="32" cy="14" r="2.6" fill="#C19A3D"/></g></svg>
-      <div><h3>II · RES PUBLICA ↔ ENVÄLDE</h3><div class="pxyears">133–27 f.Kr.</div></div>
-      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-    <div class="pxcontent" id="px2-content">
-    <div class="pxbody">
-      <div class="pxside a"><h4>”REPUBLIKEN ÅTERSTÄLLD”</h4>
-        <p>Augustus kallade sig aldrig kung. Senaten fortsatte att mötas, val hölls, allt såg ut som förr. I sin egen
-        självbiografi skrev han att han hade ”befriat republiken från tyranni”. Han var ju bara <em>princeps</em>,
-        den förste bland medborgare.</p></div>
-      <div class="pxside b"><h4>ENVÄLDET BAKOM FASADEN</h4>
-        <p>Men i verkligheten hade Augustus samlat all makt hos sig själv: befälet över armén, vetorätt i politiken och
-        en propaganda som framställde honom som Roms räddare. Historikern Tacitus såg igenom det: freden var äkta, men
-        den byggde på att alla var för trötta för att göra motstånd. Republiken dog, utan att någon sa det högt.</p></div>
-    </div>
-    <div class="pxq"><b>ATT DISKUTERA</b>Spelar det någon roll om riksdag och val finns kvar, om en enda person ändå har all verklig makt? Känner du till länder i vår egen tid där det ser ut just så?</div>
-    </div>
-  </div>
-
-  <div class="pxpanel collapsed" id="px3">
-    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px3-content">
-      <svg class="anim-scale" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#C19A3D" stroke-width="3" fill="none"><line x1="32" y1="12" x2="32" y2="54"/><line x1="24" y1="54" x2="40" y2="54" stroke-width="3.6"/></g><g class="beam"><g stroke="#C19A3D" stroke-width="2.8" fill="none"><line x1="10" y1="18" x2="54" y2="18"/><line x1="10" y1="18" x2="10" y2="26"/><path d="M4 30 a7 5 0 0 0 12 0"/><line x1="54" y1="18" x2="54" y2="26"/><path d="M48 30 a7 5 0 0 0 12 0"/></g><circle cx="32" cy="18" r="3" fill="#C19A3D"/></g></svg>
-      <div><h3>III · PAX ROMANA ↔ ERÖVRINGSFRED</h3><div class="pxyears">27 f.Kr.–117 e.Kr.</div></div>
-      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-    <div class="pxcontent" id="px3-content">
-    <div class="pxbody">
-      <div class="pxside a"><h4>FREDENS ÅRHUNDRADEN</h4>
-        <p>I nästan 200 år rådde fred inom riket. Handeln blomstrade, städerna växte, och samma mynt och lagar gällde
-        från Skottland till Syrien. Aldrig förr hade så många människor fått leva i fred så länge. Augustus hyllades
-        som fredens väktare.</p></div>
-      <div class="pxside b"><h4>FRED GENOM SVÄRDET</h4>
-        <p>Men freden var byggd på erövring. Under samma tid kuvades Gallien blodigt, Dakien erövrades och gränskrigen
-        pågick hela tiden. Forskare är oeniga än idag: försvarade Rom bara sig självt och sina vänner, eller var
-        romarna helt enkelt giriga och maktlystna? Freden gällde <em>inuti</em> riket. Vid gränserna talade svärden.</p></div>
-    </div>
-    <div class="pxq"><b>ATT DISKUTERA</b>”De skapar en ödemark och kallar det fred”, lät Tacitus en fiende till Rom säga. Är det verklig fred, om den bygger på att man först har krossat alla motståndare?</div>
-    </div>
-  </div>
-
-  <div class="pxpanel collapsed" id="px4">
-    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px4-content">
-      <svg class="anim-flame" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#C19A3D" stroke-width="3" fill="none"><path d="M16 46 h32 l-4 8 h-24 Z"/></g><path class="fl" d="M32 14 C38 24 42 28 42 35 a10 10 0 0 1 -20 0 C22 28 27 22 32 14 Z" fill="none" stroke="#C19A3D" stroke-width="3"/><path class="fl fl2" d="M32 26 C35 30 37 32 37 36 a5 5 0 0 1 -10 0 C27 32 30 30 32 26 Z" fill="#C19A3D" opacity=".85"/></svg>
-      <div><h3>IV · TOLERANS ↔ FÖRFÖLJELSE</h3><div class="pxyears">ca 60–313 e.Kr.</div></div>
-      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-    <div class="pxcontent" id="px4-content">
-    <div class="pxbody">
-      <div class="pxside a"><h4>RIKET SOM ABSORBERADE GUDAR</h4>
-        <p>Rom var ovanligt öppet när det gällde religion. Gudar från Egypten, Mindre Asien och österut togs hela tiden
-        in i riket. Det viktiga var inte vad man trodde inne i huvudet, utan att man gjorde rätt offer. Så länge
-        gudarna hölls nöjda fick var och en dyrka vad de ville.</p></div>
-      <div class="pxside b"><h4>DE SOM VÄGRADE OFFRA</h4>
-        <p>Men de kristna vägrade offra till kejsaren, och det sågs inte som en trosfråga utan som svek mot staten.
-        Därför förföljdes de i omgångar. Sedan vände allt: Konstantin gjorde kristendomen tillåten år 313, och snart
-        var den statens egen religion. Nu var det i stället de gamla gudarna som trängdes undan.</p></div>
-    </div>
-    <div class="pxq"><b>ATT DISKUTERA</b>Rom förföljde inte de kristna för vad de trodde, utan för att de vägrade följa reglerna. Var Rom tolerant eller inte? Och varför blev det ofta mindre tolerant just när kristendomen väl hade vunnit?</div>
-    </div>
-  </div>
-
-  <div class="pxpanel collapsed" id="px5">
-    <div class="pxhead" role="button" tabindex="0" aria-expanded="false" aria-controls="px5-content">
-      <svg class="anim-column" viewBox="0 0 64 64" aria-hidden="true"><g class="col-stand" stroke="#C19A3D" stroke-width="3" fill="none"><line x1="12" y1="54" x2="52" y2="54"/><rect x="24" y="14" width="16" height="34"/><line x1="20" y1="14" x2="44" y2="14"/><line x1="20" y1="10" x2="44" y2="10"/><line x1="29" y1="18" x2="29" y2="44"/><line x1="35" y1="18" x2="35" y2="44"/></g><g class="col-arch" stroke="#C19A3D" stroke-width="3" fill="none" opacity="0"><line x1="12" y1="54" x2="52" y2="54"/><path d="M18 54 V30 a14 14 0 0 1 28 0 V54"/><path d="M24 54 V32 a8 8 0 0 1 16 0 V54"/><line x1="32" y1="10" x2="32" y2="18"/><line x1="28" y1="13" x2="36" y2="13"/></g></svg>
-      <div><h3>V · FALL ↔ TRANSFORMATION</h3><div class="pxyears">378–476 e.Kr., och därefter</div></div>
-      <span class="pxtoggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-    <div class="pxcontent" id="px5-content">
-    <div class="pxbody">
-      <div class="pxside a"><h4>KATASTROFEN</h4>
-        <p>Sett från väst ser det ut som ett fall: armén krossas vid Adrianopel 378, Rom plundras 410 och den siste
-        kejsaren avsätts 476. Ekonomin rasar, städerna krymper, vägarna förfaller. Forskaren Demandt har räknat till
-        över 200 föreslagna orsaker till fallet, vilket kanske betyder att ingen enda av dem räcker som förklaring.</p></div>
-      <div class="pxside b"><h4>FORTSÄTTNINGEN</h4>
-        <p>Men nyare forskning talar hellre om förvandling än om fall. Östra riket levde vidare i tusen år. De nya
-        germanska kungarna tog över romersk lag, latin och förvaltning. Kyrkan ärvde rikets uppbyggnad, och påven bär
-        än idag en gammal romersk titel. Latinet lever kvar i franskan, spanskan och italienskan. Föll Rom, eller
-        bytte det bara skepnad?</p></div>
-    </div>
-    <div class="pxq"><b>ATT DISKUTERA</b>Om romersk lag, latin och kyrka levde vidare långt efteråt, vad var det egentligen som ”föll” år 476? Och vem är det som bestämmer när en hel civilisation ska räknas som slut?</div>
-    </div>
   </div>
 </section>
-
+<section class="fold">
+  <div class="foldhead"><button type="button" class="foldbtn" aria-expanded="false" aria-controls="fold-gal"><span>PERSONGALLERIET<small>17 personer i tre grupper</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="foldbody" id="fold-gal" hidden>
 <!-- ==================== PERSONGALLERI ==================== -->
 <div class="section-head" id="galleri">
   <h2>Persongalleriet</h2>
@@ -1435,6 +1493,12 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
 
 </div><!-- /gallery -->
 </div>
+
+  </div>
+</section>
+<section class="fold">
+  <div class="foldhead"><button type="button" class="foldbtn" aria-expanded="false" aria-controls="fold-gloss"><span>ORDLISTAN<small>37 begrepp, A–Ö</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="foldbody" id="fold-gloss" hidden>
 <!-- ==================== ORDLISTA ==================== -->
 <div class="section-head" id="ordlista">
   <h2>Ordlistan</h2>
@@ -1447,6 +1511,11 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
 </div>
 <div class="wrap">
   <dl class="glist" id="glist"></dl>
+</div>
+
+
+  </div>
+</section>
 </div>
 
 <!-- ==================== KÄLLOR ==================== -->
@@ -1478,6 +1547,7 @@ footer .spqr{font-size:1.4rem;font-weight:900;color:var(--gold-bright);letter-sp
 <div id="tip" role="tooltip"></div>
 
 <script>
+
 /* ==================== ORDLISTA / BEGREPP ==================== */
 const GLOSSARY = {
   "annona":{t:"Annona",tag:"liv",def:"Statlig gratisutdelning av spannmål (senare även vin och olja) till Roms fattiga. Kärnan i politiken ”bröd och skådespel”.",card:"t-miljonstaden"},
@@ -1569,48 +1639,247 @@ document.addEventListener('click', e=>{
 function hideTip(){ tip.style.display='none'; tipOpenFor=null; }
 window.addEventListener('scroll', ()=>{ if(tipOpenFor) hideTip(); }, {passive:true});
 
-/* ---------- Taggfilter ---------- */
-const activeTags = new Set(['politik','militar','liv']);
-document.querySelectorAll('.chip').forEach(chip=>{
-  chip.addEventListener('click', ()=>{
-    const t = chip.dataset.tag;
-    if(activeTags.has(t) && activeTags.size===1){
-      // sista aktiva: slå på alla igen
-      ['politik','militar','liv'].forEach(x=>activeTags.add(x));
-    } else if(activeTags.has(t)){
-      activeTags.delete(t);
-    } else {
-      activeTags.add(t);
-    }
-    document.querySelectorAll('.chip').forEach(c=>{
-      c.classList.toggle('off', !activeTags.has(c.dataset.tag));
-    });
-    document.querySelectorAll('.tcard').forEach(card=>{
-      card.style.display = activeTags.has(card.dataset.tag) ? '' : 'none';
-    });
+
+/* ---------- Hopfällbara delar ---------- */
+function setFold(btn, open){
+  btn.setAttribute('aria-expanded', String(open));
+  document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+}
+document.querySelectorAll('.foldbtn').forEach(b=>{
+  b.addEventListener('click', ()=> setFold(b, b.getAttribute('aria-expanded') !== 'true'));
+});
+function goTo(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const body = el.closest('.foldbody');
+  if(body && body.hidden) setFold(document.querySelector('[aria-controls="'+body.id+'"]'), true);
+  requestAnimationFrame(()=>{
+    el.scrollIntoView({behavior:'smooth', block: id.startsWith('ep') || id==='ordlista' || id==='galleri' ? 'start' : 'center'});
+    el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 1800);
   });
+}
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]');
+  if(!a) return;
+  const id = a.getAttribute('href').slice(1);
+  const el = id && document.getElementById(id);
+  if(!el) return;
+  const body = el.closest('.foldbody');
+  if(body && body.hidden){ e.preventDefault(); goTo(id); }
 });
 
-/* ---------- Paradoxpaneler: fäll ihop / ut ---------- */
+/* ---------- Paradoxpaneler: en uppslagen åt gången ---------- */
 function setPanel(panel, collapsed){
   panel.classList.toggle('collapsed', collapsed);
   panel.querySelector('.pxhead').setAttribute('aria-expanded', String(!collapsed));
 }
+function openParadox(id){
+  document.querySelectorAll('.pxpanel').forEach(p=> setPanel(p, p.id !== id));
+  const t = document.getElementById(id);
+  if(t) t.scrollIntoView({block:'start'});
+}
 document.querySelectorAll('.pxpanel .pxhead').forEach(head=>{
   const panel = head.closest('.pxpanel');
-  head.addEventListener('click', ()=> setPanel(panel, !panel.classList.contains('collapsed')));
+  head.addEventListener('click', ()=>{
+    if(panel.classList.contains('collapsed')) openParadox(panel.id);
+    else setPanel(panel, true);
+  });
   head.addEventListener('keydown', e=>{
     if(e.key==='Enter' || e.key===' '){ e.preventDefault(); head.click(); }
   });
 });
+document.querySelectorAll('[data-px]').forEach(el=> el.addEventListener('click', ()=> openParadox(el.dataset.px)));
 
-/* ---------- Paradoxikoner & pdots → öppna panelen och scrolla dit ---------- */
-document.querySelectorAll('[data-px]').forEach(el=>{
-  el.addEventListener('click', ()=>{
-    const target = document.getElementById(el.dataset.px);
-    if(!target) return;
-    setPanel(target, false); // se till att den är utfälld
-    target.scrollIntoView({behavior:'smooth', block:'start'});
+/* ---------- Pröva dig själv: sortera påståenden ---------- */
+const SORT = {
+ "px1": [
+  {
+   "t": "En frigiven slav blev romersk medborgare.",
+   "side": "a",
+   "why": "I Grekland fanns inget sådant. Frigivna kunde driva affärer, och deras barn kunde klättra i samhället.",
+   "card": "t-spartacus"
+  },
+  {
+   "t": "Gods och gruvor drevs av hundratusentals slavar.",
+   "side": "b",
+   "why": "Utan slavarbetet hade den romerska ekonomin inte fungerat. Slavarna var krigsfångar från Roms erövringar.",
+   "card": "t-latifundia"
+  },
+  {
+   "t": "Frigivna slavar kunde driva egna affärer.",
+   "side": "a",
+   "why": "Frigivning var en väg ut för den enskilde, och möjligheten att avancera var en av Roms styrkor.",
+   "card": "t-spartacus"
+  },
+  {
+   "t": "Spartacus uppror slogs ner med 6 000 korsfästa.",
+   "side": "b",
+   "why": "Ett uppror mot slaveriet besvarades med våld. Korsen stod längs Via Appia, mil efter mil, som en varning till andra slavar.",
+   "card": "t-spartacus"
+  }
+ ],
+ "px2": [
+  {
+   "t": "Två konsuler valdes för ett år i taget.",
+   "side": "a",
+   "why": "Ingen skulle kunna härska ensam, och därför delades makten och byttes ut varje år.",
+   "card": "t-institutioner"
+  },
+  {
+   "t": "I folkförsamlingen röstade de rikaste först.",
+   "side": "b",
+   "why": "Ofta var saken avgjord innan de fattiga fick säga sitt.",
+   "card": "t-institutioner"
+  },
+  {
+   "t": "Plebejerna fick folktribuner som kunde stoppa beslut.",
+   "side": "a",
+   "why": "Folktribunerna gav vanliga medborgare ett vapen mot överklassen, och ingen fick röra dem.",
+   "card": "t-standskampen"
+  },
+  {
+   "t": "Bröderna Gracchus mördades efter att ha försökt dela ut jord till de fattiga.",
+   "side": "b",
+   "why": "Överklassen blev rasande, och båda bröderna mördades. Därefter kunde politik i Rom avgöras med våld.",
+   "card": "t-gracchus"
+  }
+ ],
+ "px3": [
+  {
+   "t": "Ett gemensamt mynt gällde från Skottland till Syrien.",
+   "side": "a",
+   "why": "Denaren gjorde handeln enkel, och över 80 000 kilometer stenlagda vägar band ihop riket.",
+   "card": "t-handel"
+  },
+  {
+   "t": "Trajanus erövrade Dakien, dagens Rumänien.",
+   "side": "b",
+   "why": "Under hans styre blev riket som störst, med krig ända bort mot dagens Irak.",
+   "card": "t-trajanus"
+  },
+  {
+   "t": "Augustus gjorde slut på inbördeskrigen genom att vinna slaget vid Actium år 31 f.Kr.",
+   "side": "a",
+   "why": "Det var inbördeskrigen som hade slitit sönder Rom. Därefter rådde fred inom riket i nästan 200 år.",
+   "card": "t-augustus"
+  },
+  {
+   "t": "Rom förde krig mot Partherriket i öster.",
+   "side": "b",
+   "why": "Konflikten med Partherriket pågick i århundraden. Freden gällde inuti riket, men vid gränsen fortsatte kriget.",
+   "card": "t-trajanus"
+  }
+ ],
+ "px4": [
+  {
+   "t": "Rom välkomnade gudar som Isis från Egypten.",
+   "side": "a",
+   "why": "Gudar från Egypten, Mindre Asien och österut togs hela tiden in i riket.",
+   "card": "t-religion"
+  },
+  {
+   "t": "De kristna förföljdes i omgångar för att de vägrade offra till kejsaren.",
+   "side": "b",
+   "why": "Offret var ett bevis på lojalitet. Att vägra sågs som svek mot staten, inte som en trosfråga.",
+   "card": "t-milano"
+  },
+  {
+   "t": "Var och en fick dyrka vad den ville, om gudarna hölls nöjda.",
+   "side": "a",
+   "why": "Religion handlade om att göra rätt offer och riter, inte om vad man trodde.",
+   "card": "t-religion"
+  },
+  {
+   "t": "När riket gjorde kristendomen till sin religion trängdes de gamla gudarna undan.",
+   "side": "b",
+   "why": "Konstantin gjorde kristendomen tillåten år 313, och innan hundraåret var slut var den statens egen religion.",
+   "card": "t-milano"
+  }
+ ],
+ "px5": [
+  {
+   "t": "Armén krossades vid Adrianopel år 378.",
+   "side": "a",
+   "why": "Goterna besegrade den romerska armén och kejsar Valens dödades. Det var slutet på Roms militära övertag.",
+   "card": "t-adrianopel"
+  },
+  {
+   "t": "Östra riket levde vidare i tusen år.",
+   "side": "b",
+   "why": "Som det bysantinska riket fortsatte det långt efter 476.",
+   "card": "t-fallet"
+  },
+  {
+   "t": "Den siste kejsaren i väst avsattes år 476.",
+   "side": "a",
+   "why": "Det brukar räknas som slutet på antikens Rom.",
+   "card": "t-fallet"
+  },
+  {
+   "t": "Germanska kungar tog över romersk lag, latin och förvaltning.",
+   "side": "b",
+   "why": "Kyrkan ärvde rikets uppbyggnad, och latinet lever kvar i franskan, spanskan och italienskan.",
+   "card": "t-fallet"
+  }
+ ]
+};
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function sentence(x){ return x.toLowerCase().replace(/\p{L}/u, c=>c.toUpperCase()); }
+function buildSort(px){
+  const panel = document.getElementById(px);
+  const host = panel.querySelector('.sortwrap');
+  const name = {
+    a: panel.querySelector('.pxside.a h4').textContent.trim(),
+    b: panel.querySelector('.pxside.b h4').textContent.trim()
+  };
+  host.innerHTML = '<b>PRÖVA DIG SJÄLV</b><p class="sort-intro">Varje påstående är ett exempel på sida A eller sida B ovan. Välj vilken. Du får svar direkt.</p><ol class="slist"></ol><p class="sres" aria-live="polite"></p>';
+  const list = host.querySelector('.slist');
+  const res = host.querySelector('.sres');
+  let answered = 0, right = 0;
+  const items = shuffle(SORT[px].slice());
+  items.forEach(item=>{
+    const li = document.createElement('li');
+    li.className = 'sitem';
+    li.innerHTML = '<p class="stext"></p><div class="sbtns"><button type="button" data-s="a"></button><button type="button" data-s="b"></button></div><p class="sfb" hidden></p>';
+    li.querySelector('.stext').textContent = item.t;
+    li.querySelector('[data-s="a"]').textContent = 'SIDA A · ' + name.a;
+    li.querySelector('[data-s="b"]').textContent = 'SIDA B · ' + name.b;
+    li.querySelectorAll('.sbtns button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const ok = btn.dataset.s === item.side;
+        li.classList.add(ok ? 'right' : 'wrong');
+        li.querySelectorAll('.sbtns button').forEach(b=>{
+          b.disabled = true;
+          if(b.dataset.s === item.side) b.classList.add('correct');
+          else if(b === btn) b.classList.add('miss');
+        });
+        const card = document.getElementById(item.card);
+        const cardName = card ? card.querySelector('h3').textContent : '';
+        const fb = li.querySelector('.sfb');
+        fb.hidden = false;
+        const sideTxt = 'sida '+item.side.toUpperCase()+': '+sentence(name[item.side]);
+        fb.innerHTML = '<b>'+(ok ? 'RÄTT' : 'FEL')+'</b> '+(ok ? 'Sida '+sideTxt.slice(5) : 'Det hör till '+sideTxt)+'.<br>'+item.why+
+          (card ? '<br>Händelse i tidslinjen: <a href="#'+item.card+'">'+cardName+' →</a>' : '');
+        answered++; if(ok) right++;
+        if(answered === items.length){
+          res.innerHTML = right+' av '+items.length+' rätt.<button type="button" class="sredo">Gör om</button>';
+          res.querySelector('.sredo').addEventListener('click', ()=> buildSort(px));
+        }
+      });
+    });
+    list.appendChild(li);
+  });
+}
+Object.keys(SORT).forEach(buildSort);
+
+/* ---------- "X i galleriet"-knappar i tidslinjen ---------- */
+document.querySelectorAll('.plink[data-person]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const card = document.getElementById('p-'+btn.dataset.person);
+    if(!card) return;
+    card.classList.add('open');
+    card.setAttribute('aria-expanded','true');
+    goTo('p-'+btn.dataset.person);
   });
 });
 
@@ -1651,17 +1920,6 @@ document.querySelectorAll('.pcard').forEach(card=>{
   });
 });
 
-/* ---------- "X i galleriet"-knappar i tidslinjen ---------- */
-document.querySelectorAll('.plink[data-person]').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const card = document.getElementById('p-'+btn.dataset.person);
-    if(!card) return;
-    card.classList.add('open');
-    card.setAttribute('aria-expanded','true');
-    card.scrollIntoView({behavior:'smooth', block:'center'});
-  });
-});
-
 /* ---------- Markören på den horisontella epok-linjen ---------- */
 const EPOCHS = [
   {id:'ep1', start:0,    end:19.8},
@@ -1685,6 +1943,7 @@ function epochBounds(i){
 }
 
 function updateMarker(){
+  if(!tl.offsetParent) return; // tidslinjen är hopfälld
   const probe = window.scrollY + window.innerHeight * 0.4;
   const tlTop = tl.getBoundingClientRect().top + window.scrollY;
   const tlBottom = tl.getBoundingClientRect().bottom + window.scrollY;
