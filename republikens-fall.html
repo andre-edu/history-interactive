@@ -388,7 +388,7 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
 .val{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;width:100%;text-align:left;font:inherit;color:var(--text);background:var(--navy-700);border:1px solid var(--axel);border-left:5px solid var(--c);padding:12px 16px 12px 12px;cursor:pointer;border-radius:var(--radie);transition:background .15s ease,border-color .15s ease;}
 .val .bok{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);color:var(--c);font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;}
 .val .vt{display:block;font-weight:600;}
-.val .vs{display:block;font-size:.9rem;color:var(--text-dampad);margin-top:4px;}
+.val .vs{display:block;font-size:.9rem;color:var(--text-dampad);margin-top:4px;min-height:2.9em;}
 .val:hover{background:var(--navy-600);}
 .val:focus-visible{outline:2px solid var(--gold-ljus);outline-offset:2px;}
 .val[aria-pressed="true"]{background:var(--navy-600);border-color:var(--c);}
@@ -421,6 +421,20 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
 .debattkort .dittmark{display:none;font-family:'Lora',serif;font-style:italic;color:var(--c);font-size:.9rem;margin:0 0 8px;}
 .debattkort.dittsvar .dittmark{display:block;}
 .debattkort h4 .bok{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--c);color:var(--c);font-size:.85rem;margin-right:8px;vertical-align:2px;}
+/* ---------- Jämnare disposition ---------- */
+.ingang{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start;}
+.ingang .ingangtext{grid-column:1;}
+.ingang .forstaval{grid-column:2;margin-top:0;padding-top:34px;}
+.ingang .teckenforklaring{grid-column:1 / -1;}
+.ingang .forstaval .avsnittsrubrik{margin-top:0;}
+.ingang .ingangtext .overrubrik{margin-bottom:10px;}
+.ingang p{max-width:none;}
+p,li,.svar,.val .vs,.vagsvar,.avsnittsingress{text-wrap:pretty;}
+h1,h2,h3,h4,.vt{text-wrap:balance;}
+.fraga{text-wrap:pretty;}
+.kontroll,.overgang,.vagning{max-width:760px;margin-left:auto;margin-right:auto;}
+.kontroll .fraga{max-width:none;}
+@media (max-width:860px){.ingang{display:block;}.ingang .forstaval{padding-top:10px;}}
 @media (max-width:640px){.rutor{grid-template-columns:repeat(3,1fr);}.vagning,.monster{padding:20px 16px;}}
 </style>
 </head>
@@ -535,11 +549,12 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
 <div class="omslutning">
 
   <header class="ingang">
-    <p class="overrubrik">Romerska republikens fall, 133–27 f.Kr.</p>
+    <div class="ingangtext"><p class="overrubrik">Romerska republikens fall, 133–27 f.Kr.</p>
     <h1>Vem dödade den romerska republiken?</h1>
     <p>Rom hade ingen kung. Valda ämbetsmän och en senat styrde i nästan 500 år. År 27&nbsp;f.Kr. hade en enda man all makt. <strong>Varför föll republiken?</strong></p>
     <p>Det började år 133&nbsp;f.Kr. Folktribunen Tiberius Gracchus, vald för att skydda vanliga romare mot senaten, ville ge jord till de fattiga. Senatorer slog ihjäl honom med stolsben. Ingen åtalades.</p>
     <p>Historiker har fem svar på varför republiken föll, A till E. Du väljer ett nu. Efter varje fas väljer du det svar som fasen stödjer mest, och till sist ser du hur dina val fördelade sig.</p>
+    </div>
     <div class="forstaval" id="forstaval">
       <h2 class="avsnittsrubrik">Vilket svar tror du mest på just nu?</h2>
       <p class="avsnittsingress">Du får byta senare.</p>
@@ -3045,7 +3060,7 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
           <h4>Romarna blev giriga</h4>
           <span class="foretradare">Sallustius och Livius, båda samtida med förloppets slut</span>
           <dl>
-            <dt>Tesen</dt><dd>Pengarna från erövringarna gjorde romarna giriga och maktlystna. Politikerna tänkte mest på sin egen vinning.</dd>
+            <dt>Tesen</dt><dd>Pengarna från erövringarna gjorde romarna giriga och maktlystna, och politikerna satte sin egen vinning före statens.</dd>
             <dt>Talar för</dt><dd>Romerska författare som Sallustius och Livius skrev att moralen hade förfallit. Mutorna i kriget mot Jugurtha passar med det.</dd>
             <dt>Invändning</dt><dd>Förklaringen är moralisk snarare än politisk. Den säger inte hur besluten faktiskt gick till.</dd>
           </dl>
@@ -3055,17 +3070,17 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
           <h4>Bönderna och soldaterna</h4>
           <span class="foretradare">Peter Brunt och andra som räknat på befolkning och krigstjänst</span>
           <dl>
-            <dt>Tesen</dt><dd>Många bönder förlorade sin jord och blev fattiga. De blev soldater som var beroende av sin general för lön och mark, och då kunde generalerna bygga egna arméer.</dd>
+            <dt>Tesen</dt><dd>Bönder som förlorat sin jord blev soldater och fick lön och mark av sin general. Då kunde generalerna bygga egna arméer.</dd>
             <dt>Talar för</dt><dd>År 133 delades jord ut. År 107 tog Marius in fattiga män utan egendom i armén. År 88 marscherade Sulla mot Rom med sina soldater. År 49 gick Caesar med sin armé över Rubicon.</dd>
             <dt>Invändning</dt><dd>Bönder förlorade sin jord redan hundra år tidigare, men då hotades inte republiken. Varför just nu?</dd>
           </dl>
         </article>
 
         <article class="debattkort" data-i="2"><span class="dittmark">Ditt svar</span>
-          <h4>Reglerna passade inte ett stort rike</h4>
+          <h4>Reglerna passade inte riket</h4>
           <span class="foretradare">Vanlig i modern forskning om republikens institutioner</span>
           <dl>
-            <dt>Tesen</dt><dd>Rom skapade sina regler för en stad. Ämbetsmän som valdes för ett år i taget räckte inte för att styra länder runt hela Medelhavet, och undantagen blev vanligare än reglerna.</dd>
+            <dt>Tesen</dt><dd>Reglerna skapades för en stad. Ämbetsmän som valdes för ett år i taget räckte inte till för ett rike runt hela Medelhavet.</dd>
             <dt>Talar för</dt><dd>År 67 fick Pompejus ett befäl över hela Medelhavet i tre år för att bekämpa sjörövare. Därefter förfogade han i fem år över arméer, flottor och kungadömen i öster utan att någon kontrollerade honom.</dd>
             <dt>Invändning</dt><dd>Systemet klarade faktiskt Hannibal och två hundra år av expansion före år 133.</dd>
           </dl>
@@ -3075,7 +3090,7 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
           <h4>Några män ville ha makt</h4>
           <span class="foretradare">Den äldsta förklaringen, och den vanligaste i skolböcker</span>
           <dl>
-            <dt>Tesen</dt><dd>Caesar, Pompejus, Sulla och Marius satte sin egen makt före Roms bästa och drog med sig alla andra.</dd>
+            <dt>Tesen</dt><dd>Caesar, Pompejus, Sulla och Marius ville ha makt för egen del. De satte den före Roms bästa och drog med sig alla andra.</dd>
             <dt>Talar för</dt><dd>Varje avgörande steg togs av en namngiven person som kunde ha valt annorlunda.</dd>
             <dt>Invändning</dt><dd>Ambitiösa män fanns även under de århundraden då systemet höll dem tillbaka.</dd>
           </dl>
@@ -3085,7 +3100,7 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
           <h4>Frågan är fel ställd</h4>
           <span class="foretradare">Mary Beard och andra som ifrågasätter själva frågan</span>
           <dl>
-            <dt>Tesen</dt><dd>Folket styrde aldrig republiken, så det fanns inget att mörda. Att år 133 räknas som början har historiker bestämt i efterhand.</dd>
+            <dt>Tesen</dt><dd>Folket styrde aldrig republiken, så den gick inte att mörda. Att just år 133 blev början har historiker bestämt först i efterhand.</dd>
             <dt>Talar för</dt><dd>Många av dem som levde då tycks inte ha uppfattat att något tog slut.</dd>
             <dt>Invändning</dt><dd>Något förändrades ändå, och Augustus egna texter visar att han visste att det var nytt.</dd>
           </dl>
@@ -3175,7 +3190,7 @@ footer{margin-top:60px;font-size:.85rem;color:var(--gra);}
 
 
   /* ===== Tesprövning ===== */
-  var TES = [{"t": "Romarna blev giriga", "tesen": "Pengarna från erövringarna gjorde romarna giriga och maktlystna. Politikerna tänkte mest på sin egen vinning.", "stod": "Romerska författare som Sallustius och Livius skrev att moralen hade förfallit. Mutorna i kriget mot Jugurtha passar med det.", "inv": "Förklaringen är moralisk snarare än politisk. Den säger inte hur besluten faktiskt gick till."}, {"t": "Bönderna och soldaterna", "tesen": "Många bönder förlorade sin jord och blev fattiga. De blev soldater som var beroende av sin general för lön och mark, och då kunde generalerna bygga egna arméer.", "stod": "År 133 delades jord ut. År 107 tog Marius in fattiga män utan egendom i armén. År 88 marscherade Sulla mot Rom med sina soldater. År 49 gick Caesar med sin armé över Rubicon.", "inv": "Bönder förlorade sin jord redan hundra år tidigare, men då hotades inte republiken. Varför just nu?"}, {"t": "Reglerna passade inte ett stort rike", "tesen": "Rom skapade sina regler för en stad. Ämbetsmän som valdes för ett år i taget räckte inte för att styra länder runt hela Medelhavet, och undantagen blev vanligare än reglerna.", "stod": "År 67 fick Pompejus ett befäl över hela Medelhavet i tre år för att bekämpa sjörövare. Därefter förfogade han i fem år över arméer, flottor och kungadömen i öster utan att någon kontrollerade honom.", "inv": "Systemet klarade faktiskt Hannibal och två hundra år av expansion före år 133."}, {"t": "Några män ville ha makt", "tesen": "Caesar, Pompejus, Sulla och Marius satte sin egen makt före Roms bästa och drog med sig alla andra.", "stod": "Varje avgörande steg togs av en namngiven person som kunde ha valt annorlunda.", "inv": "Ambitiösa män fanns även under de århundraden då systemet höll dem tillbaka."}, {"t": "Frågan är fel ställd", "tesen": "Folket styrde aldrig republiken, så det fanns inget att mörda. Att år 133 räknas som början har historiker bestämt i efterhand.", "stod": "Många av dem som levde då tycks inte ha uppfattat att något tog slut.", "inv": "Något förändrades ändå, och Augustus egna texter visar att han visste att det var nytt."}];
+  var TES = [{"t": "Romarna blev giriga", "tesen": "Pengarna från erövringarna gjorde romarna giriga och maktlystna, och politikerna satte sin egen vinning före statens.", "stod": "Romerska författare som Sallustius och Livius skrev att moralen hade förfallit. Mutorna i kriget mot Jugurtha passar med det.", "inv": "Förklaringen är moralisk snarare än politisk. Den säger inte hur besluten faktiskt gick till."}, {"t": "Bönderna och soldaterna", "tesen": "Bönder som förlorat sin jord blev soldater och fick lön och mark av sin general. Då kunde generalerna bygga egna arméer.", "stod": "År 133 delades jord ut. År 107 tog Marius in fattiga män utan egendom i armén. År 88 marscherade Sulla mot Rom med sina soldater. År 49 gick Caesar med sin armé över Rubicon.", "inv": "Bönder förlorade sin jord redan hundra år tidigare, men då hotades inte republiken. Varför just nu?"}, {"t": "Reglerna passade inte riket", "tesen": "Reglerna skapades för en stad. Ämbetsmän som valdes för ett år i taget räckte inte till för ett rike runt hela Medelhavet.", "stod": "År 67 fick Pompejus ett befäl över hela Medelhavet i tre år för att bekämpa sjörövare. Därefter förfogade han i fem år över arméer, flottor och kungadömen i öster utan att någon kontrollerade honom.", "inv": "Systemet klarade faktiskt Hannibal och två hundra år av expansion före år 133."}, {"t": "Några män ville ha makt", "tesen": "Caesar, Pompejus, Sulla och Marius ville ha makt för egen del. De satte den före Roms bästa och drog med sig alla andra.", "stod": "Varje avgörande steg togs av en namngiven person som kunde ha valt annorlunda.", "inv": "Ambitiösa män fanns även under de århundraden då systemet höll dem tillbaka."}, {"t": "Frågan är fel ställd", "tesen": "Folket styrde aldrig republiken, så den gick inte att mörda. Att just år 133 blev början har historiker bestämt först i efterhand.", "stod": "Många av dem som levde då tycks inte ha uppfattat att något tog slut.", "inv": "Något förändrades ändå, och Augustus egna texter visar att han visste att det var nytt."}];
   var BOK = ['A','B','C','D','E'];
   var FARG = ['#e0b050','#e07a62','#5cc0b6','#b79be0','#8fb8e6'];
   var FASNAMN = ['Bröderna Gracchus','Marius och Sulla','Pompejus och Catilina','Triumviratet och Gallien','Inbördeskrig och Caesars mord','Actium och Augustus'];
