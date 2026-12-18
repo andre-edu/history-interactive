@@ -1,310 +1,793 @@
-
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medeltidens dominoeffekt · 900–1523</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@400;500&display=swap');
-.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-.kn{position:absolute;cursor:pointer;border-radius:8px;padding:9px 11px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .25s,box-shadow .25s}
-.kn:hover{filter:brightness(1.07)}
-@keyframes kring{0%,100%{box-shadow:0 0 0 0 transparent}55%{box-shadow:0 0 0 6px var(--kpc,transparent)}}
-.kring{animation:kring 1.7s ease-in-out infinite}
-</style>
+:root{
+  --bg:#0f1115;
+  --bg-panel:#161920;
+  --bg-card:#1b2029;
+  --border:#2a303c;
+  --border-hi:#3d4657;
+  --text:#ece7dc;
+  --muted:#9aa3b2;
+  --dim:#667082;
 
+  --k:#5b8fd4; --k-bg:rgba(91,143,212,.11); --k-br:rgba(91,143,212,.45);
+  --s:#d4a74a; --s-bg:rgba(212,167,74,.11); --s-br:rgba(212,167,74,.45);
+  --p:#d96d43; --p-bg:rgba(217,109,67,.11); --p-br:rgba(217,109,67,.45);
+  --m:#d64545; --m-bg:rgba(214,69,69,.16);  --m-br:rgba(214,69,69,.65);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  background:radial-gradient(ellipse at top,#171c26 0%,var(--bg) 68%);
+  color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  line-height:1.5;
+  padding:22px clamp(14px,3vw,36px) 36px;
+}
+
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+.shell{
+  max-width:1520px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* ── HEADER ── */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.eyebrow{
+  font-size:10px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--s);
+  margin-bottom:4px;
+  font-weight:600;
+}
+h1{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(1.45rem,2.4vw,2.05rem);
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.15;
+}
+.subtitle{
+  font-size:.82rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.btn{
+  appearance:none;
+  background:var(--bg-card);
+  color:var(--text);
+  border:1px solid var(--border-hi);
+  border-radius:6px;
+  padding:7px 13px;
+  font-family:inherit;
+  font-size:.78rem;
+  font-weight:500;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:background .18s,border-color .18s,transform .12s;
+}
+.btn:hover{background:#232936;border-color:var(--s)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{
+  background:linear-gradient(180deg,#c99a3e,#a57c2b);
+  border-color:#dfb55e;
+  color:#111318;
+  font-weight:600;
+}
+.btn-primary:hover{background:linear-gradient(180deg,#d8aa4d,#b58932);border-color:#f0c975}
+.btn-icon{padding:7px 10px}
+.btn:disabled{opacity:.35;cursor:default;pointer-events:none}
+
+/* ── LEGEND & PROGRESS ── */
+.meta-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.legend{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.leg-item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:.68rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:500;
+}
+.leg-dot{width:9px;height:9px;border-radius:50%}
+
+.prog-inline{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:190px;
+  opacity:0;
+  transition:opacity .25s;
+}
+.prog-inline.show{opacity:1}
+.prog-track{
+  flex:1;
+  height:4px;
+  background:var(--border);
+  border-radius:99px;
+  overflow:hidden;
+}
+.prog-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--s),#f0ca75);
+  border-radius:99px;
+}
+.prog-txt{
+  font-size:.72rem;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  min-width:40px;
+  text-align:right;
+}
+
+/* ── DIAGRAM CANVAS ── */
+.board-scroll{
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:var(--bg-panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.03);
+}
+.board-inner{
+  position:relative;
+  width:100%;
+  min-width:1160px;
+  aspect-ratio:1560 / 490;
+}
+#kksvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+#kknodes{
+  position:absolute;
+  inset:0;
+}
+
+.kc{
+  transition:opacity .28s ease,stroke .28s ease,stroke-width .28s ease;
+}
+.kc.flow{
+  stroke-dasharray:6 5;
+  animation:dashFlow 1.2s linear infinite;
+}
+@keyframes dashFlow{
+  from{stroke-dashoffset:22}
+  to{stroke-dashoffset:0}
+}
+
+/* ── NODES ── */
+.kn{
+  position:absolute;
+  cursor:pointer;
+  border-radius:9px;
+  padding:clamp(6px,.65vw,10px) clamp(8px,.8vw,12px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:var(--bg-card);
+  border:1px solid var(--nc-br);
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+  transition:transform .2s cubic-bezier(.25,1,.5,1),opacity .25s,box-shadow .25s,border-color .25s,background .25s;
+  overflow:hidden;
+}
+.kn::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2.5px;
+  background:var(--nc);
+  opacity:.85;
+}
+.kn:hover{
+  transform:translateY(-2px);
+  border-color:var(--nc);
+  box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1px var(--nc-br);
+}
+.kn.mega{
+  background:linear-gradient(155deg,#2a1618 0%,#1c1519 100%);
+  border-color:var(--m-br);
+}
+.kn.dimmed{opacity:.18}
+.kn.neighbor{border-color:var(--nc)}
+.kn.selected{
+  background:linear-gradient(155deg,var(--nc-bg) 0%,#1d2330 100%);
+  border:1.5px solid var(--nc);
+  box-shadow:0 0 0 3px var(--nc-bg),0 10px 26px rgba(0,0,0,.55);
+  z-index:4;
+}
+.kn.mega.selected{
+  background:linear-gradient(155deg,#5a1717 0%,#2d1215 100%);
+}
+
+.kn-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:4px;
+}
+.kn-yr{
+  font-size:clamp(8px,.58vw,9.5px);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:500;
+}
+.kn-ic{
+  width:clamp(12px,1vw,15px);
+  height:clamp(12px,1vw,15px);
+  color:var(--nc);
+  flex-shrink:0;
+}
+.kn-ti{
+  font-size:clamp(10px,.78vw,12px);
+  font-weight:600;
+  line-height:1.22;
+  white-space:pre-line;
+  color:var(--text);
+}
+.kn.mega .kn-ti{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(11px,.9vw,13.5px);
+  letter-spacing:.03em;
+}
+.kn-sh{
+  font-size:clamp(8.5px,.62vw,10px);
+  color:var(--muted);
+  line-height:1.25;
+}
+
+/* ── DETAIL PANEL ── */
+.detail-card{
+  background:var(--bg-panel);
+  border:1px solid var(--border);
+  border-left:3px solid var(--border-hi);
+  border-radius:10px;
+  padding:18px 22px;
+  min-height:142px;
+  display:flex;
+  align-items:center;
+  transition:border-left-color .25s;
+}
+.detail-empty{
+  width:100%;
+  text-align:center;
+  color:var(--muted);
+  font-size:.88rem;
+  font-style:italic;
+}
+.detail-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);
+  gap:22px;
+  align-items:start;
+}
+.det-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+}
+.det-badge{
+  width:38px;
+  height:38px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.det-badge svg{width:20px;height:20px}
+.det-meta{
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.det-title{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(1.1rem,1.6vw,1.35rem);
+  font-weight:700;
+  line-height:1.2;
+}
+.det-text{
+  font-size:.9rem;
+  line-height:1.7;
+  color:#c9cfda;
+  margin-bottom:10px;
+}
+.det-ko{
+  font-size:.84rem;
+  font-style:italic;
+  font-weight:500;
+}
+
+/* Orsaker & konsekvenser-kolumn */
+.det-links{
+  background:rgba(255,255,255,.02);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.link-group-lbl{
+  font-size:.65rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--dim);
+  margin-bottom:5px;
+  font-weight:600;
+}
+.pill-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.link-pill{
+  appearance:none;
+  background:var(--bg-card);
+  color:var(--text);
+  border:1px solid var(--border-hi);
+  border-radius:99px;
+  padding:4px 10px;
+  font-family:inherit;
+  font-size:.74rem;
+  cursor:pointer;
+  transition:border-color .18s,background .18s;
+}
+.link-pill:hover{border-color:var(--s);background:#252c3a}
+.link-none{font-size:.76rem;color:var(--dim);font-style:italic}
+
+@media (max-width:900px){
+  .detail-grid{grid-template-columns:1fr;gap:14px}
+}
+</style>
+</head>
+<body>
 <h2 class="sr-only">Medeltidens dominoeffekt — interaktiv orsak-verkan visualisering 900–1523</h2>
 
-<div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:10px;border-bottom:.5px solid var(--color-border-tertiary,#e4e4e7)">
-  <div>
-    <div style="font-size:10px;letter-spacing:4px;color:var(--color-text-secondary,#71717a);margin-bottom:3px;font-family:'Inter',system-ui,sans-serif">HISTORIA · INTERAKTIV VISUALISERING</div>
-    <div style="font-size:19px;font-weight:500;font-family:'Playfair Display',Georgia,'Times New Roman',serif">Medeltidens dominoeffekt</div>
-    <div style="font-size:11px;color:var(--color-text-secondary,#71717a);font-style:italic;margin-top:3px;font-family:'Inter',system-ui,sans-serif">En kedja av orsaker och konsekvenser 900–1523 · Klicka en nod · Scrolla höger</div>
-  </div>
-  <div style="display:flex;gap:7px;flex-shrink:0;margin-top:4px">
-    <button id="kbplay" style="font-size:11px;padding:5px 13px;font-family:'Inter',system-ui,sans-serif">&#9654; Spela kedjan</button>
-    <button id="kbreset" style="font-size:11px;display:none;font-family:'Inter',system-ui,sans-serif">Återställ</button>
-  </div>
-</div>
-
-<div style="display:flex;gap:16px;padding:8px 0;flex-wrap:wrap">
-  <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:#3D6094"></div><span style="font-size:9.5px;color:var(--color-text-secondary,#71717a);letter-spacing:2px;font-family:'Inter',system-ui,sans-serif">KLIMAT</span></div>
-  <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:#B8953A"></div><span style="font-size:9.5px;color:var(--color-text-secondary,#71717a);letter-spacing:2px;font-family:'Inter',system-ui,sans-serif">SAMHÄLLE</span></div>
-  <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:#A8522E"></div><span style="font-size:9.5px;color:var(--color-text-secondary,#71717a);letter-spacing:2px;font-family:'Inter',system-ui,sans-serif">POLITIK</span></div>
-  <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:#7A1515"></div><span style="font-size:9.5px;color:var(--color-text-secondary,#71717a);letter-spacing:2px;font-family:'Inter',system-ui,sans-serif">VÄNDPUNKT</span></div>
-</div>
-
-<div id="kkscroll" style="overflow-x:auto;overflow-y:hidden;border:.5px solid var(--color-border-tertiary,#e4e4e7);border-radius:8px">
-  <div style="position:relative;width:1560px;height:490px">
-    <svg id="kksvg" width="1560" height="490" style="position:absolute;top:0;left:0;pointer-events:none">
-      <defs>
-        <marker id="kkarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </marker>
-      </defs>
-      <rect x="0" y="6" width="1560" height="148" fill="rgba(61,96,148,.06)"/>
-      <rect x="0" y="172" width="1560" height="168" fill="rgba(184,149,58,.06)"/>
-      <rect x="0" y="354" width="1560" height="128" fill="rgba(168,82,46,.06)"/>
-      <text x="12" y="80" font-size="8" fill="#6A9DD0" letter-spacing="2" font-family="Inter,sans-serif" opacity=".55">KLIMAT</text>
-      <text x="12" y="258" font-size="8" fill="#C9A03A" letter-spacing="2" font-family="Inter,sans-serif" opacity=".55">SAMHÄLLE</text>
-      <text x="12" y="418" font-size="8" fill="#D96A42" letter-spacing="2" font-family="Inter,sans-serif" opacity=".55">POLITIK</text>
-    </svg>
-    <div id="kknodes"></div>
-  </div>
-</div>
-
-<div id="kkprogwrap" style="margin:7px 0 3px;display:none">
-  <div style="display:flex;align-items:center;gap:8px">
-    <div style="flex:1;height:2.5px;background:var(--color-border-tertiary,#e4e4e7);border-radius:2px;overflow:hidden">
-      <div id="kkprogbar" style="height:100%;background:#B8953A;width:0%"></div>
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Historia · Interaktiv orsakskedja</div>
+      <h1>Medeltidens dominoeffekt</h1>
+      <div class="subtitle">Hur klimat, demografi, pest och maktkamp kedjade ihop sig 900–1523 · Klicka en nod eller stega med piltangenterna</div>
     </div>
-    <span id="kkprogtxt" style="font-size:10px;color:var(--color-text-secondary,#71717a);min-width:38px;text-align:right;font-family:'Inter',system-ui,sans-serif">1 / 12</span>
-  </div>
-</div>
+    <div class="controls">
+      <button class="btn btn-icon" id="kbprev" aria-label="Föregående steg" title="Föregående (←)">◀</button>
+      <button class="btn btn-icon" id="kbnext" aria-label="Nästa steg" title="Nästa (→)">▶</button>
+      <button class="btn btn-primary" id="kbplay">▶ Spela kedjan</button>
+      <button class="btn" id="kbreset" style="display:none">Återställ</button>
+    </div>
+  </header>
 
-<div id="kkdetail" style="margin-top:10px;border-top:.5px solid var(--color-border-tertiary,#e4e4e7);padding-top:10px;min-height:50px">
-  <div style="text-align:center;font-size:12px;color:var(--color-text-secondary,#71717a);font-style:italic;padding:8px 0;font-family:'Inter',system-ui,sans-serif">Klicka en nod för att utforska orsaker och konsekvenser · Tryck "Spela kedjan" för guidad genomgång</div>
+  <div class="meta-row">
+    <div class="legend">
+      <div class="leg-item"><span class="leg-dot" style="background:var(--k)"></span>Klimat</div>
+      <div class="leg-item"><span class="leg-dot" style="background:var(--s)"></span>Samhälle</div>
+      <div class="leg-item"><span class="leg-dot" style="background:var(--p)"></span>Politik</div>
+      <div class="leg-item"><span class="leg-dot" style="background:var(--m)"></span>Vändpunkt</div>
+    </div>
+    <div class="prog-inline" id="kkprogwrap">
+      <div class="prog-track"><div class="prog-bar" id="kkprogbar"></div></div>
+      <span class="prog-txt" id="kkprogtxt">1 / 12</span>
+    </div>
+  </div>
+
+  <div class="board-scroll" id="kkscroll">
+    <div class="board-inner">
+      <svg id="kksvg" viewBox="0 0 1560 490" preserveAspectRatio="none">
+        <defs>
+          <marker id="kkarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </marker>
+        </defs>
+        <rect x="0" y="8"   width="1560" height="154" fill="rgba(91,143,212,.055)"></rect>
+        <rect x="0" y="172" width="1560" height="168" fill="rgba(212,167,74,.05)"></rect>
+        <rect x="0" y="350" width="1560" height="132" fill="rgba(217,109,67,.055)"></rect>
+        <line x1="0" y1="167" x2="1560" y2="167" stroke="#242a35" stroke-width="1"></line>
+        <line x1="0" y1="345" x2="1560" y2="345" stroke="#242a35" stroke-width="1"></line>
+        <text x="16" y="25"  font-size="9" font-weight="600" fill="#5b8fd4" letter-spacing="2.5" font-family="Inter,sans-serif" opacity=".75">KLIMAT</text>
+        <text x="16" y="189" font-size="9" font-weight="600" fill="#d4a74a" letter-spacing="2.5" font-family="Inter,sans-serif" opacity=".75">SAMHÄLLE</text>
+        <text x="16" y="367" font-size="9" font-weight="600" fill="#d96d43" letter-spacing="2.5" font-family="Inter,sans-serif" opacity=".75">POLITIK</text>
+      </svg>
+      <div id="kknodes"></div>
+    </div>
+  </div>
+
+  <section class="detail-card" id="kkdetail" aria-live="polite"></section>
 </div>
 
 <script>
 (function(){
-  var SERIF="'Playfair Display',Georgia,'Times New Roman',serif";
-  var SANS="'Inter',system-ui,-apple-system,sans-serif";
-  var NW=128,NH=76,MW=158,MH=98;
-  var TC={
-    k:{bg:'rgba(61,96,148,.1)',  br:'#3D6094',hl:'#6A9DD0',lbl:'KLIMAT & NATUR'},
-    s:{bg:'rgba(184,149,58,.1)', br:'#B8953A',hl:'#C9A03A',lbl:'SAMHÄLLE & EKONOMI'},
-    p:{bg:'rgba(168,82,46,.1)',  br:'#A8522E',hl:'#D96A42',lbl:'POLITIK & MAKT'},
-    m:{bg:'rgba(122,21,21,.14)', br:'#7A1515',hl:'#BB2222',lbl:'HISTORISK VÄNDPUNKT'}
-  };
-  var C_TXT='var(--color-text-primary,#18181b)';
-  var C_MUT='var(--color-text-secondary,#71717a)';
-  var C_BG ='var(--color-background-secondary,#f8f9fa)';
-  var C_BRD='var(--color-border-tertiary,#e4e4e7)';
-  var C_BR2='var(--color-border-secondary,#d4d4d8)';
+  const W = 1560, H = 490, NW = 132, NH = 78, MW = 162, MH = 100;
 
-  var NODES=[
-    {id:'varme',x:18,y:24,w:NW,h:NH,tr:'k',yr:'900–1300',ic:'ti-sun',
+  const TC = {
+    k:{c:'var(--k)', hex:'#5b8fd4', bg:'var(--k-bg)', br:'var(--k-br)', lbl:'Klimat & natur'},
+    s:{c:'var(--s)', hex:'#d4a74a', bg:'var(--s-bg)', br:'var(--s-br)', lbl:'Samhälle & ekonomi'},
+    p:{c:'var(--p)', hex:'#d96d43', bg:'var(--p-bg)', br:'var(--p-br)', lbl:'Politik & makt'},
+    m:{c:'var(--m)', hex:'#d64545', bg:'var(--m-bg)', br:'var(--m-br)', lbl:'Historisk vändpunkt'}
+  };
+
+  const ICONS = {
+    sun:      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>',
+    snow:     '<path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>',
+    rain:     '<path d="M4 14.5A4.5 4.5 0 0 1 8.5 10h.5a5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 18 18H7"/><path d="M8 19v2m4-2v2m4-2v2"/>',
+    users:    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    userx:    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5m0-5-5 5"/>',
+    skull:    '<circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="M12.5 17l-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/>',
+    homeoff:  '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M3 3l18 18"/>',
+    scale:    '<path d="M12 3v18M5 7h14M6 7l-3 7h6l-3-7zm12 0l-3 7h6l-3-7zM8 21h8"/>',
+    crown:    '<path d="m2 17 2-10 5 5 3-7 3 7 5-5 2 10H2z"/><path d="M4 21h16"/>',
+    down:     '<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
+    sword:    '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>',
+    alert:    '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/>'
+  };
+
+  function iconSvg(name, cls){
+    return `<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||''}</svg>`;
+  }
+
+  const NODES = [
+    {id:'varme',x:32,y:40,w:NW,h:NH,tr:'k',yr:'900–1300',ic:'sun',
      ti:'Medeltida\nvärmeperioden',sh:'+2°C varmare klimat',
      dt:'Europa upplevde ett ovanligt varmt klimat, upp till 2°C varmare än idag. Glaciärerna drog sig tillbaka och längre odlingssäsonger gav bättre skördar och färre missväxtår. Perioden nådde sin kulmen kring år 1000 och samverkade med tre avgörande jordbruksinnovationer: hjulplogen, tresädet och hästkragen. Tillsammans bidrog de till att Skandinaviens befolkning beräknas ha tredubblats mellan år 750 och 1300.',
      ko:'Möjliggjorde befolkningsökning och nyodling'},
 
-    {id:'lilla_istiden',x:196,y:24,w:NW,h:NH,tr:'k',yr:'ca 1300→',ic:'ti-snowflake',
+    {id:'lilla_istiden',x:208,y:40,w:NW,h:NH,tr:'k',yr:'ca 1300→',ic:'snow',
      ti:'Lilla istidens\ninbrott',sh:'Kylan återvänder för gott',
      dt:'Under 1300-talets inledning vänder klimatet och en kallare period, lilla istiden, tar sin början. Den varade ända till 1800-talets slut och innebar kortare växtsäsonger, strängare vintrar och mer extremt väder. Klimatförsämringen drabbade spannmålsodlingen extra hårt, eftersom råg och korn kräver en tillräckligt lång och varm vegetationsperiod. Den befolkning som vuxit explosivt under värmeperioden hade inga buffertar kvar när krisen slog till.',
      ko:'Direkt orsak till missväxt och svält'},
 
-    {id:'missvaxt',x:374,y:98,w:NW,h:NH,tr:'k',yr:'1310-tal',ic:'ti-cloud-rain',
+    {id:'missvaxt',x:380,y:76,w:NW,h:NH,tr:'k',yr:'1310-tal',ic:'rain',
      ti:'Missväxt\noch svält',sh:'Extremväder slår ut skördarna',
      dt:'Redan på 1310-talet drabbades Norden av extrema väderförhållanden med ihållande regn och svår torka, vilket ledde till missväxt och hungersnöd. I vissa områden slog skördarna helt fel flera år i rad, och utan fungerande livsmedelslagring eller handelsnätverk saknade lokala samhällen skyddsnät. Uppskattningsvis dog 10 till 15 procent av befolkningen av svält redan innan pesten anlände. Hungersnöden försvagade befolkningens immunförsvar till historiskt låga nivåer.',
      ko:'Skapar en biologiskt sårbar befolkning utan marginaler'},
 
-    {id:'befolkning',x:18,y:188,w:NW,h:NH,tr:'s',yr:'750–1300',ic:'ti-users',
+    {id:'befolkning',x:32,y:212,w:NW,h:NH,tr:'s',yr:'750–1300',ic:'users',
      ti:'Befolknings-\növergång',sh:'3× fler på 550 år',
      dt:'Skandinaviens befolkning trefaldigades under perioden. Fler munnar att mätta tvingade fram en expansion där skogar röjdes och sanka utmarker dikades för att skapa nya gårdar. Dessa fick ofta namnändelser som -torp och -röd, och dessa ortnamn lever kvar i landskapet än idag. Befolkningstrycket drev också fram städernas framväxt och handelsexpansionen, och kring år 1150 var Norden fullt integrerat i det latinska kristna Europa.',
      ko:'Skapar resurstryck och strukturell sårbarhet'},
 
-    {id:'forsvagad',x:502,y:188,w:NW,h:NH,tr:'s',yr:'1340-tal',ic:'ti-user-x',
+    {id:'forsvagad',x:496,y:212,w:NW,h:NH,tr:'s',yr:'1340-tal',ic:'userx',
      ti:'Försvagad\nbefolkning',sh:'Svält → svagt immunförsvar',
-     dt:'Decennier av missväxt gör befolkningen kroniskt undernärd. Medeltida medicin saknade förståelse för sambandet mellan näring och immunförsvar, och de som överlevde svälten bar med sig en biologisk skörhet utan att känna till den. När pesten spreds längs handelvägarna från Centralasien fann den en befolkning med minimal motståndskraft. Samhällets resiliens var på historisk bottennivå precis när den värsta katastrofen i historien var på väg.',
+     dt:'Decennier av missväxt gör befolkningen kroniskt undernärd. Medeltida medicin saknade förståelse för sambandet mellan näring och immunförsvar, och de som överlevde svälten bar med sig en biologisk skörhet utan att känna till den. När pesten spreds längs handelsvägarna från Centralasien fann den en befolkning med minimal motståndskraft. Samhällets resiliens var på historisk bottennivå precis när den värsta katastrofen i historien var på väg.',
      ko:'Den perfekta grogrunden för en historisk pandemi'},
 
-    {id:'digerdoden',x:680,y:140,w:MW,h:MH,tr:'m',mega:1,yr:'1349–1360',ic:'ti-skull',
+    {id:'digerdoden',x:678,y:198,w:MW,h:MH,tr:'m',mega:1,yr:'1349–1360',ic:'skull',
      ti:'DIGERDÖDEN',sh:'50% av Nordens befolkning',
      dt:'Bubonpesten, orsakad av bakterien Yersinia pestis och spridd av loppor på råttor, anlände med handelsfartyg till Norden 1349 till 1350. Dödligheten utan behandling låg på 60 till 70 procent, och hela byar utraderades på kort tid. Pesten återkom sedan i upprepade vågor: barnadöden 1360 drabbade framför allt de barn och unga som saknade immunitet från det första utbrottet. Befolkningsnivåerna från perioden före pesten nåddes i Norden inte förrän på 1600-talet.',
      ko:'Slog sönder alla samhällets strukturer på ett decennium'},
 
-    {id:'odegårdar',x:898,y:188,w:NW,h:NH,tr:'s',yr:'1350–1400',ic:'ti-home-off',
+    {id:'odegardar',x:898,y:212,w:NW,h:NH,tr:'s',yr:'1350–1400',ic:'homeoff',
      ti:'Ödegårdar &\nbrist på folk',sh:'1/3 av gårdarna öde',
      dt:'Hela byar försvann från kartan, och i delar av Skandinavien övergavs upp till en tredjedel av alla gårdar. Skogen återerövrade mark som generationer av bönder hade odlat upp. Landgillena, det vill säga arrendena som bönderna betalade, rasade kraftigt i takt med att jordägarna konkurrerade om de få kvarvarande hyresgästerna. Ortnamn med prefixet Öde-, till exempel Ödeby och Ödestorp, vittnar fortfarande om denna demografiska katastrof.',
      ko:'Skapar ny maktbalans till böndernas fördel'},
 
-    {id:'bonderna',x:1076,y:188,w:NW,h:NH,tr:'s',yr:'1350–1430',ic:'ti-scale',
+    {id:'bonderna',x:1084,y:212,w:NW,h:NH,tr:'s',yr:'1350–1430',ic:'scale',
      ti:'Bönderna\nstärks',sh:'Krisens paradoxala frihet',
      dt:'Arbetsmarknadens järnlag slog igenom: när utbudet av arbete minskar, stiger dess pris. Överlevande bönder var eftertraktade och fick bättre villkor, kunde byta herre och kräva friheter som tidigare var otänkbara. Inom jordbruket skedde en omställning mot boskapsskötsel, som var mindre arbetsintensivt än spannmålsodling. Sverige hade dessutom en relativt stark grupp självägande bönder, skattebönder, som aldrig var fullt ut livegna på samma sätt som i stora delar av övriga Europa.',
      ko:'Stärkt bondeposition utmanar den feodala ordningen'},
 
-    {id:'kalmar',x:766,y:356,w:NW,h:NH,tr:'p',yr:'1397',ic:'ti-crown',
+    {id:'kalmar',x:762,y:378,w:NW,h:NH,tr:'p',yr:'1397',ic:'crown',
      ti:'Kalmarunionen\nbildas',sh:'Tre riken enade',
      dt:'Ur krisens kaos lyckades drottning Margareta förena Sverige, Danmark och Norge. Hon hade redan 1389 besegrat Albrekt av Mecklenburg vid Åsle utanför Falköping och tagit kontroll över Sverige. Erik av Pommern kröntes till unionskung i Kalmar 1397, men Margareta höll i de faktiska trådarna fram till sin död 1412. Unionens mål var en stark centralmakt där kungen kontrollerade rikets viktigaste borgar och ämbeten, men detta kolliderade med adelns krav på lokalt inflytande.',
      ko:'126 år av nordisk politisk dramatik tar sin början'},
 
-    {id:'adelns_kris',x:946,y:356,w:NW,h:NH,tr:'p',yr:'1350–1430',ic:'ti-trending-down',
+    {id:'adelns_kris',x:952,y:378,w:NW,h:NH,tr:'p',yr:'1350–1430',ic:'down',
      ti:'Adelns\nekonomiska kris',sh:'Inga bönder = ingen inkomst',
      dt:'Jordägarnas inkomstmodell kollapsade när gårdar stod tomma och landgillena rasade. Många stora gods styckades upp i jämnstora fästegårdar för att överhuvudtaget locka till sig hyresgäster. Adelns svar blev att försöka höja skatterna och skärpa kontrollen, men svenska bönder hade en starkare juridisk ställning än i stora delar av övriga Europa och kunde inte reduceras till livegna. Den ekonomiska krisen tvingade stormännen att söka inflytande via riksrådet snarare än via godset.',
      ko:'Desperata skattehöjningar ger upphov till folklig revolt'},
 
-    {id:'engelbrekt',x:1146,y:356,w:NW,h:NH,tr:'p',yr:'1434',ic:'ti-sword',
+    {id:'engelbrekt',x:1148,y:378,w:NW,h:NH,tr:'p',yr:'1434',ic:'sword',
      ti:'Engelbrekt-\nupproret',sh:'Dalarna reser sig',
      dt:'Erik av Pommerns utländska fogdar krävde tunga skatter för att finansiera kriget mot Hansan, och bönderna var redan utblottade efter pestens efterdyningar. Engelbrekt Engelbrektsson var inte en vanlig bonde utan en bergsman, det vill säga gruvägare, från Bergslagen med lokal auktoritet och kontakter. Upproret ledde 1435 till det första svenska riksmötet med representanter från alla fyra stånden, ett tydligt embryo till riksdagen. Engelbrekt mördades 1436 av en rival inom adeln, men hans symboliska roll i svensk historia är enorm.',
      ko:'Accelererar unionens kris och stärker riksrådet'},
 
-    {id:'blodbad',x:1358,y:238,w:MW,h:MH,tr:'m',mega:1,yr:'1520–1527',ic:'ti-alert-triangle',
+    {id:'blodbad',x:1358,y:246,w:MW,h:MH,tr:'m',mega:1,yr:'1520–1527',ic:'alert',
      ti:'STOCKHOLMS\nBLODBAD',sh:'~80 avrättade · medeltidens slut',
      dt:'Kristian II bröt sitt amnestilöfte och lät avrätta omkring 80 ledande adelsmän, biskopar och borgare under tre novemberdagar 1520. Biskop Gustav Trolle av Uppsala använde ett juridiskt knep och förklarade motståndarledarna för kättare, vilket gav religiös täckning för de politiska avrättningarna. Kropparna brändes utanför staden. Gustav Vasa samlade landet i uppror, Sverige lämnade unionen 1523, och Västerås riksdag 1527 drog in kyrkans egendomar till kronan. Det moderna Norden tog form ur medeltidens aska.',
      ko:'Medeltidens slut — det moderna Sverige, Danmark och Norge tar form'}
   ];
 
-  var CONNS=[
+  const CONNS = [
     {f:'varme',t:'befolkning'},{f:'varme',t:'lilla_istiden'},
     {f:'lilla_istiden',t:'missvaxt'},{f:'befolkning',t:'missvaxt'},
     {f:'missvaxt',t:'forsvagad'},{f:'forsvagad',t:'digerdoden'},
-    {f:'digerdoden',t:'odegårdar'},{f:'digerdoden',t:'kalmar'},
-    {f:'digerdoden',t:'adelns_kris'},{f:'odegårdar',t:'bonderna'},
-    {f:'odegårdar',t:'adelns_kris'},{f:'bonderna',t:'engelbrekt'},
+    {f:'digerdoden',t:'odegardar'},{f:'digerdoden',t:'kalmar'},
+    {f:'digerdoden',t:'adelns_kris'},{f:'odegardar',t:'bonderna'},
+    {f:'odegardar',t:'adelns_kris'},{f:'bonderna',t:'engelbrekt'},
     {f:'adelns_kris',t:'engelbrekt'},{f:'engelbrekt',t:'blodbad'},
-    {f:'kalmar',t:'blodbad',by:472}
+    {f:'kalmar',t:'blodbad',by:474}
   ];
-  var SEQ=['varme','lilla_istiden','befolkning','missvaxt','forsvagad','digerdoden','odegårdar','bonderna','kalmar','adelns_kris','engelbrekt','blodbad'];
-  var NM={};
-  NODES.forEach(function(n){NM[n.id]=n;});
-  var sel=null,playing=false,pidx=0,ptm=null;
 
-  function ncx(n){return n.x+(n.w||NW)/2;}
-  function ncy(n){return n.y+(n.h||NH)/2;}
+  const SEQ = ['varme','lilla_istiden','befolkning','missvaxt','forsvagad','digerdoden','odegardar','bonderna','kalmar','adelns_kris','engelbrekt','blodbad'];
+  const NM = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+  let sel = null, playing = false, pidx = -1, ptm = null;
+
+  const ncx = n => n.x + n.w / 2;
+  const ncy = n => n.y + n.h / 2;
 
   function gpath(c){
-    var s=NM[c.f],t=NM[c.t];
-    var sw=s.w||NW,sh=s.h||NH,tw=t.w||NW,th=t.h||NH;
-    var sx=ncx(s),sy=ncy(s),tx=ncx(t),ty=ncy(t),dx=tx-sx,dy=ty-sy;
-    var x1,y1,x2,y2;
-    if(Math.abs(dx)>Math.abs(dy)*1.15){
-      x1=dx>0?s.x+sw:s.x; y1=sy; x2=dx>0?t.x:t.x+tw; y2=ty;
+    const s = NM[c.f], t = NM[c.t];
+    const sx = ncx(s), sy = ncy(s), tx = ncx(t), ty = ncy(t);
+    const dx = tx - sx, dy = ty - sy;
+    let x1, y1, x2, y2;
+    if(Math.abs(dx) > Math.abs(dy) * 1.15){
+      x1 = dx > 0 ? s.x + s.w : s.x; y1 = sy;
+      x2 = dx > 0 ? t.x : t.x + t.w; y2 = ty;
     } else {
-      x1=sx; y1=dy>0?s.y+sh:s.y; x2=tx; y2=dy>0?t.y:t.y+th;
+      x1 = sx; y1 = dy > 0 ? s.y + s.h : s.y;
+      x2 = tx; y2 = dy > 0 ? t.y : t.y + t.h;
     }
-    if(c.by) return 'M'+x1+' '+y1+' C'+x1+' '+c.by+' '+x2+' '+c.by+' '+x2+' '+y2;
-    var mx=(x1+x2)/2,my=(y1+y2)/2;
-    if(Math.abs(dx)>Math.abs(dy)*1.15) return 'M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2;
-    return 'M'+x1+' '+y1+' C'+x1+' '+my+' '+x2+' '+my+' '+x2+' '+y2;
+    if(c.by) return `M${x1} ${y1} C${x1} ${c.by} ${x2} ${c.by} ${x2} ${y2}`;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    if(Math.abs(dx) > Math.abs(dy) * 1.15) return `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+    return `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`;
   }
 
   function getHL(id){
-    var h={}; h[id]=1;
-    CONNS.forEach(function(c){if(c.f===id)h[c.t]=1; if(c.t===id)h[c.f]=1;});
+    const h = { [id]: 1 };
+    CONNS.forEach(c => {
+      if(c.f === id) h[c.t] = 1;
+      if(c.t === id) h[c.f] = 1;
+    });
     return h;
   }
 
   function renderConns(){
-    var svg=document.getElementById('kksvg');
-    var old=svg.querySelectorAll('.kc');
-    for(var i=0;i<old.length;i++) old[i].parentNode.removeChild(old[i]);
-    var hl=sel?getHL(sel.id):null;
-    CONNS.forEach(function(c){
-      var active=sel&&(c.f===sel.id||c.t===sel.id);
-      var vis=!sel||(hl[c.f]&&hl[c.t]);
-      var el=document.createElementNS('http://www.w3.org/2000/svg','path');
-      el.setAttribute('class','kc');
-      el.setAttribute('d',gpath(c));
-      el.setAttribute('fill','none');
-      el.setAttribute('stroke',active?'#B8953A':C_BR2);
-      el.setAttribute('stroke-width',active?'2.5':'1');
-      if(!active) el.setAttribute('stroke-dasharray','5 4');
-      el.setAttribute('marker-end','url(#kkarr)');
-      el.style.opacity=vis?'1':'0.1';
-      el.style.transition='opacity .25s,stroke .25s,stroke-width .25s';
+    const svg = document.getElementById('kksvg');
+    svg.querySelectorAll('.kc').forEach(el => el.remove());
+    const hl = sel ? getHL(sel.id) : null;
+
+    CONNS.forEach(c => {
+      const isOut = sel && c.f === sel.id;
+      const isIn  = sel && c.t === sel.id;
+      const active = isOut || isIn;
+      const vis = !sel || (hl[c.f] && hl[c.t]);
+
+      const el = document.createElementNS('http://www.w3.org/2000/svg','path');
+      el.setAttribute('class', 'kc' + (active ? ' flow' : ''));
+      el.setAttribute('d', gpath(c));
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', isOut ? '#e0b454' : isIn ? '#7aaee8' : '#3a4252');
+      el.setAttribute('stroke-width', active ? '2.4' : '1.25');
+      if(!active) el.setAttribute('stroke-dasharray', '4 4');
+      el.setAttribute('marker-end', 'url(#kkarr)');
+      el.style.opacity = vis ? (active ? '1' : '.75') : '.1';
       svg.appendChild(el);
     });
   }
 
   function renderNodes(){
-    var wrap=document.getElementById('kknodes');
-    wrap.innerHTML='';
-    var hl=sel?getHL(sel.id):null;
-    NODES.forEach(function(n){
-      var isSel=sel&&sel.id===n.id;
-      var isHL=!sel||hl[n.id];
-      var tc=TC[n.tr];
-      var d=document.createElement('div');
-      d.className='kn'+(n.mega?' mega':'')+(isSel?' kring':'');
-      d.style.left=n.x+'px'; d.style.top=n.y+'px';
-      d.style.width=(n.w||NW)+'px'; d.style.height=(n.h||NH)+'px';
-      d.style.background=isSel?tc.br:C_BG;
-      d.style.border=(isSel?'2px':'0.5px')+' solid '+(isSel?tc.hl:isHL?tc.br:C_BRD);
-      d.style.opacity=isHL?'1':'0.18';
-      if(isSel) d.style.setProperty('--kpc',tc.bg);
-      var tc2=isSel?'#fff':C_TXT;
-      var sc2=isSel?'rgba(255,255,255,.72)':C_MUT;
-      d.innerHTML=
-        '<div style="display:flex;justify-content:space-between;align-items:flex-start">'+
-          '<span style="font-size:8px;letter-spacing:1.5px;color:'+sc2+';font-family:'+SANS+'">'+n.yr+'</span>'+
-          '<i class="ti '+n.ic+'" style="font-size:'+(n.mega?15:13)+'px;color:'+(isSel?'rgba(255,255,255,.88)':tc.hl)+'" aria-hidden="true"></i>'+
-        '</div>'+
-        '<div style="font-size:'+(n.mega?11.5:10.5)+'px;font-weight:500;line-height:1.3;white-space:pre-line;color:'+tc2+';font-family:'+SANS+'">'+n.ti+'</div>'+
-        '<div style="font-size:8.5px;color:'+sc2+';line-height:1.3;font-family:'+SANS+'">'+n.sh+'</div>';
-      (function(node){d.addEventListener('click',function(){kkSelect(node);});})(n);
+    const wrap = document.getElementById('kknodes');
+    wrap.innerHTML = '';
+    const hl = sel ? getHL(sel.id) : null;
+
+    NODES.forEach(n => {
+      const isSel = sel && sel.id === n.id;
+      const isHL  = !sel || hl[n.id];
+      const tc = TC[n.tr];
+
+      const d = document.createElement('div');
+      d.className = 'kn' + (n.mega ? ' mega' : '') + (isSel ? ' selected' : isHL && sel ? ' neighbor' : !isHL ? ' dimmed' : '');
+      d.style.left   = (n.x / W * 100) + '%';
+      d.style.top    = (n.y / H * 100) + '%';
+      d.style.width  = (n.w / W * 100) + '%';
+      d.style.height = (n.h / H * 100) + '%';
+      d.style.setProperty('--nc', tc.c);
+      d.style.setProperty('--nc-bg', tc.bg);
+      d.style.setProperty('--nc-br', tc.br);
+
+      d.innerHTML = `
+        <div class="kn-top">
+          <span class="kn-yr">${n.yr}</span>
+          ${iconSvg(n.ic, 'kn-ic')}
+        </div>
+        <div class="kn-ti">${n.ti}</div>
+        <div class="kn-sh">${n.sh}</div>`;
+
+      d.addEventListener('click', () => selectById(n.id, true));
       wrap.appendChild(d);
     });
   }
 
   function renderDetail(){
-    var panel=document.getElementById('kkdetail');
+    const panel = document.getElementById('kkdetail');
     if(!sel){
-      panel.style.borderTopColor=C_BRD;
-      panel.innerHTML='<div style="text-align:center;font-size:12px;color:'+C_MUT+';font-style:italic;padding:8px 0;font-family:'+SANS+'">Klicka en nod för att utforska orsaker och konsekvenser · Tryck "Spela kedjan" för guidad genomgång</div>';
+      panel.style.borderLeftColor = 'var(--border-hi)';
+      panel.innerHTML = '<div class="detail-empty">Klicka på en nod för att utforska orsaker och konsekvenser · Använd ◀ / ▶ eller tryck «Spela kedjan» för guidad genomgång</div>';
       return;
     }
-    var tc=TC[sel.tr];
-    panel.style.borderTopColor=tc.br;
-    var inc=CONNS.filter(function(c){return c.t===sel.id;}).length;
-    var out=CONNS.filter(function(c){return c.f===sel.id;}).length;
-    panel.innerHTML=
-      '<div style="display:flex;gap:12px;align-items:flex-start">'+
-        '<div style="width:36px;height:36px;border-radius:8px;background:'+tc.bg+';display:flex;align-items:center;justify-content:center;flex-shrink:0">'+
-          '<i class="ti '+sel.ic+'" style="font-size:19px;color:'+tc.br+'" aria-hidden="true"></i>'+
-        '</div>'+
-        '<div style="flex:1;min-width:0">'+
-          '<div style="font-size:9px;letter-spacing:3px;color:'+tc.br+';margin-bottom:3px;font-family:'+SANS+'">'+sel.yr+' · '+tc.lbl+'</div>'+
-          '<div style="font-size:15px;font-weight:500;margin-bottom:7px;font-family:'+SERIF+'">'+sel.ti.replace(/\n/g,' ')+'</div>'+
-          '<div style="font-size:13px;line-height:1.75;color:'+C_MUT+';margin-bottom:7px;font-family:'+SANS+'">'+sel.dt+'</div>'+
-          '<div style="font-size:12px;color:'+tc.br+';font-style:italic;margin-bottom:5px;font-family:'+SANS+'">&#x21b3; '+sel.ko+'</div>'+
-          '<div style="font-size:10px;color:'+C_MUT+';letter-spacing:1px;font-family:'+SANS+'">'+inc+' orsak'+(inc!==1?'er':'')+' &middot; '+out+' konsekvens'+(out!==1?'er':'')+' i kedjan</div>'+
-        '</div>'+
-      '</div>';
+    const tc = TC[sel.tr];
+    panel.style.borderLeftColor = tc.hex;
+
+    const causes = CONNS.filter(c => c.t === sel.id).map(c => NM[c.f]);
+    const effects = CONNS.filter(c => c.f === sel.id).map(c => NM[c.t]);
+
+    const pills = list => list.length
+      ? list.map(n => `<button class="link-pill" data-jump="${n.id}">${n.ti.replace(/\n/g,' ')}</button>`).join('')
+      : '<span class="link-none">Startpunkt / slutpunkt i kedjan</span>';
+
+    panel.innerHTML = `
+      <div class="detail-grid">
+        <div>
+          <div class="det-head">
+            <div class="det-badge" style="background:${tc.bg};color:${tc.hex};border:1px solid ${tc.br}">${iconSvg(sel.ic)}</div>
+            <div>
+              <div class="det-meta" style="color:${tc.hex}">${sel.yr} · ${tc.lbl}</div>
+              <div class="det-title">${sel.ti.replace(/\n/g,' ')}</div>
+            </div>
+          </div>
+          <p class="det-text">${sel.dt}</p>
+          <div class="det-ko" style="color:${tc.hex}">↳ ${sel.ko}</div>
+        </div>
+        <div class="det-links">
+          <div>
+            <div class="link-group-lbl" style="color:#7aaee8">← Orsaker (${causes.length})</div>
+            <div class="pill-row">${pills(causes)}</div>
+          </div>
+          <div>
+            <div class="link-group-lbl" style="color:#e0b454">→ Konsekvenser (${effects.length})</div>
+            <div class="pill-row">${pills(effects)}</div>
+          </div>
+        </div>
+      </div>`;
+
+    panel.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => selectById(btn.dataset.jump, false));
+    });
   }
 
-  function render(){renderConns();renderNodes();renderDetail();}
+  function updateUI(){
+    const idx = sel ? SEQ.indexOf(sel.id) : -1;
+    pidx = idx;
+    document.getElementById('kbreset').style.display = sel ? 'inline-flex' : 'none';
+    const prog = document.getElementById('kkprogwrap');
+    prog.classList.toggle('show', idx >= 0);
+    if(idx >= 0){
+      document.getElementById('kkprogtxt').textContent = (idx + 1) + ' / ' + SEQ.length;
+      if(!playing){
+        const bar = document.getElementById('kkprogbar');
+        bar.style.transition = 'width .35s ease';
+        bar.style.width = Math.round((idx + 1) / SEQ.length * 100) + '%';
+      }
+    }
+  }
 
-  function kkSelect(node){
-    sel=(sel&&sel.id===node.id)?null:node;
-    document.getElementById('kbreset').style.display=sel?'inline-block':'none';
+  function render(){
+    renderConns();
+    renderNodes();
+    renderDetail();
+    updateUI();
+  }
+
+  function scrollToNode(n){
+    const sc = document.getElementById('kkscroll');
+    const ratio = sc.scrollWidth / W;
+    const target = ncx(n) * ratio - sc.clientWidth / 2;
+    sc.scrollTo({left: Math.max(0, target), behavior: 'smooth'});
+  }
+
+  function selectById(id, toggle){
+    stopPlay();
+    sel = (toggle && sel && sel.id === id) ? null : NM[id];
     render();
+    if(sel) scrollToNode(sel);
   }
 
-  function kkReset(){
-    kkStop(); sel=null;
-    document.getElementById('kbreset').style.display='none';
+  function stepDir(dir){
+    stopPlay();
+    let next = pidx + dir;
+    if(next < 0) next = 0;
+    if(next >= SEQ.length) next = SEQ.length - 1;
+    sel = NM[SEQ[next]];
     render();
+    scrollToNode(sel);
   }
 
-  function kkPlay(){
-    if(playing){kkStop();return;}
-    playing=true; pidx=0;
-    document.getElementById('kbplay').innerHTML='&#9632; Pausa';
-    document.getElementById('kkprogwrap').style.display='block';
-    document.getElementById('kbreset').style.display='inline-block';
-    kkStep();
+  function stopPlay(){
+    playing = false;
+    clearTimeout(ptm);
+    ptm = null;
+    document.getElementById('kbplay').textContent = '▶ Spela kedjan';
   }
 
-  function kkStep(){
+  function playStep(){
     if(!playing) return;
-    if(pidx>=SEQ.length){kkStop();return;}
-    sel=NM[SEQ[pidx]];
+    const next = pidx + 1;
+    if(next >= SEQ.length){ stopPlay(); return; }
+    sel = NM[SEQ[next]];
     render();
-    var pct=Math.round((pidx+1)/SEQ.length*100);
-    var bar=document.getElementById('kkprogbar');
-    bar.style.transition='none'; bar.style.width='0%';
-    setTimeout(function(){bar.style.transition='width 2s linear'; bar.style.width=pct+'%';},30);
-    document.getElementById('kkprogtxt').textContent=(pidx+1)+' / '+SEQ.length;
-    var sc=document.getElementById('kkscroll');
-    sc.scrollTo({left:Math.max(0,ncx(sel)-sc.clientWidth/2),behavior:'smooth'});
-    pidx++;
-    ptm=setTimeout(kkStep,2500);
+    scrollToNode(sel);
+    const bar = document.getElementById('kkprogbar');
+    bar.style.transition = 'none';
+    bar.style.width = Math.round(next / SEQ.length * 100) + '%';
+    requestAnimationFrame(() => {
+      bar.style.transition = 'width 2.5s linear';
+      bar.style.width = Math.round((next + 1) / SEQ.length * 100) + '%';
+    });
+    ptm = setTimeout(playStep, 2600);
   }
 
-  function kkStop(){
-    playing=false; clearTimeout(ptm); ptm=null;
-    document.getElementById('kbplay').innerHTML='&#9654; Spela kedjan';
-    document.getElementById('kkprogwrap').style.display='none';
+  function togglePlay(){
+    if(playing){ stopPlay(); return; }
+    playing = true;
+    if(pidx >= SEQ.length - 1) pidx = -1;
+    document.getElementById('kbplay').textContent = '■ Pausa';
+    playStep();
   }
 
-  document.getElementById('kbplay').addEventListener('click',kkPlay);
-  document.getElementById('kbreset').addEventListener('click',kkReset);
+  function resetAll(){
+    stopPlay();
+    sel = null;
+    render();
+  }
+
+  document.getElementById('kbplay').addEventListener('click', togglePlay);
+  document.getElementById('kbreset').addEventListener('click', resetAll);
+  document.getElementById('kbprev').addEventListener('click', () => stepDir(-1));
+  document.getElementById('kbnext').addEventListener('click', () => stepDir(1));
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight'){ e.preventDefault(); stepDir(1); }
+    if(e.key === 'ArrowLeft'){  e.preventDefault(); stepDir(-1); }
+    if(e.key === 'Escape'){ resetAll(); }
+  });
+
   render();
 })();
 </script>
+</body>
+</html>
