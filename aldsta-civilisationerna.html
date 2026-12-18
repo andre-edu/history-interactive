@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Världens äldsta civilisationer, 3500–2000 f.Kr.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -21,6 +23,24 @@
   --egypt-l: #e8c050;
   --indus: #3e8f84;
   --indus-l: #52b0a4;
+  --babylon: #b85c1a;
+  --babylon-l: #d97d3a;
+  --egypt2: #c9a030;
+  --egypt2-l: #e8c050;
+  --kush: #7a3e2a;
+  --kush-l: #b05a3a;
+  --shang: #5a7a3e;
+  --shang-l: #7aaa55;
+  --olmec: #3a6a7a;
+  --olmec-l: #55a0b0;
+  --assyria: #c03030;
+  --assyria-l: #e05050;
+  --phoenicia: #7040a0;
+  --phoenicia-l: #9a60d0;
+  --kush3: #2a8a5a;
+  --kush3-l: #40bb7a;
+  --persia: #2a5898;
+  --persia-l: #4a80cc;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -114,6 +134,8 @@ h1 {
   border-bottom: 1px solid var(--border2);
   margin-bottom: 20px;
   background: linear-gradient(to bottom, transparent 60%, rgba(255,255,255,0.02) 100%);
+  opacity: 0;
+  animation: fadeUp 0.4s ease 0.1s forwards;
 }
 
 .date-tick {
@@ -143,7 +165,6 @@ h1 {
   letter-spacing: 0.5px;
 }
 
-/* Start-marker per civilisation */
 .civ-start-marker {
   position: absolute;
   top: 0;
@@ -170,9 +191,7 @@ h1 {
 }
 
 /* ── CIVILISATION ROWS ── */
-.civ-block {
-  margin-bottom: 6px;
-}
+.civ-block { margin-bottom: 6px; }
 
 .arrow-row {
   position: relative;
@@ -186,6 +205,12 @@ h1 {
   height: 100%;
   display: flex;
   align-items: stretch;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+.arrow-band.anim {
+  animation: arrowGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .arrow-body {
@@ -222,6 +247,10 @@ h1 {
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 10px;
+  opacity: 0;
+}
+.topic-row.anim {
+  animation: fadeUp 0.45s ease forwards;
 }
 
 .topic-btn {
@@ -238,14 +267,8 @@ h1 {
   transition: all 0.18s;
 }
 
-.topic-btn:hover {
-  color: var(--text);
-  border-color: var(--text3);
-}
-
-.topic-btn.active {
-  color: #fff;
-}
+.topic-btn:hover { color: var(--text); border-color: var(--text3); }
+.topic-btn.active { color: #fff; }
 
 /* ── EXPANDABLE STONE TABLET ── */
 .tablet-wrap {
@@ -287,12 +310,7 @@ h1 {
   border-bottom: 1px solid var(--border);
 }
 
-.tablet-content {
-  color: var(--text2);
-  font-size: 0.97em;
-  line-height: 1.82;
-}
-
+.tablet-content { color: var(--text2); font-size: 0.97em; line-height: 1.82; }
 .tablet-content p { margin-bottom: 12px; }
 .tablet-content p:last-child { margin-bottom: 0; }
 .tablet-content strong { color: var(--text); font-weight: 600; }
@@ -328,10 +346,7 @@ h1 {
   background: var(--border);
 }
 
-.comp-col {
-  background: var(--bg2);
-  padding: 22px 20px;
-}
+.comp-col { background: var(--bg2); padding: 22px 20px; }
 
 .comp-col-head {
   font-family: 'Cinzel', serif;
@@ -355,11 +370,7 @@ h1 {
   margin-bottom: 2px;
 }
 
-.comp-val {
-  font-size: 0.9em;
-  color: var(--text2);
-  line-height: 1.5;
-}
+.comp-val { font-size: 0.9em; color: var(--text2); line-height: 1.5; }
 
 /* ── KNOWLEDGE GAPS ── */
 .gaps-section { margin-top: 56px; }
@@ -410,11 +421,7 @@ h1 {
   text-align: right;
 }
 
-.gap-note-txt {
-  font-style: italic;
-  color: var(--text3);
-  font-size: 0.82em;
-}
+.gap-note-txt { font-style: italic; color: var(--text3); font-size: 0.82em; }
 
 /* ── FOOTER ── */
 footer {
@@ -446,7 +453,6 @@ footer {
   opacity: 0.7;
   transition: opacity 0.4s;
 }
-
 .header-img-wrap img:hover { opacity: 0.85; }
 
 .header-img-overlay {
@@ -456,7 +462,6 @@ footer {
   pointer-events: none;
 }
 
-/* ── PLACEHOLDER (visas när ingen bild finns) ── */
 .img-placeholder {
   display: flex;
   flex-direction: column;
@@ -472,24 +477,10 @@ footer {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
+.img-placeholder .ph-icon { font-size: 28px; opacity: 0.35; line-height: 1; }
+.img-placeholder .ph-name { opacity: 0.6; }
+.img-placeholder .ph-dims { font-size: 9px; opacity: 0.35; letter-spacing: 1px; }
 
-.img-placeholder .ph-icon {
-  font-size: 28px;
-  opacity: 0.35;
-  line-height: 1;
-}
-
-.img-placeholder .ph-name {
-  opacity: 0.6;
-}
-
-.img-placeholder .ph-dims {
-  font-size: 9px;
-  opacity: 0.35;
-  letter-spacing: 1px;
-}
-
-/* ── TABLET IMAGES ── */
 .tablet-img-wrap {
   width: 100%;
   height: 180px;
@@ -498,7 +489,6 @@ footer {
   overflow: hidden;
   border: 1px solid var(--border);
 }
-
 .tablet-img-wrap img {
   width: 100%;
   height: 100%;
@@ -507,7 +497,6 @@ footer {
   opacity: 0.75;
   transition: opacity 0.4s;
 }
-
 .tablet-img-wrap img:hover { opacity: 0.9; }
 
 /* ── TAB NAVIGATION ── */
@@ -542,13 +531,8 @@ footer {
   margin-bottom: -1px;
   white-space: nowrap;
 }
-
 .tab-btn:hover { color: var(--text2); }
-
-.tab-btn.active {
-  color: var(--egypt-l);
-  border-bottom-color: var(--egypt);
-}
+.tab-btn.active { color: var(--egypt-l); border-bottom-color: var(--egypt); }
 
 .tab-era {
   font-size: 8px;
@@ -558,410 +542,14 @@ footer {
   margin-top: 2px;
   font-weight: 400;
 }
-
 .tab-btn.active .tab-era { color: var(--egypt); }
 
-/* ── TAB PANELS ── */
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
-.empty-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  gap: 16px;
-  text-align: center;
-}
-
-.empty-panel-icon {
-  font-size: 32px;
-  opacity: 0.15;
-  line-height: 1;
-}
-
-.empty-panel-title {
-  font-family: 'Cinzel', serif;
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: var(--text3);
-}
-
-.empty-panel-sub {
-  font-style: italic;
-  color: var(--text3);
-  font-size: 0.9em;
-}
-
 /* ══════════════════════════════════
-   TAB 3 — JÄRNÅLDERNS IMPERIER
+   TAB 2 — DEN SAMMANKOPPLADE VÄRLDEN
 ══════════════════════════════════ */
-:root {
-  --assyria:   #c03030; --assyria-l:  #e05050;
-  --phoenicia: #7040a0; --phoenicia-l:#9a60d0;
-  --kush3:     #2a8a5a; --kush3-l:    #40bb7a;
-  --persia:    #2a5898; --persia-l:   #4a80cc;
-}
-
-.t3-wrap {
-  position: relative;
-  z-index: 1;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 64px 40px 80px;
-}
-
-.t3-header { text-align: center; margin-bottom: 64px; }
-
-/* ── Imperiepelare ── */
-.pillars-section { margin-bottom: 72px; }
-
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.pillar {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
-}
-
-.pillar:hover {
-  border-color: var(--p-color, #888);
-  box-shadow: 0 0 20px var(--p-glow, #88888840), inset 0 0 30px var(--p-glow-in, #88888810);
-  background: var(--p-bg, var(--bg2));
-}
-
-.pillar:hover .pillar-name,
-.pillar:hover .pillar-period,
-.pillar:hover .pillar-superkraft {
-  filter: brightness(1.4);
-}
-
-.pillar:hover .pillar-badge-icon svg * {
-  filter: drop-shadow(0 0 6px var(--p-color, #888));
-}
-
-.pillar.open  { border-color: var(--p-color, #888); }
-
-.pillar-top {
-  height: 4px;
-}
-
-.pillar-badge {
-  padding: 20px 18px 14px;
-}
-
-.pillar-badge-icon {
-  width: 36px;
-  height: 36px;
-  margin-bottom: 12px;
-}
-
-.pillar-name {
-  font-family: 'Cinzel', serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  line-height: 1.3;
-  margin-bottom: 4px;
-}
-
-.pillar-period {
-  font-style: italic;
-  color: var(--text3);
-  font-size: 0.8em;
-  font-family: 'Crimson Text', serif;
-}
-
-.pillar-superkraft {
-  margin: 0 18px 14px;
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 2px;
-  border: 1px solid;
-  display: inline-block;
-}
-
-.pillar-toggle {
-  display: block;
-  text-align: center;
-  font-size: 20px;
-  color: var(--text3);
-  padding-bottom: 14px;
-  transition: transform 0.3s;
-  line-height: 1;
-}
-
-.pillar.open .pillar-toggle { transform: rotate(45deg); }
-
-.pillar-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
-}
-
-.pillar.open .pillar-body { max-height: 800px; }
-
-.pillar-body-inner {
-  border-top: 1px solid var(--border);
-  padding: 18px;
-  color: var(--text2);
-  font-size: 0.88em;
-  line-height: 1.78;
-}
-
-.pillar-body-inner strong { color: var(--text); }
-
-.pillar-point {
-  margin-bottom: 12px;
-  padding-left: 12px;
-  border-left: 2px solid;
-}
-
-.pillar-point:last-child { margin-bottom: 0; }
-
-.pillar-point-label {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 3px;
-  opacity: 0.8;
-}
-
-/* ── Radardiagram ── */
-.radar-section { margin-bottom: 72px; }
-
-.radar-wrap {
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 32px;
-  align-items: center;
-}
-
-.radar-svg-wrap {
-  position: relative;
-}
-
-.radar-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.radar-btn {
-  font-family: 'Cinzel', serif;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  padding: 10px 16px;
-  border: 1px solid var(--border2);
-  background: transparent;
-  color: var(--text2);
-  cursor: pointer;
-  border-radius: 2px;
-  transition: all 0.18s;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.radar-btn:hover { border-color: var(--text3); color: var(--text); }
-.radar-btn.active { color: #fff; }
-
-.radar-btn-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.radar-note {
-  font-style: italic;
-  color: var(--text3);
-  font-size: 0.82em;
-  margin-top: 16px;
-  line-height: 1.6;
-}
-
-/* ── Arvskedjan ── */
-.legacy-section { margin-bottom: 72px; }
-
-.legacy-chains {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.legacy-chain {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-.legacy-source {
-  font-family: 'Cinzel', serif;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  white-space: normal;
-  flex-shrink: 0;
-  width: 140px;
-  color: var(--text3);
-  line-height: 1.5;
-}
-
-.legacy-node {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  padding: 10px 22px 10px 16px;
-  font-size: 0.82em;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%, 14px 50%);
-  margin-right: -2px;
-  transition: filter 0.25s ease, background 0.25s ease;
-  cursor: default;
-}
-
-.legacy-node:hover {
-  filter: drop-shadow(0 0 8px var(--glow-color, #c9a03080)) brightness(1.25);
-}
-
-.legacy-node:first-of-type {
-  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%);
-  padding-left: 14px;
-}
-
-.legacy-node.final {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 14px 50%);
-  padding-right: 14px;
-  color: #fff;
-  font-weight: 600;
-  font-family: 'Cinzel', serif;
-  font-size: 0.78em;
-  letter-spacing: 0.5px;
-  flex: 1.2;
-}
-
-/* ── Myt vs verklighet ── */
-.myth-section { margin-bottom: 32px; }
-
-.myth-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.myth-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.myth-card-top { height: 3px; background: #6e5e46; }
-
-.myth-front {
-  padding: 20px 22px;
-}
-
-.myth-label {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--text3);
-  margin-bottom: 8px;
-}
-
-.myth-statement {
-  font-style: italic;
-  color: var(--text2);
-  font-size: 0.95em;
-  line-height: 1.65;
-}
-
-.myth-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
-}
-
-.myth-card.open .myth-answer { max-height: 300px; }
-
-.myth-answer-inner {
-  border-top: 1px solid var(--border);
-  padding: 16px 22px 18px;
-  color: var(--text2);
-  font-size: 0.88em;
-  line-height: 1.75;
-}
-
-.myth-answer-inner strong { color: var(--text); }
-
-.myth-reveal-hint {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text3);
-  padding: 0 22px 14px;
-}
-
-.t3-footer {
-  margin-top: 80px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-  text-align: center;
-  color: var(--text3);
-  font-size: 0.85em;
-  font-style: italic;
-}
-
-@media (max-width: 680px) {
-  .t3-wrap { padding: 40px 20px 60px; }
-  .pillars-grid { grid-template-columns: 1fr 1fr; }
-  .radar-wrap { grid-template-columns: 1fr; }
-  .myth-grid { grid-template-columns: 1fr; }
-}
-
-
-
-/* Colors */
-:root {
-  --babylon: #b85c1a;
-  --babylon-l: #d97d3a;
-  --egypt2: #c9a030;
-  --egypt2-l: #e8c050;
-  --kush: #7a3e2a;
-  --kush-l: #b05a3a;
-  --shang: #5a7a3e;
-  --shang-l: #7aaa55;
-  --olmec: #3a6a7a;
-  --olmec-l: #55a0b0;
-  --network: #c9a03055;
-}
-
 .t2-wrap {
   position: relative;
   z-index: 1;
@@ -969,71 +557,248 @@ footer {
   margin: 0 auto;
   padding: 64px 40px 80px;
 }
+.t2-header { text-align: center; margin-bottom: 64px; }
 
-.t2-header {
-  text-align: center;
-  margin-bottom: 64px;
-}
-
-/* ── Network map ── */
+/* ── SVG-VÄRLDSKARTA (ERSÄTTER LEAFLET) ── */
 .network-section { margin-bottom: 72px; }
+.network-container { position: relative; width: 100%; max-width: 860px; margin: 0 auto; }
 
-.network-container {
+.svg-map-box {
   position: relative;
   width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
+  background: radial-gradient(ellipse at center, #191510 0%, #100e0b 100%);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  user-select: none;
 }
 
-.network-svg { width: 100%; height: auto; }
+.svg-map-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1000 / 700;
+  transform-origin: 0 0;
+}
 
-.node-circle {
+.svg-map-land {
+  position: absolute;
+  inset: 0;
+  background: #2e261d;
+  -webkit-mask: url('images/worldmap_2.svg') center/contain no-repeat;
+  mask: url('images/worldmap_2.svg') center/contain no-repeat;
+  opacity: 0.95;
+}
+
+.svg-map-routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.svg-map-nodes {
+  position: absolute;
+  inset: 0;
+}
+
+/* Nätverksnoder (Sektion 1) */
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(calc(1 / var(--s, 1)));
   cursor: pointer;
-  transition: filter 0.2s;
+  z-index: 3;
+  transition: opacity 0.25s ease;
 }
-.node-circle:hover { filter: brightness(1.3); }
-.node-label {
+
+.map-node-dot {
+  position: relative;
+  width: var(--sz, 22px);
+  height: var(--sz, 22px);
+  border-radius: 50%;
+  background: var(--fill);
+  border: 2px solid var(--stroke);
+  box-shadow: 0 0 14px var(--glow), inset 0 0 6px rgba(0,0,0,0.45);
+  transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.22s ease;
+}
+
+.map-node-dot::after {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--stroke);
+  box-shadow: 0 0 6px var(--stroke);
+}
+
+.map-node.isolated .map-node-dot {
+  border-style: dashed;
+  background: rgba(18,16,13,0.65);
+}
+
+.map-node:hover .map-node-dot,
+.map-node.active .map-node-dot {
+  transform: scale(1.22);
+  box-shadow: 0 0 22px var(--stroke), 0 0 0 4px var(--glow);
+}
+
+.map-node.dimmed { opacity: 0.35; }
+
+.map-node-label {
+  position: absolute;
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(18, 16, 13, 0.84);
+  border: 1px solid rgba(78, 64, 48, 0.75);
+  border-radius: 2px;
+  padding: 3px 8px;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.65);
+}
+
+.map-node-label .lbl-main {
+  display: block;
   font-family: 'Cinzel', serif;
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 1px;
-  fill: #e2d9c5;
-  text-anchor: middle;
-  pointer-events: none;
   text-transform: uppercase;
+  color: var(--text);
 }
-.node-year {
+
+.map-node-label .lbl-sub {
+  display: block;
   font-family: 'Crimson Text', serif;
-  font-size: 9px;
-  fill: #b0a086;
-  text-anchor: middle;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* Etikettpositionering runt noden */
+.lbl-top    { bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); }
+.lbl-bottom { top: calc(100% + 7px); left: 50%; transform: translateX(-50%); }
+.lbl-left   { right: calc(100% + 9px); top: 50%; transform: translateY(-50%); }
+.lbl-right  { left: calc(100% + 9px); top: 50%; transform: translateY(-50%); }
+.lbl-tr     { bottom: calc(100% + 5px); left: 65%; }
+.lbl-br     { top: calc(100% + 5px); left: 65%; }
+.lbl-bl     { top: calc(100% + 5px); right: 65%; }
+
+/* Diskret referenspunkt (t.ex. Hittiterna på nätverkskartan) */
+.map-ref-dot {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(calc(1 / var(--s, 1)));
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(201, 160, 48, 0.55);
+  border: 1px solid rgba(201, 160, 48, 0.85);
   pointer-events: none;
+  z-index: 2;
+}
+.map-ref-dot span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+  font-size: 10px;
+  color: var(--text3);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #000;
+}
+
+.map2-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 12px;
+  font-size: 0.82em;
+  color: var(--text3);
   font-style: italic;
 }
-.trade-label {
-  font-family: 'Crimson Text', serif;
+.map2-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.leg-ring {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--egypt);
+  background: rgba(201,160,48,0.28);
+  display: inline-block;
+}
+.leg-ring.iso {
+  border-style: dashed;
+  border-color: var(--olmec-l);
+  background: transparent;
+}
+.leg-line {
+  width: 22px;
+  height: 0;
+  border-top: 2px solid var(--egypt);
+  display: inline-block;
+}
+.leg-line.dash {
+  border-top-style: dashed;
+  opacity: 0.7;
+}
+
+/* Kollapsnoder (Sektion 4) */
+.c-node {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(calc(1 / var(--s, 1)));
+  z-index: 3;
+}
+
+.c-node-dot {
+  position: relative;
+  width: var(--sz, 18px);
+  height: var(--sz, 18px);
+  border-radius: 50%;
+  background: var(--fill);
+  border: 2px solid var(--stroke);
+  box-shadow: 0 0 10px var(--glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-node.dashed .c-node-dot { border-style: dashed; }
+
+.c-node.fallen .c-node-dot::before,
+.c-node.fallen .c-node-dot::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 1.8px;
+  background: #fff;
+  border-radius: 1px;
+}
+.c-node.fallen .c-node-dot::before { transform: rotate(45deg); }
+.c-node.fallen .c-node-dot::after  { transform: rotate(-45deg); }
+
+.c-node-tip {
+  position: absolute;
+  white-space: nowrap;
+  background: rgba(24, 20, 15, 0.88);
+  border: 1px solid #3a3025;
+  color: #e2d9c5;
+  font-family: 'Cinzel', serif;
   font-size: 9px;
-  fill: #c9a03099;
-  text-anchor: middle;
-  font-style: italic;
+  letter-spacing: 0.8px;
+  padding: 2px 6px;
+  border-radius: 2px;
   pointer-events: none;
-}
-.network-edge {
-  stroke: #c9a03040;
-  stroke-width: 1.5;
-  fill: none;
-  stroke-dasharray: 4 3;
-}
-.network-edge.strong {
-  stroke: #c9a03070;
-  stroke-width: 2;
-  stroke-dasharray: none;
-}
-.isolated-note {
-  font-family: 'Crimson Text', serif;
-  font-size: 9px;
-  fill: #6e5e46;
-  text-anchor: middle;
-  font-style: italic;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6);
 }
 
 /* Node info panel */
@@ -1062,11 +827,7 @@ footer {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
-.node-info-body {
-  color: var(--text2);
-  font-size: 0.95em;
-  line-height: 1.8;
-}
+.node-info-body { color: var(--text2); font-size: 0.95em; line-height: 1.8; }
 .node-info-body strong { color: var(--text); }
 .node-info-body em { color: var(--text); }
 .node-callout {
@@ -1081,12 +842,7 @@ footer {
 
 /* ── Civ cards grid ── */
 .cards-section { margin-bottom: 72px; }
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
+.cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
 .civ-card {
   background: var(--bg2);
@@ -1095,11 +851,7 @@ footer {
   overflow: hidden;
   cursor: pointer;
 }
-
-.civ-card-top {
-  height: 4px;
-}
-
+.civ-card-top { height: 4px; }
 .civ-card-head {
   padding: 18px 20px 14px;
   display: flex;
@@ -1107,7 +859,6 @@ footer {
   justify-content: space-between;
   gap: 10px;
 }
-
 .civ-card-name {
   font-family: 'Cinzel', serif;
   font-size: 12px;
@@ -1115,7 +866,6 @@ footer {
   text-transform: uppercase;
   line-height: 1.3;
 }
-
 .civ-card-period {
   font-style: italic;
   color: var(--text3);
@@ -1123,7 +873,6 @@ footer {
   margin-top: 3px;
   font-family: 'Crimson Text', serif;
 }
-
 .civ-card-toggle {
   font-size: 18px;
   color: var(--text3);
@@ -1132,16 +881,9 @@ footer {
   margin-top: 2px;
   line-height: 1;
 }
-
 .civ-card.open .civ-card-toggle { transform: rotate(45deg); }
 
-.civ-card-tags {
-  padding: 0 20px 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
+.civ-card-tags { padding: 0 20px 16px; display: flex; flex-wrap: wrap; gap: 5px; }
 .civ-tag {
   font-family: 'Cinzel', serif;
   font-size: 8px;
@@ -1152,19 +894,11 @@ footer {
   border: 1px solid;
   opacity: 0.75;
 }
-
-.civ-card-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
-}
-
+.civ-card-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
 .civ-card.open .civ-card-body { max-height: 400px; }
-
 .civ-card-body-inner {
-  padding: 0 20px 20px;
+  padding: 16px 20px 20px;
   border-top: 1px solid var(--border);
-  padding-top: 16px;
   color: var(--text2);
   font-size: 0.9em;
   line-height: 1.78;
@@ -1173,7 +907,6 @@ footer {
 
 /* ── Trade infographic ── */
 .trade-section { margin-bottom: 72px; }
-
 .trade-flow {
   display: flex;
   align-items: stretch;
@@ -1183,21 +916,9 @@ footer {
   overflow: hidden;
   background: var(--bg2);
 }
-
-.trade-category {
-  flex: 1;
-  padding: 22px 18px;
-  border-right: 1px solid var(--border);
-}
+.trade-category { flex: 1; padding: 22px 18px; border-right: 1px solid var(--border); }
 .trade-category:last-child { border-right: none; }
-
-.trade-cat-icon {
-  width: 28px;
-  height: 28px;
-  margin-bottom: 12px;
-  opacity: 0.85;
-}
-
+.trade-cat-icon { width: 28px; height: 28px; margin-bottom: 12px; opacity: 0.85; }
 .trade-cat-title {
   font-family: 'Cinzel', serif;
   font-size: 9px;
@@ -1208,20 +929,12 @@ footer {
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 }
-
-.trade-item {
-  font-size: 0.85em;
-  color: var(--text2);
-  line-height: 1.55;
-  margin-bottom: 6px;
-}
-
+.trade-item { font-size: 0.85em; color: var(--text2); line-height: 1.55; margin-bottom: 6px; }
 .trade-item-name { color: var(--text); font-weight: 600; }
 .trade-origin { color: var(--text3); font-style: italic; font-size: 0.9em; }
 
 /* ── Collapse section ── */
 .collapse-section { margin-bottom: 32px; }
-
 .collapse-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1232,12 +945,7 @@ footer {
   background: var(--border);
   margin-bottom: 24px;
 }
-
-.collapse-panel {
-  background: var(--bg2);
-  padding: 24px;
-}
-
+.collapse-panel { background: var(--bg2); padding: 24px; }
 .collapse-panel-title {
   font-family: 'Cinzel', serif;
   font-size: 10px;
@@ -1247,31 +955,9 @@ footer {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
-
-.collapse-svg { width: 100%; height: auto; }
-
-.collapse-legend {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.82em;
-  color: var(--text3);
-  font-style: italic;
-}
-.legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
+.collapse-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.82em; color: var(--text3); font-style: italic; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .collapse-analysis {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -1284,7 +970,6 @@ footer {
 }
 .collapse-analysis strong { color: var(--text); }
 
-/* ── T2 footer ── */
 .t2-footer {
   margin-top: 80px;
   padding-top: 28px;
@@ -1295,15 +980,191 @@ footer {
   font-style: italic;
 }
 
-@media (max-width: 680px) {
-  .t2-wrap { padding: 40px 20px 60px; }
-  .cards-grid { grid-template-columns: 1fr; }
-  .trade-flow { flex-direction: column; }
-  .trade-category { border-right: none; border-bottom: 1px solid var(--border); }
-  .collapse-grid { grid-template-columns: 1fr; }
+/* ══════════════════════════════════
+   TAB 3 — JÄRNÅLDERNS IMPERIER
+══════════════════════════════════ */
+.t3-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 40px 80px;
+}
+.t3-header { text-align: center; margin-bottom: 64px; }
+
+.pillars-section { margin-bottom: 72px; }
+.pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+.pillar {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.pillar:hover {
+  border-color: var(--p-color, #888);
+  box-shadow: 0 0 20px var(--p-glow, #88888840), inset 0 0 30px var(--p-glow-in, #88888810);
+  background: var(--p-bg, var(--bg2));
+}
+.pillar:hover .pillar-name,
+.pillar:hover .pillar-period,
+.pillar:hover .pillar-superkraft { filter: brightness(1.4); }
+.pillar:hover .pillar-badge-icon svg * { filter: drop-shadow(0 0 6px var(--p-color, #888)); }
+.pillar.open { border-color: var(--p-color, #888); }
+
+.pillar-top { height: 4px; }
+.pillar-badge { padding: 20px 18px 14px; }
+.pillar-badge-icon { width: 36px; height: 36px; margin-bottom: 12px; }
+.pillar-name {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.pillar-period { font-style: italic; color: var(--text3); font-size: 0.8em; font-family: 'Crimson Text', serif; }
+.pillar-superkraft {
+  margin: 0 18px 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 2px;
+  border: 1px solid;
+  display: inline-block;
+}
+.pillar-toggle {
+  display: block;
+  text-align: center;
+  font-size: 20px;
+  color: var(--text3);
+  padding-bottom: 14px;
+  transition: transform 0.3s;
+  line-height: 1;
+}
+.pillar.open .pillar-toggle { transform: rotate(45deg); }
+.pillar-body { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1); }
+.pillar.open .pillar-body { max-height: 800px; }
+.pillar-body-inner {
+  border-top: 1px solid var(--border);
+  padding: 18px;
+  color: var(--text2);
+  font-size: 0.88em;
+  line-height: 1.78;
+}
+.pillar-body-inner strong { color: var(--text); }
+.pillar-point { margin-bottom: 12px; padding-left: 12px; border-left: 2px solid; }
+.pillar-point:last-child { margin-bottom: 0; }
+.pillar-point-label {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  opacity: 0.8;
 }
 
-/* ── TIDSLINJE-ANIMATIONER ── */
+.radar-section { margin-bottom: 72px; }
+.radar-wrap { display: grid; grid-template-columns: 1fr 280px; gap: 32px; align-items: center; }
+.radar-svg-wrap { position: relative; }
+.radar-controls { display: flex; flex-direction: column; gap: 8px; }
+.radar-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.18s;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.radar-btn:hover { border-color: var(--text3); color: var(--text); }
+.radar-btn.active { color: #fff; }
+.radar-btn-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.radar-note { font-style: italic; color: var(--text3); font-size: 0.82em; margin-top: 16px; line-height: 1.6; }
+
+.legacy-section { margin-bottom: 72px; }
+.legacy-chains { display: flex; flex-direction: column; gap: 16px; }
+.legacy-chain { display: flex; align-items: center; gap: 0; }
+.legacy-source {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: normal;
+  flex-shrink: 0;
+  width: 140px;
+  color: var(--text3);
+  line-height: 1.5;
+}
+.legacy-node {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  padding: 10px 22px 10px 16px;
+  font-size: 0.82em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%, 14px 50%);
+  margin-right: -2px;
+  transition: filter 0.25s ease, background 0.25s ease;
+  cursor: default;
+}
+.legacy-node:hover { filter: drop-shadow(0 0 8px var(--glow-color, #c9a03080)) brightness(1.25); }
+.legacy-node:first-of-type {
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%);
+  padding-left: 14px;
+}
+.legacy-node.final {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 14px 50%);
+  padding-right: 14px;
+  color: #fff;
+  font-weight: 600;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78em;
+  letter-spacing: 0.5px;
+  flex: 1.2;
+}
+
+.myth-section { margin-bottom: 32px; }
+.myth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.myth-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; cursor: pointer; }
+.myth-card-top { height: 3px; background: #6e5e46; }
+.myth-front { padding: 20px 22px; }
+.myth-label { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+.myth-statement { font-style: italic; color: var(--text2); font-size: 0.95em; line-height: 1.65; }
+.myth-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+.myth-card.open .myth-answer { max-height: 300px; }
+.myth-answer-inner { border-top: 1px solid var(--border); padding: 16px 22px 18px; color: var(--text2); font-size: 0.88em; line-height: 1.75; }
+.myth-answer-inner strong { color: var(--text); }
+.myth-reveal-hint { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); padding: 0 22px 14px; }
+
+.t3-footer {
+  margin-top: 80px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text3);
+  font-size: 0.85em;
+  font-style: italic;
+}
+
 @keyframes arrowGrow {
   from { transform: scaleX(0); opacity: 0; }
   to   { transform: scaleX(1); opacity: 1; }
@@ -1313,28 +1174,16 @@ footer {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.arrow-band {
-  transform: scaleX(0);
-  transform-origin: left center;
-  opacity: 0;
+@media (max-width: 680px) {
+  .wrap, .t2-wrap, .t3-wrap { padding: 40px 20px 60px; }
+  .comp-grid, .cards-grid, .collapse-grid, .radar-wrap, .myth-grid { grid-template-columns: 1fr; }
+  .pillars-grid { grid-template-columns: 1fr 1fr; }
+  .trade-flow { flex-direction: column; }
+  .trade-category { border-right: none; border-bottom: 1px solid var(--border); }
+  .gap-row { grid-template-columns: 1fr 44px; }
+  .gap-track, .gap-note-txt { grid-column: 1 / -1; }
 }
-.arrow-band.anim {
-  animation: arrowGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.topic-row {
-  opacity: 0;
-}
-.topic-row.anim {
-  animation: fadeUp 0.45s ease forwards;
-}
-.date-ruler {
-  opacity: 0;
-  animation: fadeUp 0.4s ease 0.1s forwards;
-}
-
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <nav class="tab-nav">
@@ -1349,23 +1198,10 @@ footer {
 <div class="wrap">
 
   <header>
-    <!-- Header image: images/header-civilisationer.webp, 1440×500px -->
     <div class="header-img-wrap" style="height:220px;margin-bottom:40px;">
-      <img
-        src="images/header-civilisationer.webp"
-        alt="Artefakter från Mesopotamien, Egypten och Indusdalen"
-        onerror="this.style.display='none';this.parentElement.classList.add('img-placeholder');"
-      >
+      <img src="images/header-civilisationer.webp" alt="Artefakter från Mesopotamien, Egypten och Indusdalen" onerror="this.style.display='none';this.parentElement.classList.add('img-placeholder');this.parentElement.innerHTML='<div class=\'ph-icon\'>◻</div><div class=\'ph-name\'>header-civilisationer.webp</div><div class=\'ph-dims\'>1440 × 500 px</div>';">
       <div class="header-img-overlay"></div>
     </div>
-    <script>
-      (function(){
-        var hw = document.querySelector('.header-img-wrap');
-        if (hw.classList.contains('img-placeholder')) {
-          hw.innerHTML = '<div class="ph-icon">◻</div><div class="ph-name">header-civilisationer.webp</div><div class="ph-dims">1440 × 500 px</div>';
-        }
-      })();
-    </script>
 
     <div class="eyebrow">Historiens vagga · Oberoende uppkomst · Tre kontinenter</div>
     <h1>Världens äldsta civilisationer</h1>
@@ -1395,7 +1231,7 @@ footer {
   </section>
 
   <footer>
-    Baserat på arkeologiska och historiska källor &middot; Gymnasium Historia 1b &middot; andre-history.github.io
+    Baserat på arkeologiska och historiska källor · Gymnasium Historia 1b · andre-history.github.io
   </footer>
 </div>
 </div>
@@ -1414,7 +1250,13 @@ footer {
   <section class="network-section">
     <div class="section-label">Nätverket · Klicka på en civilisation för att utforska</div>
     <div class="network-container">
-      <div id="map2" style="width:100%;height:420px;border-radius:3px;border:1px solid var(--border);overflow:hidden;position:relative;"></div>
+      <div id="map2" class="svg-map-box" style="height:440px;"></div>
+      <div class="map2-legend">
+        <span><i class="leg-ring"></i> Del av handelsnätverket</span>
+        <span><i class="leg-ring iso"></i> Oberoende utveckling</span>
+        <span><i class="leg-line"></i> Direkt handels- &amp; diplomatiled</span>
+        <span><i class="leg-line dash"></i> Kontakt med Hettitriket</span>
+      </div>
 
       <div class="node-info" id="nodeInfo">
         <div class="node-info-bar" id="nodeBar"></div>
@@ -1436,17 +1278,16 @@ footer {
     <div class="trade-flow">
       <div class="trade-category">
         <div class="trade-cat-icon">
-          <!-- Råvaror: vågskål/balans -->
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="14" y1="4" x2="14" y2="24" stroke="#c9a030" stroke-width="1.5"/>
-            <line x1="6" y1="8" x2="22" y2="8" stroke="#c9a030" stroke-width="1.5"/>
-            <ellipse cx="7" cy="13" rx="5" ry="3" stroke="#c9a030" stroke-width="1.2" fill="none"/>
-            <ellipse cx="21" cy="13" rx="5" ry="3" stroke="#c9a030" stroke-width="1.2" fill="none"/>
-            <line x1="6" y1="8" x2="2" y2="13" stroke="#c9a030" stroke-width="1"/>
-            <line x1="8" y1="8" x2="12" y2="13" stroke="#c9a030" stroke-width="1"/>
-            <line x1="20" y1="8" x2="16" y2="13" stroke="#c9a030" stroke-width="1"/>
-            <line x1="22" y1="8" x2="26" y2="13" stroke="#c9a030" stroke-width="1"/>
-            <line x1="11" y1="24" x2="17" y2="24" stroke="#c9a030" stroke-width="1.5"/>
+            <line x1="14" y1="4" x2="14" y2="24" stroke="#c9a030" stroke-width="1.5"></line>
+            <line x1="6" y1="8" x2="22" y2="8" stroke="#c9a030" stroke-width="1.5"></line>
+            <ellipse cx="7" cy="13" rx="5" ry="3" stroke="#c9a030" stroke-width="1.2" fill="none"></ellipse>
+            <ellipse cx="21" cy="13" rx="5" ry="3" stroke="#c9a030" stroke-width="1.2" fill="none"></ellipse>
+            <line x1="6" y1="8" x2="2" y2="13" stroke="#c9a030" stroke-width="1"></line>
+            <line x1="8" y1="8" x2="12" y2="13" stroke="#c9a030" stroke-width="1"></line>
+            <line x1="20" y1="8" x2="16" y2="13" stroke="#c9a030" stroke-width="1"></line>
+            <line x1="22" y1="8" x2="26" y2="13" stroke="#c9a030" stroke-width="1"></line>
+            <line x1="11" y1="24" x2="17" y2="24" stroke="#c9a030" stroke-width="1.5"></line>
           </svg>
         </div>
         <div class="trade-cat-title">Råvaror</div>
@@ -1458,12 +1299,11 @@ footer {
       </div>
       <div class="trade-category">
         <div class="trade-cat-icon">
-          <!-- Teknologi: pilspets/stridsvagnshjul -->
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="14,3 19,13 14,11 9,13" stroke="#c9a030" stroke-width="1.3" fill="#c9a03022"/>
-            <line x1="14" y1="11" x2="14" y2="25" stroke="#c9a030" stroke-width="1.5"/>
-            <line x1="9" y1="19" x2="19" y2="19" stroke="#c9a030" stroke-width="1.2"/>
-            <line x1="9" y1="22" x2="19" y2="22" stroke="#c9a030" stroke-width="0.8" opacity="0.5"/>
+            <polygon points="14,3 19,13 14,11 9,13" stroke="#c9a030" stroke-width="1.3" fill="#c9a03022"></polygon>
+            <line x1="14" y1="11" x2="14" y2="25" stroke="#c9a030" stroke-width="1.5"></line>
+            <line x1="9" y1="19" x2="19" y2="19" stroke="#c9a030" stroke-width="1.2"></line>
+            <line x1="9" y1="22" x2="19" y2="22" stroke="#c9a030" stroke-width="0.8" opacity="0.5"></line>
           </svg>
         </div>
         <div class="trade-cat-title">Teknologi</div>
@@ -1474,16 +1314,14 @@ footer {
       </div>
       <div class="trade-category">
         <div class="trade-cat-icon">
-          <!-- Skrift: lertavla med kilskriftsrader -->
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="5" y="3" width="18" height="22" rx="2" stroke="#c9a030" stroke-width="1.3" fill="#c9a03012"/>
-            <line x1="9" y1="9"  x2="19" y2="9"  stroke="#c9a030" stroke-width="1" opacity="0.9"/>
-            <line x1="9" y1="13" x2="19" y2="13" stroke="#c9a030" stroke-width="1" opacity="0.9"/>
-            <line x1="9" y1="17" x2="16" y2="17" stroke="#c9a030" stroke-width="1" opacity="0.9"/>
-            <line x1="9" y1="21" x2="13" y2="21" stroke="#c9a030" stroke-width="1" opacity="0.6"/>
-            <!-- kilformade markeringar -->
-            <polygon points="9,8 11,9 9,10" fill="#c9a030" opacity="0.7"/>
-            <polygon points="9,12 11,13 9,14" fill="#c9a030" opacity="0.7"/>
+            <rect x="5" y="3" width="18" height="22" rx="2" stroke="#c9a030" stroke-width="1.3" fill="#c9a03012"></rect>
+            <line x1="9" y1="9" x2="19" y2="9" stroke="#c9a030" stroke-width="1" opacity="0.9"></line>
+            <line x1="9" y1="13" x2="19" y2="13" stroke="#c9a030" stroke-width="1" opacity="0.9"></line>
+            <line x1="9" y1="17" x2="16" y2="17" stroke="#c9a030" stroke-width="1" opacity="0.9"></line>
+            <line x1="9" y1="21" x2="13" y2="21" stroke="#c9a030" stroke-width="1" opacity="0.6"></line>
+            <polygon points="9,8 11,9 9,10" fill="#c9a030" opacity="0.7"></polygon>
+            <polygon points="9,12 11,13 9,14" fill="#c9a030" opacity="0.7"></polygon>
           </svg>
         </div>
         <div class="trade-cat-title">Skrift och idéer</div>
@@ -1494,22 +1332,18 @@ footer {
       </div>
       <div class="trade-category">
         <div class="trade-cat-icon">
-          <!-- Människor: tre stiliserade figurer -->
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- mittenfigur -->
-            <circle cx="14" cy="7" r="3" stroke="#c9a030" stroke-width="1.3" fill="none"/>
-            <line x1="14" y1="10" x2="14" y2="19" stroke="#c9a030" stroke-width="1.3"/>
-            <line x1="9"  y1="13" x2="19" y2="13" stroke="#c9a030" stroke-width="1.3"/>
-            <line x1="14" y1="19" x2="10" y2="25" stroke="#c9a030" stroke-width="1.3"/>
-            <line x1="14" y1="19" x2="18" y2="25" stroke="#c9a030" stroke-width="1.3"/>
-            <!-- vänsterfigur, mindre -->
-            <circle cx="6" cy="9" r="2.2" stroke="#c9a030" stroke-width="1" fill="none" opacity="0.5"/>
-            <line x1="6" y1="11" x2="6" y2="18" stroke="#c9a030" stroke-width="1" opacity="0.5"/>
-            <line x1="3" y1="14" x2="9" y2="14" stroke="#c9a030" stroke-width="1" opacity="0.5"/>
-            <!-- högerfigur, mindre -->
-            <circle cx="22" cy="9" r="2.2" stroke="#c9a030" stroke-width="1" fill="none" opacity="0.5"/>
-            <line x1="22" y1="11" x2="22" y2="18" stroke="#c9a030" stroke-width="1" opacity="0.5"/>
-            <line x1="19" y1="14" x2="25" y2="14" stroke="#c9a030" stroke-width="1" opacity="0.5"/>
+            <circle cx="14" cy="7" r="3" stroke="#c9a030" stroke-width="1.3" fill="none"></circle>
+            <line x1="14" y1="10" x2="14" y2="19" stroke="#c9a030" stroke-width="1.3"></line>
+            <line x1="9" y1="13" x2="19" y2="13" stroke="#c9a030" stroke-width="1.3"></line>
+            <line x1="14" y1="19" x2="10" y2="25" stroke="#c9a030" stroke-width="1.3"></line>
+            <line x1="14" y1="19" x2="18" y2="25" stroke="#c9a030" stroke-width="1.3"></line>
+            <circle cx="6" cy="9" r="2.2" stroke="#c9a030" stroke-width="1" fill="none" opacity="0.5"></circle>
+            <line x1="6" y1="11" x2="6" y2="18" stroke="#c9a030" stroke-width="1" opacity="0.5"></line>
+            <line x1="3" y1="14" x2="9" y2="14" stroke="#c9a030" stroke-width="1" opacity="0.5"></line>
+            <circle cx="22" cy="9" r="2.2" stroke="#c9a030" stroke-width="1" fill="none" opacity="0.5"></circle>
+            <line x1="22" y1="11" x2="22" y2="18" stroke="#c9a030" stroke-width="1" opacity="0.5"></line>
+            <line x1="19" y1="14" x2="25" y2="14" stroke="#c9a030" stroke-width="1" opacity="0.5"></line>
           </svg>
         </div>
         <div class="trade-cat-title">Människor</div>
@@ -1534,23 +1368,23 @@ footer {
     <div class="collapse-grid">
       <div class="collapse-panel">
         <div class="collapse-panel-title" style="color:#c9a030;">Nätverket på sin höjdpunkt · ca 1300 f.Kr.</div>
-        <div id="map-before" style="width:100%;height:220px;border-radius:2px;overflow:hidden;position:relative;"></div>
+        <div id="map-before" class="svg-map-box" style="height:250px;"></div>
         <div class="collapse-legend">
           <div class="legend-item"><div class="legend-dot" style="background:#4a9fd4;"></div> Egypten</div>
           <div class="legend-item"><div class="legend-dot" style="background:#e09040;"></div> Babylon</div>
           <div class="legend-item"><div class="legend-dot" style="background:#7b5ea7;"></div> Kush</div>
           <div class="legend-item"><div class="legend-dot" style="background:#c8c8a0;"></div> Hittiterna</div>
           <div class="legend-item"><div class="legend-dot" style="background:#70b870;"></div> Mykene</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#e07060;border:1px dashed #e07060;box-sizing:border-box;"></div> Shang (isolerat)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:transparent;border:1.5px dashed #e07060;"></div> Shang (isolerat)</div>
         </div>
       </div>
       <div class="collapse-panel">
-        <div class="collapse-panel-title" style="color:#8a3030;">Efter kollapsen · ca 1150 f.Kr.</div>
-        <div id="map-after" style="width:100%;height:220px;border-radius:2px;overflow:hidden;position:relative;"></div>
+        <div class="collapse-panel-title" style="color:#c04040;">Efter kollapsen · ca 1150 f.Kr.</div>
+        <div id="map-after" class="svg-map-box" style="height:250px;"></div>
         <div class="collapse-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:#cc2020;"></div> Utplånad (Hittiterna, Mykene)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#e08020;outline:2px dashed #f0a040;outline-offset:2px;"></div> Försvagad men överlevde (Babylon, Egypten)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#40c060;"></div> Klarade sig (Kush, Shang)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#cc2020;border:1.5px solid #ee4040;"></div> Utplånad (Hittiterna, Mykene)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(224,128,32,0.5);border:1.5px dashed #f0a040;"></div> Försvagad (Babylon, Egypten)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#40c060;border:1.5px solid #60e080;"></div> Klarade sig (Kush, Shang)</div>
         </div>
       </div>
     </div>
@@ -1561,7 +1395,7 @@ footer {
   </section>
 
   <footer class="t2-footer">
-    Baserat på arkeologiska och historiska källor &middot; Gymnasium Historia 1b &middot; andre-history.github.io
+    Baserat på arkeologiska och historiska källor · Gymnasium Historia 1b · andre-history.github.io
   </footer>
 </div>
 </div>
@@ -1625,7 +1459,7 @@ footer {
   </section>
 
   <footer class="t3-footer">
-    Baserat på arkeologiska och historiska källor &middot; Gymnasium Historia 1b &middot; andre-history.github.io
+    Baserat på arkeologiska och historiska källor · Gymnasium Historia 1b · andre-history.github.io
   </footer>
 </div>
 </div>
@@ -1781,22 +1615,17 @@ const ruler = document.getElementById('dateRuler');
   const el = document.createElement('div');
   el.className = 'date-tick';
   el.style.left = pct(year);
-
-  // Första ticken (3500): ankra till vänster så etiketten inte kapas
   const labelStyle = year === 3500
     ? 'position:absolute;bottom:18px;left:0;transform:none;font-family:\'Cinzel\',serif;font-size:10px;color:var(--text2);white-space:nowrap;letter-spacing:0.5px;'
     : '';
-
   el.innerHTML = labelStyle
     ? `<span style="${labelStyle}">${year} f.Kr.</span><div class="date-tick-line"></div>`
     : `<span class="date-tick-label">${year} f.Kr.</span><div class="date-tick-line"></div>`;
-
   ruler.appendChild(el);
 });
 
 // ── Civ rows ──
 const rowsContainer = document.getElementById('civRows');
-
 civs.forEach(civ => {
   const startPct = ((START - civ.startYear) / RANGE * 100);
   const widthPct = 100 - startPct;
@@ -1805,7 +1634,6 @@ civs.forEach(civ => {
   const block = document.createElement('div');
   block.className = 'civ-block';
 
-  // Arrow row
   const arrowRow = document.createElement('div');
   arrowRow.className = 'arrow-row';
   arrowRow.innerHTML = `
@@ -1822,12 +1650,10 @@ civs.forEach(civ => {
     <div class="civ-start-marker" style="left:${startPct}%;--color:${civ.colorL};" data-year="${civ.startYear} f.Kr."></div>`;
   block.appendChild(arrowRow);
 
-  // Topic buttons
   const topicRow = document.createElement('div');
   topicRow.className = 'topic-row';
   topicRow.style.paddingLeft = startPct + '%';
 
-  // Tablet
   const tabletWrap = document.createElement('div');
   tabletWrap.className = 'tablet-wrap';
 
@@ -1882,8 +1708,6 @@ civs.forEach(civ => {
 
         tablet.querySelector('.tablet-title').textContent = topic.title;
         tablet.querySelector('.tablet-content').innerHTML = topic.html;
-
-        // Style callouts dynamically
         tablet.querySelectorAll('.callout').forEach(c => {
           c.style.borderLeftColor = civ.colorL;
         });
@@ -1906,21 +1730,18 @@ civs.forEach(civ => {
   rowsContainer.appendChild(block);
 });
 
-// ── Tidslinje-animationer ──
-// Kronologisk ordning: Mesopotamien (3500), Egypten (3100), Indusdalen (2500)
-const arrowDelay  = [0.3, 1.2, 2.1];   // sekunder per pil
-const buttonDelay = [1.0, 1.9, 2.8];   // knappar tonas in efter sin pil
-
+const arrowDelay  = [0.3, 1.2, 2.1];
+const buttonDelay = [1.0, 1.9, 2.8];
 document.querySelectorAll('.arrow-band').forEach((band, i) => {
   band.style.animationDelay = arrowDelay[i] + 's';
   band.classList.add('anim');
 });
-
 document.querySelectorAll('#civRows .topic-row').forEach((row, i) => {
   row.style.animationDelay = buttonDelay[i] + 's';
   row.classList.add('anim');
 });
 
+// ── Comparison table ──
 const compData = [
   {
     id: 'comp-meso', color: '#c0701e', header: 'Mesopotamien',
@@ -1956,7 +1777,7 @@ const compData = [
       { lbl: 'Maktens ursprung',  val: 'Vi vet inte. Inga palats, inga kungagravar och inga segertempel har hittats. Makten kan ha varit religiös, administrativ eller delad på ett sätt vi ännu inte förstår.' },
       { lbl: 'Härskaren som',     val: 'Okänt. Det finns inga avbildningar av kungar, krigare eller gudar i mänsklig form. Skriften ger inga svar eftersom den inte har kunnat läsas.' },
       { lbl: 'Skriftsystem',      val: 'Indus-skriften har ungefär 400 tecken och finns främst på små sigillstenar av täljsten. Trots hundra år av forskning är den fortfarande otolkad, mest för att texterna är för korta och inga parallelltexter på kända språk har hittats.' },
-      { lbl: 'Bestående arv',     val: 'Världens äldsta kända avloppssystem med täckta rör, en städer byggda i rutnätsmönster som var ovanliga för sin tid, och ett måttsystem vars ursprung vi inte känner till.', italic: true },
+      { lbl: 'Bestående arv',     val: 'Världens äldsta kända avloppssystem med täckta rör, städer byggda i rutnätsmönster som var ovanliga för sin tid, och ett måttsystem vars ursprung vi inte känner till.', italic: true },
     ]
   }
 ];
@@ -2007,7 +1828,6 @@ gaps.forEach(g => {
   gapContainer.appendChild(row);
 });
 
-// Animate bars on scroll
 const animateBars = () => {
   document.querySelectorAll('.gap-fill').forEach(bar => {
     const rect = bar.closest('.gap-row').getBoundingClientRect();
@@ -2020,217 +1840,150 @@ window.addEventListener('scroll', animateBars, { passive: true });
 animateBars();
 
 // ══════════════════════════════════
-// TAB 2 — JAVASCRIPT
+// TAB 2 — SVG-KARTOR (images/worldmap_2.svg)
 // ══════════════════════════════════
 
-// ── Leaflet-karta (tab 2) ──
-function initMap2() {
-  if (window._map2init) return;
-  window._map2init = true;
+/* Kalibrerade [x%, y%] på images/worldmap_2.svg (1000×700) */
+const POS = {
+  olmec:    [23.0, 49.5],  /* Mesoamerika */
+  mykene:   [53.8, 40.2],  /* Grekland */
+  hittite:  [56.8, 39.6],  /* Anatolien */
+  egypt:    [55.0, 46.8],  /* Nildalen */
+  babylon:  [59.4, 43.2],  /* Mesopotamien */
+  kush:     [55.5, 52.4],  /* Kerma / Nubien */
+  shang:    [76.5, 41.5]   /* Gula floden / Kina */
+};
 
-  const TILE_URL  = 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png';
-  const TILE_OPTS = { attribution: '© OpenStreetMap © CARTO', subdomains: 'abcd', maxZoom: 19 };
-  function makeTiles(m) { L.tileLayer(TILE_URL, TILE_OPTS).addTo(m); }
-
-  const map = L.map('map2', { center: [20, 30], zoom: 2, minZoom: 1, maxZoom: 5 });
-  makeTiles(map);
-
-    // Handelsleder
-    const routes = [
-      { coords: [[32.5, 44.4], [26.0, 30.5]], color: '#c9a030', weight: 2, dash: false },  // Babylon–Egypten
-      { coords: [[26.0, 30.5], [15.0, 32.5]], color: '#c9a030', weight: 2, dash: false },  // Egypten–Kush
-      { coords: [[32.5, 44.4], [37.0, 36.0]], color: '#c9a03060', weight: 1.5, dash: true }, // Babylon–Hittiterna
-      { coords: [[26.0, 30.5], [37.0, 36.0]], color: '#c9a03060', weight: 1.5, dash: true }, // Egypten–Hittiterna
-    ];
-
-    routes.forEach(r => {
-      L.polyline(r.coords, {
-        color: r.color,
-        weight: r.weight,
-        dashArray: r.dash ? '6 5' : null,
-        opacity: 0.7
-      }).addTo(map);
-    });
-
-    // Noder
-    const nodes = [
-      { id: 'babylon', latlng: [32.5, 44.4],  color: '#b85c1a', label: 'Babylon',    sub: '1792–1750 f.Kr.', r: 14 },
-      { id: 'egypt',   latlng: [26.0, 30.5],  color: '#c9a030', label: 'Egypten',    sub: 'Nya riket',       r: 16 },
-      { id: 'kush',    latlng: [15.0, 32.5],  color: '#b05a3a', label: 'Kush',       sub: 'Kerma',           r: 12 },
-      { id: 'shang',   latlng: [34.0, 113.0], color: '#7aaa55', label: 'Shang-Kina', sub: '1600–1046 f.Kr.', r: 12 },
-      { id: 'olmec',   latlng: [18.0, -95.0], color: '#55a0b0', label: 'Olmekerna',  sub: 'Mesoamerika',     r: 12 },
-    ];
-
-    let activeNode = null;
-
-    nodes.forEach(n => {
-      const circle = L.circleMarker(n.latlng, {
-        radius: n.r,
-        fillColor: n.color,
-        color: n.color,
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.35
-      }).addTo(map);
-
-      const icon = L.divIcon({
-        className: '',
-        html: `<div style="
-          font-family:'Cinzel',serif;
-          font-size:9px;
-          letter-spacing:1px;
-          text-transform:uppercase;
-          color:#e2d9c5;
-          white-space:nowrap;
-          text-shadow:0 1px 3px #000,0 0 6px #000;
-          pointer-events:none;
-          text-align:center;
-          margin-top:2px;
-        ">${n.label}<br><span style="font-family:'Crimson Text',serif;font-style:italic;font-size:8px;color:#b0a086;">${n.sub}</span></div>`,
-        iconAnchor: [-n.r - 2, -4]
-      });
-      L.marker(n.latlng, { icon, interactive: false }).addTo(map);
-
-      circle.on('click', () => {
-        if (activeNode === n.id) {
-          document.getElementById('nodeInfo').classList.remove('visible');
-          activeNode = null;
-          map.eachLayer(l => { if (l.setStyle && l.options.fillColor) l.setStyle({ fillOpacity: 0.35 }); });
-        } else {
-          showNode(n.id);
-          activeNode = n.id;
-          map.eachLayer(l => {
-            if (l.setStyle && l.options.fillColor) {
-              l.setStyle({ fillOpacity: l.options.fillColor === n.color ? 0.7 : 0.15 });
-            }
-          });
-        }
-      });
-
-      circle.on('mouseover', function() { this.setStyle({ fillOpacity: 0.6 }); });
-      circle.on('mouseout',  function() { this.setStyle({ fillOpacity: activeNode === n.id ? 0.7 : 0.35 }); });
-    });
-
-    // ── Kollapskartor ──
-    function makeCollapseMap(divId, nodes, routes) {
-      const m = L.map(divId, {
-        center: [28, 68], zoom: 2, minZoom: 1, maxZoom: 5,
-        zoomControl: false, attributionControl: false,
-        dragging: false, scrollWheelZoom: false, doubleClickZoom: false
-      });
-      document.getElementById(divId)._leaflet_map = m;
-      makeTiles(m);
-      routes.forEach(r => {
-        L.polyline(r.coords, {
-          color: r.color, weight: r.weight,
-          dashArray: r.dash || null, opacity: 0.6
-        }).addTo(m);
-      });
-      nodes.forEach(n => {
-        L.circleMarker(n.latlng, {
-          radius: n.radius || 9,
-          fillColor: n.fill, color: n.stroke,
-          weight: n.weight || 2, opacity: 1,
-          fillOpacity: n.fillOpacity || 0.5,
-          dashArray: n.dashArray || null
-        }).addTo(m)
-        .bindTooltip(`<span style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;">${n.label}</span>`,
-          { permanent: true, direction: n.dir || 'top', className: 'collapse-tip', offset: n.offset || [0, -8] });
-      });
-    }
-
-    const beforeNodes = [
-      { latlng: [32.5, 44.4],  fill: '#e09040', stroke: '#f0b060', label: 'Babylon',    icon: '', fillOpacity: 0.75, radius: 10, dir: 'right',  offset: [8, 0]   },
-      { latlng: [26.0, 30.5],  fill: '#4a9fd4', stroke: '#6abef4', label: 'Egypten',    icon: '', fillOpacity: 0.75, radius: 11, dir: 'left',   offset: [-8, 0]  },
-      { latlng: [15.0, 32.5],  fill: '#7b5ea7', stroke: '#9b7ec7', label: 'Kush',       icon: '', fillOpacity: 0.7,  radius: 9,  dir: 'right',  offset: [8, 0]   },
-      { latlng: [38.5, 35.5],  fill: '#c8c8a0', stroke: '#e8e8c0', label: 'Hittiterna', icon: '', fillOpacity: 0.7,  radius: 9,  dir: 'top',    offset: [0, -8]  },
-      { latlng: [37.5, 22.5],  fill: '#70b870', stroke: '#90d890', label: 'Mykene',     icon: '', fillOpacity: 0.7,  radius: 9,  dir: 'left',   offset: [-8, 0]  },
-      { latlng: [34.0, 113.0], fill: '#e07060', stroke: '#f09080', label: 'Shang',      icon: '', fillOpacity: 0.45, radius: 8,  dir: 'top',    offset: [0, -8], dashArray: '4 3' },
-    ];
-    const beforeRoutes = [
-      { coords: [[32.5,44.4],[26.0,30.5]], color:'#ffffffa0', weight:2 },
-      { coords: [[26.0,30.5],[15.0,32.5]], color:'#ffffffa0', weight:2 },
-      { coords: [[32.5,44.4],[38.5,35.5]], color:'#ffffff60', weight:1.5, dash:'5 4' },
-      { coords: [[26.0,30.5],[38.5,35.5]], color:'#ffffff60', weight:1.5, dash:'5 4' },
-      { coords: [[38.5,35.5],[37.5,22.5]], color:'#ffffff50', weight:1.5, dash:'5 4' },
-    ];
-    const afterNodes = [
-      { latlng: [32.5, 44.4],  fill: '#e08020', stroke: '#f0a040', label: 'Babylon',    icon: '', fillOpacity: 0.5, dashArray: '5 3', weight: 2, radius: 10, dir: 'right',  offset: [8, 0]  },
-      { latlng: [26.0, 30.5],  fill: '#e08020', stroke: '#f0a040', label: 'Egypten',    icon: '', fillOpacity: 0.5, dashArray: '5 3', weight: 2, radius: 11, dir: 'left',   offset: [-8, 0] },
-      { latlng: [15.0, 32.5],  fill: '#40c060', stroke: '#60e080', label: 'Kush',       icon: '', fillOpacity: 0.75, radius: 9,                              dir: 'right',  offset: [8, 0]  },
-      { latlng: [38.5, 35.5],  fill: '#cc2020', stroke: '#ee4040', label: 'Hittiterna', icon: '', fillOpacity: 0.8,  radius: 9,                              dir: 'top',    offset: [0, -8] },
-      { latlng: [37.5, 22.5],  fill: '#cc2020', stroke: '#ee4040', label: 'Mykene',     icon: '', fillOpacity: 0.8,  radius: 9,                              dir: 'left',   offset: [-8, 0] },
-      { latlng: [34.0, 113.0], fill: '#40c060', stroke: '#60e080', label: 'Shang',      icon: '', fillOpacity: 0.6,  radius: 8,                              dir: 'top',    offset: [0, -8] },
-    ];
-    const afterRoutes = [
-      { coords: [[32.5,44.4],[26.0,30.5]], color:'#ffffff20', weight:1, dash:'3 5' },
-      { coords: [[32.5,44.4],[38.5,35.5]], color:'#ffffff15', weight:1, dash:'3 6' },
-    ];
-
-    makeCollapseMap('map-before', beforeNodes, beforeRoutes);
-    document.getElementById('map-before')._leaflet_map.invalidateSize();
-
-    makeCollapseMap('map-after',  afterNodes,  afterRoutes);
-    document.getElementById('map-after')._leaflet_map.invalidateSize();
-
-    // Extra invalidation efter layout stabiliserat sig
-    window._invalidateMaps = () => {
-      try { map.invalidateSize(); } catch(e){}
-      ['map-before','map-after'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el._leaflet_map) el._leaflet_map.invalidateSize();
-      });
-    };
-
-    setTimeout(window._invalidateMaps, 150);
-    setTimeout(window._invalidateMaps, 500);
-
-    const tipStyle = document.createElement('style');
-    tipStyle.textContent = `
-      .collapse-tip { background: #1c1812cc !important; border: 1px solid #3a3025 !important; color: #e2d9c5 !important; box-shadow: none !important; padding: 2px 8px; font-size: 11px; white-space: nowrap; }
-      .collapse-tip::before,
-      .collapse-tip::after { display: none !important; }
-    `;
-    document.head.appendChild(tipStyle);
+function arcPath(a, b, bend) {
+  const x1 = a[0] * 10, y1 = a[1] * 7;
+  const x2 = b[0] * 10, y2 = b[1] * 7;
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const dx = x2 - x1, dy = y2 - y1;
+  const cx = mx - dy * bend;
+  const cy = my + dx * bend;
+  return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
 }
 
-// Initiera kartor — vänta till allt (inklusive Leaflet) är laddat
-window.addEventListener('load', function() {
-  if (typeof L === 'undefined') {
-    console.warn('Leaflet ej tillgängligt');
-    return;
+function buildSvgMap(containerId, center, scale) {
+  const host = document.getElementById(containerId);
+  host.innerHTML = `
+    <div class="svg-map-canvas" style="--s:${scale};transform:scale(${scale}) translate(${-center[0]}%, ${-center[1]}%);">
+      <div class="svg-map-land"></div>
+      <svg class="svg-map-routes" viewBox="0 0 1000 700" preserveAspectRatio="none"></svg>
+      <div class="svg-map-nodes"></div>
+    </div>`;
+  return {
+    svg: host.querySelector('.svg-map-routes'),
+    nodes: host.querySelector('.svg-map-nodes')
+  };
+}
+
+function initMaps2() {
+  /* ── 1. Nätverkskartan (#map2) ── */
+  const m2 = buildSvgMap('map2', [50, 48], 1.25);
+
+  const routes2 = [
+    { from: POS.babylon, to: POS.egypt,   color: '#e8c050', w: 2.2, dash: '',    bend: 0.18 },
+    { from: POS.egypt,   to: POS.kush,    color: '#e8c050', w: 2.2, dash: '',    bend: -0.15 },
+    { from: POS.babylon, to: POS.hittite, color: '#c9a030', w: 1.5, dash: '5 4', bend: -0.2 },
+    { from: POS.egypt,   to: POS.hittite, color: '#c9a030', w: 1.5, dash: '5 4', bend: 0.16 }
+  ];
+  m2.svg.innerHTML = routes2.map(r =>
+    `<path d="${arcPath(r.from, r.to, r.bend)}" fill="none" stroke="${r.color}" stroke-width="${r.w}" stroke-linecap="round" ${r.dash ? `stroke-dasharray="${r.dash}"` : ''} opacity="0.8"/>`
+  ).join('');
+
+  /* Referenspunkt för Hettitriket så streckade linjer landar tydligt */
+  const ref = document.createElement('div');
+  ref.className = 'map-ref-dot';
+  ref.style.left = POS.hittite[0] + '%';
+  ref.style.top  = POS.hittite[1] + '%';
+  ref.innerHTML = '<span>Hettitriket</span>';
+  m2.nodes.appendChild(ref);
+
+  const nodes2 = [
+    { id: 'babylon', pos: POS.babylon, fill: 'rgba(184,92,26,0.45)',  stroke: '#e09040', glow: 'rgba(224,144,64,0.45)',  sz: 24, label: 'Babylon',    sub: '1792–1750 f.Kr.', lblPos: 'lbl-right',  iso: false },
+    { id: 'egypt',   pos: POS.egypt,   fill: 'rgba(201,160,48,0.45)', stroke: '#e8c050', glow: 'rgba(232,192,80,0.5)',   sz: 28, label: 'Egypten',    sub: 'Nya riket',       lblPos: 'lbl-left',   iso: false },
+    { id: 'kush',    pos: POS.kush,    fill: 'rgba(176,90,58,0.45)',  stroke: '#d47c5a', glow: 'rgba(212,124,90,0.45)',  sz: 22, label: 'Kush',       sub: 'Kerma',           lblPos: 'lbl-bottom', iso: false },
+    { id: 'shang',   pos: POS.shang,   fill: 'rgba(90,122,62,0.35)',  stroke: '#7aaa55', glow: 'rgba(122,170,85,0.4)',   sz: 22, label: 'Shang-Kina', sub: '1600–1046 f.Kr.', lblPos: 'lbl-top',    iso: true  },
+    { id: 'olmec',   pos: POS.olmec,   fill: 'rgba(58,106,122,0.35)', stroke: '#55a0b0', glow: 'rgba(85,160,176,0.4)',   sz: 22, label: 'Olmekerna',  sub: 'Mesoamerika',     lblPos: 'lbl-bottom', iso: true  }
+  ];
+
+  nodes2.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'map-node' + (n.iso ? ' isolated' : '');
+    el.dataset.node = n.id;
+    el.style.left = n.pos[0] + '%';
+    el.style.top  = n.pos[1] + '%';
+    el.style.setProperty('--fill', n.fill);
+    el.style.setProperty('--stroke', n.stroke);
+    el.style.setProperty('--glow', n.glow);
+    el.style.setProperty('--sz', n.sz + 'px');
+    el.innerHTML = `
+      <div class="map-node-dot"></div>
+      <div class="map-node-label ${n.lblPos}">
+        <span class="lbl-main">${n.label}</span>
+        <span class="lbl-sub">${n.sub}</span>
+      </div>`;
+    el.addEventListener('click', () => showNode(n.id));
+    m2.nodes.appendChild(el);
+  });
+
+  /* ── 2. Kollapskartor (#map-before & #map-after) ── */
+  function renderCollapseMap(id, nodeList, routeList) {
+    const cm = buildSvgMap(id, [64.5, 45.5], 2.05);
+    cm.svg.innerHTML = routeList.map(r =>
+      `<path d="${arcPath(r.from, r.to, r.bend || 0)}" fill="none" stroke="${r.color}" stroke-width="${r.w}" stroke-linecap="round" ${r.dash ? `stroke-dasharray="${r.dash}"` : ''} opacity="${r.op ?? 0.75}"/>`
+    ).join('');
+
+    nodeList.forEach(n => {
+      const el = document.createElement('div');
+      el.className = 'c-node' + (n.dashed ? ' dashed' : '') + (n.fallen ? ' fallen' : '');
+      el.style.left = n.pos[0] + '%';
+      el.style.top  = n.pos[1] + '%';
+      el.style.setProperty('--fill', n.fill);
+      el.style.setProperty('--stroke', n.stroke);
+      el.style.setProperty('--glow', n.glow || n.stroke + '55');
+      el.style.setProperty('--sz', (n.sz || 18) + 'px');
+      el.innerHTML = `
+        <div class="c-node-dot"></div>
+        <div class="c-node-tip ${n.lblPos}">${n.label}</div>`;
+      cm.nodes.appendChild(el);
+    });
   }
 
-  const panel = document.getElementById('panel-2');
+  const beforeRoutes = [
+    { from: POS.babylon, to: POS.egypt,   color: '#ffffff', w: 1.6, bend: 0.16, op: 0.7 },
+    { from: POS.egypt,   to: POS.kush,    color: '#ffffff', w: 1.6, bend: -0.14, op: 0.7 },
+    { from: POS.babylon, to: POS.hittite, color: '#ffffff', w: 1.2, dash: '4 3', bend: -0.18, op: 0.55 },
+    { from: POS.egypt,   to: POS.hittite, color: '#ffffff', w: 1.2, dash: '4 3', bend: 0.15, op: 0.55 },
+    { from: POS.hittite, to: POS.mykene,  color: '#ffffff', w: 1.2, dash: '4 3', bend: -0.18, op: 0.5 }
+  ];
+  const beforeNodes = [
+    { pos: POS.babylon, fill: 'rgba(224,144,64,0.8)',  stroke: '#f0b060', label: 'Babylon',    sz: 19, lblPos: 'lbl-right' },
+    { pos: POS.egypt,   fill: 'rgba(74,159,212,0.8)',  stroke: '#6abef4', label: 'Egypten',    sz: 21, lblPos: 'lbl-left'  },
+    { pos: POS.kush,    fill: 'rgba(123,94,167,0.75)', stroke: '#9b7ec7', label: 'Kush',       sz: 17, lblPos: 'lbl-right' },
+    { pos: POS.hittite, fill: 'rgba(200,200,160,0.75)',stroke: '#e8e8c0', label: 'Hittiterna', sz: 17, lblPos: 'lbl-top'   },
+    { pos: POS.mykene,  fill: 'rgba(112,184,112,0.75)',stroke: '#90d890', label: 'Mykene',     sz: 17, lblPos: 'lbl-left'  },
+    { pos: POS.shang,   fill: 'rgba(224,112,96,0.4)',  stroke: '#f09080', label: 'Shang',      sz: 16, lblPos: 'lbl-top', dashed: true }
+  ];
 
-  // Gör panelen mätbar men osynlig
-  panel.style.visibility = 'hidden';
-  panel.style.display    = 'block';
-  panel.style.position   = 'absolute';
-  panel.style.pointerEvents = 'none';
+  const afterRoutes = [
+    { from: POS.babylon, to: POS.egypt,   color: '#ffffff', w: 1.0, dash: '2 4', bend: 0.16, op: 0.2 },
+    { from: POS.babylon, to: POS.hittite, color: '#ffffff', w: 1.0, dash: '2 5', bend: -0.18, op: 0.15 }
+  ];
+  const afterNodes = [
+    { pos: POS.babylon, fill: 'rgba(224,128,32,0.45)', stroke: '#f0a040', label: 'Babylon',    sz: 19, lblPos: 'lbl-right', dashed: true },
+    { pos: POS.egypt,   fill: 'rgba(224,128,32,0.45)', stroke: '#f0a040', label: 'Egypten',    sz: 21, lblPos: 'lbl-left',  dashed: true },
+    { pos: POS.kush,    fill: 'rgba(64,192,96,0.78)',  stroke: '#60e080', label: 'Kush',       sz: 17, lblPos: 'lbl-right' },
+    { pos: POS.hittite, fill: 'rgba(204,32,32,0.85)',  stroke: '#ee4040', label: 'Hittiterna', sz: 18, lblPos: 'lbl-top',   fallen: true },
+    { pos: POS.mykene,  fill: 'rgba(204,32,32,0.85)',  stroke: '#ee4040', label: 'Mykene',     sz: 18, lblPos: 'lbl-left',  fallen: true },
+    { pos: POS.shang,   fill: 'rgba(64,192,96,0.72)',  stroke: '#60e080', label: 'Shang',      sz: 16, lblPos: 'lbl-top'   }
+  ];
 
-  // Två RAF-cykler garanterar att webbläsaren räknat ut layout
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      initMap2();
-
-      // Återställ
-      panel.style.visibility   = '';
-      panel.style.display      = '';
-      panel.style.position     = '';
-      panel.style.pointerEvents = '';
-
-      // invalidateSize vid tab-klick
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        if (btn.dataset.tab === '2') btn.addEventListener('click', () => {
-          requestAnimationFrame(() => {
-            if (window._invalidateMaps) window._invalidateMaps();
-          });
-        });
-      });
-    });
-  });
-});
+  renderCollapseMap('map-before', beforeNodes, beforeRoutes);
+  renderCollapseMap('map-after',  afterNodes,  afterRoutes);
+}
 
 const nodeData = {
   babylon: {
@@ -2278,7 +2031,7 @@ function showNode(id) {
   if (wasOpen) {
     info.classList.remove('visible');
     info.dataset.current = '';
-    document.querySelectorAll('.node-circle').forEach(n => n.style.opacity = '1');
+    document.querySelectorAll('.map-node').forEach(n => n.classList.remove('active', 'dimmed'));
     return;
   }
 
@@ -2289,10 +2042,14 @@ function showNode(id) {
   info.dataset.current = id;
   info.classList.add('visible');
 
-  document.querySelectorAll('.node-circle').forEach(n => {
-    n.style.opacity = n.dataset.node === id ? '1' : '0.45';
+  document.querySelectorAll('.map-node').forEach(n => {
+    const isHit = n.dataset.node === id;
+    n.classList.toggle('active', isHit);
+    n.classList.toggle('dimmed', !isHit);
   });
 }
+
+initMaps2();
 
 // ── Civilisationskort (tab 2) ──
 const cards2 = [
@@ -2408,7 +2165,6 @@ const empires = [
 
 const radarAxes = ['Militärmakt', 'Handelsnätverk', 'Administration', 'Kulturell påverkan', 'Geografisk räckvidd'];
 
-// ── Pelare ──
 const pillarsGrid = document.getElementById('pillarsGrid');
 empires.forEach(e => {
   const el = document.createElement('div');
@@ -2441,7 +2197,6 @@ empires.forEach(e => {
   pillarsGrid.appendChild(el);
 });
 
-// ── Radardiagram ──
 const canvas = document.getElementById('radarCanvas');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
@@ -2454,8 +2209,6 @@ function angleFor(i) { return (Math.PI * 2 * i / N) - Math.PI / 2; }
 
 function drawRadar() {
   ctx.clearRect(0, 0, W, H);
-
-  // Grid rings
   for (let r = 1; r <= 5; r++) {
     ctx.beginPath();
     for (let i = 0; i < N; i++) {
@@ -2469,8 +2222,6 @@ function drawRadar() {
     ctx.lineWidth = 1;
     ctx.stroke();
   }
-
-  // Spokes
   for (let i = 0; i < N; i++) {
     const a = angleFor(i);
     ctx.beginPath();
@@ -2480,8 +2231,6 @@ function drawRadar() {
     ctx.lineWidth = 1;
     ctx.stroke();
   }
-
-  // Axis labels
   ctx.font = "700 10px 'Cinzel', serif";
   for (let i = 0; i < N; i++) {
     const a = angleFor(i);
@@ -2492,8 +2241,6 @@ function drawRadar() {
     ctx.textBaseline = Math.sin(a) < -0.5 ? 'bottom' : Math.sin(a) > 0.5 ? 'top' : 'middle';
     ctx.fillText(radarAxes[i].toUpperCase(), lx, ly);
   }
-
-  // Empire polygons
   activeEmpires.forEach(id => {
     const e = empires.find(x => x.id === id);
     if (!e) return;
@@ -2511,8 +2258,6 @@ function drawRadar() {
     ctx.strokeStyle = e.colorL;
     ctx.lineWidth = 2;
     ctx.stroke();
-
-    // Dots on vertices
     for (let i = 0; i < N; i++) {
       const a = angleFor(i);
       const v = e.radar[i] / 100;
@@ -2522,7 +2267,6 @@ function drawRadar() {
       ctx.fill();
     }
   });
-
   if (activeEmpires.size === 0) {
     ctx.font = "italic 13px 'Crimson Text', serif";
     ctx.fillStyle = '#6e5e46';
@@ -2555,7 +2299,6 @@ empires.forEach(e => {
 });
 drawRadar();
 
-// ── Arvskedjan ──
 const chains = [
   {
     color: '#7040a0',
@@ -2600,7 +2343,6 @@ const chains = [
 ];
 
 const legacyTooltip = document.getElementById('legacyTooltip');
-
 function showLegacyTip(e, tip, color) {
   legacyTooltip.textContent = tip;
   legacyTooltip.style.display = 'block';
@@ -2626,14 +2368,11 @@ chains.forEach(chain => {
     const isFirst = i === 0;
     const div = document.createElement('div');
     div.className = 'legacy-node' + (isFinal ? ' final' : '') + (isFirst ? ' first-node' : '');
-
-    div.style.background   = isFinal ? chain.color : chain.color + '18';
-    div.style.borderColor  = chain.color + (isFinal ? 'ff' : '50');
+    div.style.background  = isFinal ? chain.color : chain.color + '18';
+    div.style.borderColor = chain.color + (isFinal ? 'ff' : '50');
     div.style.setProperty('--glow-color', chain.color + '90');
-
-    if (isFirst)       div.style.clipPath = `polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%)`;
-    else if (isFinal)  div.style.clipPath = `polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 14px 50%)`;
-
+    if (isFirst)      div.style.clipPath = `polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%)`;
+    else if (isFinal) div.style.clipPath = `polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 14px 50%)`;
     div.textContent = node.text;
 
     if (node.tip) {
@@ -2642,15 +2381,12 @@ chains.forEach(chain => {
       div.addEventListener('mousemove',  e => moveLegacyTip(e));
       div.addEventListener('mouseleave', hideLegacyTip);
     }
-
     row.appendChild(div);
   });
 
   legacyContainer.appendChild(row);
 });
 
-
-// ── Myt vs verklighet ──
 const myths = [
   {
     statement: '"Grekland uppfann alfabetet och demokratin, civilisationens verkliga vagga."',
@@ -2671,7 +2407,7 @@ const myths = [
 ];
 
 const mythGrid = document.getElementById('mythGrid');
-myths.forEach((m, i) => {
+myths.forEach(m => {
   const el = document.createElement('div');
   el.className = 'myth-card';
   el.innerHTML = `
@@ -2690,7 +2426,6 @@ myths.forEach((m, i) => {
   });
   mythGrid.appendChild(el);
 });
-
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
