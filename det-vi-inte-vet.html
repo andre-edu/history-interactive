@@ -6,9 +6,7 @@
 <title>Det vi inte vet · Historia 1b</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy-deep:#0b1524;
@@ -287,26 +285,41 @@ h1.big{
   display:none;background:#0a111f;
 }
 #mapBox.show{display:block}
-#wmap{position:absolute;inset:0}
-.leaflet-container{background:#0a111f;font-family:'Lora',serif}
-.leaflet-control-attribution{
-  font-size:9px!important;background:rgba(11,21,36,.75)!important;
-  color:rgba(185,178,160,.4)!important;
+#wmap{position:absolute;inset:0;overflow:hidden;background:#0a111f}
+#mapCanvas{
+  position:absolute;left:50%;top:50%;
+  width:100%;aspect-ratio:1000 / 700;
+  transform-origin:0 0;
+  transition:transform 1.7s cubic-bezier(.35,.05,.25,1);
 }
-.leaflet-control-attribution a{color:rgba(185,178,160,.55)!important}
+#mapLand{
+  position:absolute;inset:0;
+  background:#223859;
+  -webkit-mask:url('images/worldmap_2.svg') center/contain no-repeat;
+  mask:url('images/worldmap_2.svg') center/contain no-repeat;
+}
 .civ-dot{
-  width:14px;height:14px;border-radius:50%;
+  position:absolute;width:12px;height:12px;border-radius:50%;
   background:var(--gold-bright);border:2px solid var(--ivory);
   box-shadow:0 0 10px rgba(232,197,109,.85);
+  transform:translate(-50%,-50%) scale(calc(1 / var(--s, 1)));
+  transition:transform 1.7s cubic-bezier(.35,.05,.25,1);
 }
-.white-spot{animation:spotPulse 3.2s ease-in-out infinite}
+.white-spot{
+  position:absolute;width:9%;aspect-ratio:1;border-radius:50%;
+  border:1.5px dashed rgba(242,236,221,.75);
+  background:rgba(242,236,221,.08);
+  transform:translate(-50%,-50%);
+  animation:spotPulse 3.2s ease-in-out infinite;
+}
 @keyframes spotPulse{0%,100%{opacity:.55}50%{opacity:1}}
 .spot-label{
-  color:var(--ivory);font-style:italic;font-size:12px;letter-spacing:.06em;
-  text-align:center;text-shadow:0 0 6px rgba(11,21,36,.95),0 0 12px rgba(11,21,36,.9);
+  position:absolute;
+  color:var(--ivory);font-style:italic;font-size:11px;letter-spacing:.06em;
+  text-shadow:0 0 6px rgba(11,21,36,.95),0 0 12px rgba(11,21,36,.9);
   white-space:nowrap;
+  transform:translate(-50%, 10px) scale(calc(1 / var(--s, 1)));
 }
-body.no-map #mapBox,body.no-map #quizMapHome,body.no-map #finaleMapHome{display:none!important}
 
 /* ================= FINALE ================= */
 #finaleView{
@@ -368,9 +381,6 @@ body.no-map #mapBox,body.no-map #quizMapHome,body.no-map #finaleMapHome{display:
   font-variant-numeric:tabular-nums;
   text-align:center;
 }
-/* Odometer: siffrorna rullar kontinuerligt i stället för att bytas ut.
-   En osynlig "ghost"-text ger korrekt baslinje och bredd i löptexten;
-   de rullande kolumnerna ligger absolut ovanpå med identisk radhöjd. */
 .cnt.odo{position:relative;display:inline-block}
 .odo-ghost{visibility:hidden}
 .odo-layer{position:absolute;inset:0;display:flex}
@@ -479,11 +489,21 @@ body.no-map #mapBox,body.no-map #quizMapHome,body.no-map #finaleMapHome{display:
 <main id="stage" tabindex="0" aria-live="polite"></main>
 
 <section id="quizView">
-  <div id="quizQ"></div>
+  <div id="quizQ">Fem civilisationer. <em>Vilka är påhittade?</em></div>
   <div id="quizHint"></div>
   <div id="cards"></div>
   <div id="quizLower">
-    <div id="quizMapHome"></div>
+    <div id="quizMapHome">
+      <div id="mapBox">
+        <div id="wmap">
+          <div id="mapCanvas">
+            <div id="mapLand"></div>
+            <div id="mapCivs"></div>
+            <div id="mapSpots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div id="factSide">
       <div id="factContent">
         <div id="factHead"><span id="factName"></span><span id="factDates"></span></div>
@@ -497,8 +517,6 @@ body.no-map #mapBox,body.no-map #quizMapHome,body.no-map #finaleMapHome{display:
   </div>
 </section>
 
-<div id="mapBox"><div id="wmap"></div></div>
-
 <section id="finaleView">
   <div id="finaleMapHome"></div>
   <div id="finaleText"></div>
@@ -509,25 +527,19 @@ body.no-map #mapBox,body.no-map #quizMapHome,body.no-map #finaleMapHome{display:
     <svg id="pie" viewBox="0 0 400 400" aria-hidden="true">
       <defs>
         <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1" fill="rgba(242,236,221,.22)"/>
+          <circle cx="2" cy="2" r="1" fill="rgba(242,236,221,.22)"></circle>
         </pattern>
       </defs>
-      <circle id="pieOutline" cx="200" cy="200" r="160" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+      <circle id="pieOutline" cx="200" cy="200" r="160" fill="none" stroke="var(--line)" stroke-width="1.5"></circle>
       <g id="pieDisc">
-        <circle cx="200" cy="200" r="159" fill="#1c3050"/>
-        <circle cx="200" cy="200" r="159" fill="url(#dots)"/>
+        <circle cx="200" cy="200" r="159" fill="#1c3050"></circle>
+        <circle cx="200" cy="200" r="159" fill="url(#dots)"></circle>
       </g>
-      <circle id="pieWedge" cx="200" cy="200" r="80" fill="none"
-              stroke="var(--gold)" stroke-width="160"
-              transform="rotate(-90 200 200)" stroke-dasharray="0 502.65"/>
-      <text id="wedgeLabel" x="262" y="112" fill="var(--navy-deep)" font-size="20"
-            font-weight="700" font-family="Lora,serif" text-anchor="middle" opacity="0">≈ 15 %</text>
-      <line id="pieSliver" x1="200" y1="200" x2="200" y2="41"
-            stroke="var(--ivory)" stroke-width="1.6" opacity="0"/>
-      <text id="sliverLabel" x="212" y="34" fill="var(--ivory)" font-size="13"
-            font-style="italic" font-family="Lora,serif" opacity="0">före år 1500</text>
-      <text id="discLabel" x="200" y="330" fill="rgba(242,236,221,.75)" font-size="15"
-            letter-spacing="2" font-family="Lora,serif" text-anchor="middle" opacity="0">ALLA SOM NÅGONSIN LEVT</text>
+      <circle id="pieWedge" cx="200" cy="200" r="80" fill="none" stroke="var(--gold)" stroke-width="160" transform="rotate(-90 200 200)" stroke-dasharray="0 502.65"></circle>
+      <text id="wedgeLabel" x="262" y="112" fill="var(--navy-deep)" font-size="20" font-weight="700" font-family="Lora,serif" text-anchor="middle" opacity="0">≈ 15 %</text>
+      <line id="pieSliver" x1="200" y1="200" x2="200" y2="41" stroke="var(--ivory)" stroke-width="1.6" opacity="0"></line>
+      <text id="sliverLabel" x="212" y="34" fill="var(--ivory)" font-size="13" font-style="italic" font-family="Lora,serif" opacity="0">före år 1500</text>
+      <text id="discLabel" x="200" y="330" fill="rgba(242,236,221,.75)" font-size="15" letter-spacing="2" font-family="Lora,serif" text-anchor="middle" opacity="0">ALLA SOM NÅGONSIN LEVT</text>
     </svg>
   </div>
   <div id="circleText"></div>
@@ -546,12 +558,12 @@ body.no-map #mapBox,body.no-map #quizMapHome,body.no-map #finaleMapHome{display:
 </section>
 
 <footer id="footer">
-  <span id="secLabel"></span>
+  <span id="secLabel">Intro</span>
   <div id="navBtns">
     <button id="btnPrev" aria-label="Föregående steg">◀</button>
     <button id="btnNext" aria-label="Nästa steg">▶</button>
   </div>
-  <span id="counter"></span>
+  <span id="counter">1 / 27</span>
 </footer>
 
 <script>
@@ -573,13 +585,12 @@ let renderedDomain = null;
 let zoomTimer = null;
 const reduceMotionTL = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Nålar: tidsspann i "år sedan" (ungefärliga, för visuell placering) */
 const PINS = [
-  {name:'Caral-Supe',        from:5000, to:3800},
-  {name:'Nok-kulturen',      from:3500, to:1500},
-  {name:'Sanxingdui',        from:3600, to:3100},
+  {name:'Caral-Supe',         from:5000, to:3800},
+  {name:'Nok-kulturen',       from:3500, to:1500},
+  {name:'Sanxingdui',         from:3600, to:3100},
   {name:'Oxus-civilisationen',from:4300, to:3700},
-  {name:'Zhang Zhung',       from:2500, to:1400}
+  {name:'Zhang Zhung',        from:2500, to:1400}
 ];
 const pinLayer = document.getElementById('tlPins');
 PINS.forEach((p,i)=>{
@@ -623,7 +634,6 @@ function setZoom(z){
   const zoomingIn = renderedDomain !== null && cfg.domain < renderedDomain;
 
   if(zoomingIn && !reduceMotionTL){
-    /* Fas 1: parenteser tänds runt regionen som blir nästa vy */
     const l = (1 - cfg.domain/renderedDomain) * 100;
     const w = Math.max((cfg.domain/renderedDomain) * 100, 2.2);
     document.getElementById('brFill').style.left = l+'%';
@@ -631,7 +641,6 @@ function setZoom(z){
     document.getElementById('brL').style.left = l+'%';
     document.getElementById('brR').style.left = `calc(${Math.min(l+w,100)}% - 9px)`;
     brackets.classList.add('show');
-    /* Fas 2: regionen expanderar till hela linjalen */
     zoomTimer = setTimeout(()=>{
       brackets.classList.remove('show');
       applyDomain(cfg);
@@ -793,8 +802,8 @@ const cardsEl = document.getElementById('cards');
 let step = 0;
 
 /* ---- Circle diagram ---- */
-const WEDGE_C = 2*Math.PI*80;           /* omkrets för wedge-cirkeln (r=80) */
-const WEDGE_FRAC = 0.15;                /* grov uppskattning: namngivna */
+const WEDGE_C = 2*Math.PI*80;
+const WEDGE_FRAC = 0.15;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wedgeCur = 0, wedgeAnim = null;
 
@@ -809,7 +818,7 @@ function animateWedge(target){
   const from = wedgeCur, t0 = performance.now(), dur = 1600;
   const tick = now=>{
     const t = Math.min((now-t0)/dur, 1);
-    const e = 1-Math.pow(1-t,3); /* easeOutCubic */
+    const e = 1-Math.pow(1-t,3);
     setWedge(from + (target-from)*e);
     if(t<1) wedgeAnim = requestAnimationFrame(tick);
   };
@@ -827,74 +836,61 @@ function renderCircle(idx){
   document.getElementById('sliverLabel').classList.toggle('show', idx>=4);
 }
 
-/* ---- Världskartan (Leaflet) — en instans, två moment: quizet & finalen ---- */
+/* ---- Världskartan (SVG) ---- */
 const CIV_COORDS = [
-  [-10.9, -77.5],   /* Caral-Supe — Supedalen, Peru */
-  [9.5, 8.0],       /* Nok — centrala Nigeria */
-  [31.0, 104.2],    /* Sanxingdui — Sichuan */
-  [38.3, 62.0],     /* Oxus — Gonur, Turkmenistan */
-  [31.1, 80.6]      /* Zhang Zhung — västra Tibet */
+  [28.5, 63.5],  /* Caral-Supe — Peru */
+  [50.5, 55.5],  /* Nok — Nigeria */
+  [74.5, 46.0],  /* Sanxingdui — Sichuan */
+  [63.5, 43.0],  /* Oxus — Centralasien */
+  [69.5, 46.0]   /* Zhang Zhung — Tibet */
 ];
 const WHITE_SPOTS = [
-  {c:[-5,-65],  n:'Amazonas'},
-  {c:[17,-90],  n:'Maya-lågländerna'},
-  {c:[19,6],    n:'Sahara'},
-  {c:[42,64],   n:'Centralasien'},
-  {c:[33,88],   n:'Tibetplatån'}
+  {c:[32.5, 61.0], n:'Amazonas'},
+  {c:[25.5, 51.0], n:'Maya-lågländerna'},
+  {c:[49.5, 48.0], n:'Sahara'},
+  {c:[64.5, 40.0], n:'Centralasien'},
+  {c:[71.0, 45.0], n:'Tibetplatån'}
 ];
-let wmap = null, civLayer = null, spotLayer = null;
+
+let mapReady = false;
 function ensureMap(){
-  if(wmap) return true;
-  if(typeof L === 'undefined'){ document.body.classList.add('no-map'); return false; }
-  wmap = L.map('wmap', {
-    zoomControl:false, dragging:false, scrollWheelZoom:false,
-    doubleClickZoom:false, touchZoom:false, keyboard:false
-  });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
-    maxZoom:8, attribution:'&copy; OpenStreetMap &copy; CARTO'
-  }).addTo(wmap);
-  civLayer = L.layerGroup().addTo(wmap);
-  spotLayer = L.layerGroup();
+  if(mapReady) return true;
+  const spotsEl = document.getElementById('mapSpots');
   WHITE_SPOTS.forEach(s=>{
-    L.circle(s.c, {
-      radius:900000, color:'rgba(242,236,221,.75)', weight:1.5,
-      dashArray:'6 6', fillColor:'#f2ecdd', fillOpacity:.07,
-      className:'white-spot'
-    }).addTo(spotLayer);
-    L.marker(s.c, {icon:L.divIcon({className:'spot-label', html:s.n, iconSize:[150,18], iconAnchor:[75,-6]}), interactive:false}).addTo(spotLayer);
+    spotsEl.innerHTML +=
+      `<div class="white-spot" style="left:${s.c[0]}%;top:${s.c[1]}%"></div>` +
+      `<div class="spot-label" style="left:${s.c[0]}%;top:${s.c[1]}%">${s.n}</div>`;
   });
-  wmap.setView([54, 15], 3);   /* startar hemma i Europa — därifrån flyger vi */
+  spotsEl.style.display = 'none';
+  mapGo([52, 35], 1.8, 0);
+  mapReady = true;
   return true;
 }
-function goldPin(){
-  return L.divIcon({className:'', html:'<div class="civ-dot"></div>', iconSize:[14,14], iconAnchor:[7,7]});
-}
 function syncCivMarkers(n){
-  if(!wmap) return;
-  civLayer.clearLayers();
-  for(let i=0;i<n;i++) L.marker(CIV_COORDS[i], {icon:goldPin(), interactive:false}).addTo(civLayer);
+  const el = document.getElementById('mapCivs');
+  el.innerHTML = '';
+  for(let i=0; i<n; i++){
+    el.innerHTML += `<div class="civ-dot" style="left:${CIV_COORDS[i][0]}%;top:${CIV_COORDS[i][1]}%"></div>`;
+  }
 }
-/* Flytta kartboxen mellan quizet och finalen; invalidateSize efter layout (känd fälla) */
 function mountMap(homeId, after){
   const home = document.getElementById(homeId);
   const box = document.getElementById('mapBox');
-  if(!ensureMap()) return;
+  ensureMap();
   if(box.parentElement !== home) home.appendChild(box);
   box.classList.add('show');
-  setTimeout(()=>{
-    wmap.invalidateSize();
-    after && after();
-  }, 380);
+  setTimeout(()=>{ after && after(); }, 100);
 }
-function mapGo(latlng, zoom, dur){
-  if(!wmap) return;
-  if(reduceMotion) wmap.setView(latlng, zoom);
-  else wmap.flyTo(latlng, zoom, {duration:dur, easeLinearity:.35});
+function mapGo(xy, scale, dur){
+  const c = document.getElementById('mapCanvas');
+  c.style.transitionDuration = (reduceMotion ? 0 : dur) + 's';
+  c.style.setProperty('--s', scale);
+  c.style.transform = `scale(${scale}) translate(${-xy[0]}%, ${-xy[1]}%)`;
 }
 
 /* ---- Tratten (survivorship) ---- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const ALIVE = [100,45,20,11,7];        /* kvar efter varje länk — illustrerar logik, inte statistik */
+const ALIVE = [100,45,20,11,7];
 const CENTER_PULL = [0,.15,.3,.42,.52];
 const rngF = mulberry32(1337);
 const funnelEl = document.getElementById('funnel');
@@ -940,13 +936,11 @@ function buildOdometer(el, target){
   el.textContent = '';
   el.classList.add('odo');
 
-  /* Ghost: osynlig riktig text — ger exakt baslinje, bredd och radhöjd */
   const ghost = document.createElement('span');
   ghost.className = 'odo-ghost';
   ghost.textContent = str;
   el.appendChild(ghost);
 
-  /* Mät radhöjden och sätt cellhöjd = exakt densamma */
   const H = ghost.getBoundingClientRect().height;
   el.style.setProperty('--odoH', H+'px');
 
@@ -959,15 +953,12 @@ function buildOdometer(el, target){
   chars.forEach(c=>{
     if(/\d/.test(c)){
       const place = Math.pow(10, totalDigits-1-digitIdx);
-      /* Varje kolumn får en egen resa: max 2 varv + exakt landning på slutsiffran.
-         Toppkolumnerna rör sig som i verkligheten; de lägre blir mjuka dekorativa
-         rullningar i stället för ett stroboskop. Heltalsresa = perfekt landning. */
       const finalDigit = Math.floor(target/place) % 10;
       const wraps = Math.min(Math.floor(target/place/10), 2);
       const travel = wraps*10 + finalDigit;
       const col = document.createElement('span'); col.className='odo-col';
       const strip = document.createElement('span'); strip.className='odo-strip';
-      for(let d=0; d<=10; d++){          /* 0–9 + extra 0 för wraparound 9→0 */
+      for(let d=0; d<=10; d++){
         const s = document.createElement('span');
         s.textContent = d % 10;
         strip.appendChild(s);
@@ -980,10 +971,9 @@ function buildOdometer(el, target){
       const sep = document.createElement('span');
       sep.className='odo-sep';
       const inner = document.createElement('span');
-      inner.textContent = c;   /* samma tecken som i ghost-texten → identisk bredd */
+      inner.textContent = c;
       sep.appendChild(inner);
       layer.appendChild(sep);
-      /* synlig när siffergruppen till vänster om mellanrummet finns */
       cols.push({sep:true, node:sep, place:Math.pow(10, totalDigits-digitIdx)});
     }
   });
@@ -997,8 +987,7 @@ function setOdometer(cols, e, vDisp){
       return;
     }
     c.col.style.opacity = (vDisp >= c.place || c.place === 1) ? 1 : 0;
-    const off = (c.travel * e) % 10;     /* kontinuerlig position — glider, hoppar aldrig */
-    /* Procent av remsans egen höjd (11 celler) — exakt oavsett cellhöjd i em */
+    const off = (c.travel * e) % 10;
     c.strip.style.transform = 'translateY(' + (-(off/11)*100).toFixed(4) + '%)';
   });
 }
@@ -1013,16 +1002,14 @@ function runCounters(scope){
     const fmt = n => n.toLocaleString('sv-SE');
     if(reduceMotion || already){ el.textContent = fmt(target); return; }
     el.textContent = fmt(target);
-    el.style.minWidth = el.offsetWidth+'px'; /* reservera bredd — ingen layouthopp */
+    el.style.minWidth = el.offsetWidth+'px';
     const cols = buildOdometer(el, target);
     setOdometer(cols, 0, 0);
     const t0 = performance.now(), dur = 1600;
     const tick = now=>{
       const t = Math.min((now-t0)/dur, 1);
-      /* easeInOutQuint — mjuk start, rusar i mitten, mjuk inbromsning */
       const e = t < .5 ? 16*t*t*t*t*t : 1 - Math.pow(-2*t+2, 5)/2;
       setOdometer(cols, e, target*e);
-      /* hastighetskopplad rörelseoskärpa: skarp i start och landning, mjuk i rusningen */
       const v01 = 80 * Math.pow(Math.min(t, 1-t), 4) / 5;
       el.style.filter = t < 1 ? 'blur(' + (v01*1.2).toFixed(2) + 'px)' : '';
       if(t<1) requestAnimationFrame(tick);
@@ -1031,7 +1018,6 @@ function runCounters(scope){
     requestAnimationFrame(tick);
   });
 }
-
 
 CIVS.forEach((c,i)=>{
   const d = document.createElement('div');
@@ -1086,17 +1072,16 @@ function render(){
       hint.textContent = '';
       vd.classList.remove('show');
       fc.classList.remove('show');
-      void fc.offsetWidth; /* restart animation */
+      void fc.offsetWidth;
       document.getElementById('factName').textContent = c.name;
       document.getElementById('factDates').textContent = c.dates;
       document.getElementById('factList').innerHTML =
         c.facts.map(f=>`<div class="fact">${f}</div>`).join('');
       fc.classList.add('show');
       lower.classList.add('show');
-      /* Flyg dit — markören för denna civ tänds vid ankomst */
       mountMap('quizMapHome', ()=>{
-        syncCivMarkers(s.idx);           /* de redan besökta */
-        mapGo(CIV_COORDS[s.idx], 4.4, 1.7);
+        syncCivMarkers(s.idx);
+        mapGo(CIV_COORDS[s.idx], 3.2, 1.7);
         setTimeout(()=>syncCivMarkers(s.idx+1), reduceMotion ? 0 : 1500);
       });
     }
@@ -1107,14 +1092,9 @@ function render(){
       vd.classList.add('show');
       lower.classList.add('show');
       document.querySelectorAll('.card').forEach(c=>{c.classList.remove('dimmed','active')});
-      /* Zooma ut: hela världen, fem guldmarkörer — och ett tomt Europa */
       mountMap('quizMapHome', ()=>{
         syncCivMarkers(5);
-        if(wmap){
-          const b = L.latLngBounds(CIV_COORDS).pad(.28);
-          if(reduceMotion) wmap.fitBounds(b);
-          else wmap.flyToBounds(b, {duration:2.2, easeLinearity:.35});
-        }
+        mapGo([52, 50], 1.15, 2.0);
       });
     }
   }
@@ -1123,11 +1103,12 @@ function render(){
     document.getElementById('finaleText').innerHTML = `<div class="fade-step">${s.html}</div>`;
     mountMap('finaleMapHome', ()=>{
       syncCivMarkers(5);
-      if(wmap && !wmap.hasLayer(spotLayer)) spotLayer.addTo(wmap);
-      mapGo([26, 12], 2, 2.2);
+      document.getElementById('mapSpots').style.display = 'block';
+      mapGo([50, 50], 1.1, 2.0);
     });
-  } else if(wmap && spotLayer && wmap.hasLayer(spotLayer)){
-    wmap.removeLayer(spotLayer);   /* vita fläckar bara i finalen */
+  } else {
+    const sp = document.getElementById('mapSpots');
+    if(sp) sp.style.display = 'none';
   }
 
   if(s.mode==='chain'){
@@ -1139,10 +1120,8 @@ function render(){
     const det = document.getElementById('chainDetail');
     det.innerHTML=''; void det.offsetWidth;
     det.innerHTML = `<div class="fade-step">${CHAIN[s.idx].d}</div>`;
-    /* dubbel rAF så fallet animerar även direkt efter display:none → flex */
     requestAnimationFrame(()=>requestAnimationFrame(()=>setFunnelStage(s.idx+1)));
   } else if(s.mode!=='chain' && S[step] === s){
-    /* utanför kedjan: återställ tratten till läget före aktuellt steg */
     let fs = 0;
     for(let i=0;i<=step;i++){ if(S[i].mode==='chain') fs = S[i].idx+1; }
     setFunnelStage(fs);
@@ -1152,7 +1131,6 @@ function render(){
   document.getElementById('counter').textContent = (step+1)+' / '+S.length;
   updateProgress(s.sec);
 
-  /* Nålar: synliga för alla civilisationer som revealats fram till nuvarande steg */
   let pinsVisible = 0;
   for(let i=0;i<=step;i++){
     const st = S[i];
