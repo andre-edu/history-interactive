@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Född 1472 · En livstid av omvälvningar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe4;
+  --paper-2:#eae2d1;
+  --paper-3:#e0d6c1;
+  --ink:#1b1815;
+  --ink-2:#4a4339;
+  --ink-3:#7a7062;
+  --rule:#c7bca6;
+  --rule-dark:#1b1815;
+
+  --red:#9b2820;     /* Cinnober / rubrikfärg */
+  --blue:#25425c;    /* Preussiskt bläck */
+  --ochre:#8a5d1c;   /* Ockra */
+  --green:#2d5646;   /* Ärgrönt */
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:19px;
+  line-height:1.58;
+  padding:28px clamp(16px,4vw,48px) 72px;
+  position:relative;
+}
+
+/* Subtil pappersstruktur */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.sheet{
+  position:relative;z-index:1;
+  max-width:1160px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:52px;
+}
+
+.mono{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.66rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+/* ── MASTHEAD (TRYCKSAKS-HUVUD) ── */
+.masthead{
+  border-top:3px solid var(--rule-dark);
+  border-bottom:1px solid var(--rule-dark);
+  padding:14px 0 28px;
+}
+.mast-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--rule);
+  color:var(--ink-3);
+}
+.mast-grid{
+  display:grid;
+  grid-template-columns:1fr 160px;
+  gap:28px;
+  align-items:center;
+  padding-top:22px;
+}
+h1{
+  font-size:clamp(2.3rem,5vw,3.8rem);
+  font-weight:700;
+  line-height:1.02;
+  letter-spacing:-.01em;
+}
+h1 .rubric{color:var(--red);font-style:italic;font-weight:500}
+.lead{
+  margin-top:14px;
+  font-size:1.15rem;
+  color:var(--ink-2);
+  max-width:60ch;
+}
+.mast-emblem{
+  width:150px;height:150px;
+  justify-self:end;
+  color:var(--ink);
+}
+.paradox-note{
+  margin-top:22px;
+  padding:14px 18px;
+  background:var(--paper-2);
+  border-left:3px solid var(--red);
+  font-size:.98rem;
+  color:var(--ink-2);
+}
+.paradox-note strong{color:var(--ink)}
+
+/* ── SECTION HEADERS ── */
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--rule-dark);
+  margin-bottom:22px;
+}
+.sec-num{color:var(--red);display:block;margin-bottom:2px}
+.sec-title{
+  font-size:clamp(1.45rem,2.4vw,2rem);
+  font-weight:700;
+  line-height:1.15;
+}
+
+/* ── PERSPECTIVE SWITCH ── */
+.persp-switch{
+  display:inline-flex;
+  border:1px solid var(--rule-dark);
+  background:var(--paper);
+}
+.persp-btn{
+  appearance:none;
+  border:none;
+  background:transparent;
+  color:var(--ink-2);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.66rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:8px 13px;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.persp-btn + .persp-btn{border-left:1px solid var(--rule-dark)}
+.persp-btn.active{
+  background:var(--ink);
+  color:var(--paper);
+}
+
+/* ── TIMELINE (LIVSTIDSLINJE) ── */
+.timeline-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:8px;
+}
+.cat-legend{display:flex;gap:16px;flex-wrap:wrap}
+.cat-item{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--ink-2);
+}
+.cat-swatch{width:9px;height:9px;display:inline-block;border:1px solid var(--ink)}
+
+.nav-controls{display:flex;align-items:center;gap:6px}
+.nav-btn{
+  appearance:none;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--rule-dark);
+  padding:5px 12px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.72rem;
+  cursor:pointer;
+}
+.nav-btn:hover{background:var(--ink);color:var(--paper)}
+.nav-btn:disabled{opacity:.3;pointer-events:none}
+
+.track-scroll{
+  overflow-x:auto;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-2);
+  padding:8px 10px;
+}
+.track{
+  position:relative;
+  min-width:780px;
+  height:160px;
+}
+.track-axis{
+  position:absolute;
+  left:2.5%;right:2.5%;top:50%;
+  height:2px;
+  background:var(--ink);
+}
+.track-ends{
+  position:absolute;
+  left:2.5%;right:2.5%;bottom:2px;
+  display:flex;justify-content:space-between;
+  font-style:italic;
+  font-size:.78rem;
+  color:var(--ink-3);
+}
+.ev-mark{
+  position:absolute;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:none;border:none;cursor:pointer;
+  padding:6px;
+  display:flex;flex-direction:column;align-items:center;
+  color:var(--ink);
+}
+.ev-pin{
+  width:13px;height:13px;
+  background:var(--paper);
+  border:2px solid var(--ec);
+  transform:rotate(45deg);
+  transition:transform .18s,background .18s;
+}
+.ev-mark:hover .ev-pin{transform:rotate(45deg) scale(1.18)}
+.ev-mark.active .ev-pin{
+  background:var(--ec);
+  transform:rotate(45deg) scale(1.2);
+  box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ec);
+}
+.ev-age{
+  position:absolute;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.66rem;
+  font-weight:500;
+  color:var(--ink-2);
+  white-space:nowrap;
+}
+.ev-yr{
+  position:absolute;
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:.82rem;
+  color:var(--ink-3);
+  white-space:nowrap;
+}
+.ev-mark.up .ev-age{bottom:34px}
+.ev-mark.up .ev-yr{bottom:50px}
+.ev-mark.down .ev-age{top:34px}
+.ev-mark.down .ev-yr{top:50px}
+.ev-mark.active .ev-age,
+.ev-mark.active .ev-yr{color:var(--ink);font-weight:700}
+
+/* Event spread (Bokuppslag) */
+.ev-spread{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:210px minmax(0,1.45fr) minmax(240px,1fr);
+  gap:26px;
+  align-items:start;
+  padding-bottom:6px;
+}
+.woodcut-frame{
+  background:var(--paper-2);
+  border:1px solid var(--rule-dark);
+  padding:8px;
+  position:relative;
+}
+.woodcut-inner{
+  border:1px solid var(--rule);
+  background:var(--paper);
+  aspect-ratio:1 / 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+}
+.woodcut-inner svg{width:100%;height:100%}
+.woodcut-cap{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-top:8px;
+  padding-top:6px;
+  border-top:1px solid var(--rule);
+}
+.woodcut-age{
+  font-size:1.35rem;
+  font-weight:700;
+  line-height:1;
+}
+.woodcut-yr{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.72rem;
+  color:var(--ink-2);
+}
+
+.ev-cat-line{
+  display:inline-block;
+  margin-bottom:6px;
+  padding-bottom:2px;
+  border-bottom:1.5px solid currentColor;
+}
+.ev-title{
+  font-size:clamp(1.45rem,2.3vw,1.9rem);
+  font-weight:700;
+  line-height:1.15;
+  margin-bottom:10px;
+}
+.ev-body{
+  font-size:1.06rem;
+  color:var(--ink-2);
+}
+.ev-body strong{color:var(--ink)}
+
+.marginalia{
+  border-left:1px solid var(--rule-dark);
+  padding-left:20px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.marg-lbl{
+  color:var(--red);
+  margin-bottom:4px;
+}
+.marg-txt{
+  font-size:.96rem;
+  color:var(--ink-2);
+  line-height:1.52;
+}
+.marg-divider{height:1px;background:var(--rule)}
+
+/* ── PRINCES (TRYCKTA PORTRÄTTKORT) ── */
+.princes-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule-dark);
+  border-left:1px solid var(--rule-dark);
+}
+.prince{
+  border-right:1px solid var(--rule-dark);
+  border-bottom:1px solid var(--rule-dark);
+  padding:20px 20px 18px;
+  background:var(--paper);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:background .18s;
+}
+.prince:hover{background:var(--paper-2)}
+.prince.open{background:var(--paper-2)}
+
+.p-head{
+  display:grid;
+  grid-template-columns:52px 1fr;
+  gap:14px;
+  align-items:center;
+}
+.p-seal{
+  width:52px;height:52px;
+  border:1px solid var(--rule-dark);
+  background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  padding:6px;
+}
+.p-seal svg{width:100%;height:100%}
+.p-name{font-size:1.25rem;font-weight:700;line-height:1.1}
+.p-realm{font-style:italic;font-size:.92rem;color:var(--ink-3)}
+.p-age-line{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 0;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  color:var(--ink-2);
+}
+.p-age-line b{color:var(--red);font-weight:600}
+.p-short{font-size:.98rem;color:var(--ink-2);line-height:1.48}
+
+.p-more{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s ease;
+}
+.prince.open .p-more{max-height:420px}
+.p-more-inner{
+  padding-top:10px;
+  border-top:1px dashed var(--rule);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  font-size:.95rem;
+  color:var(--ink-2);
+}
+.p-mach{
+  padding:8px 12px;
+  background:var(--paper);
+  border-left:2px solid var(--red);
+  font-style:italic;
+  font-size:.92rem;
+  color:var(--ink);
+}
+.p-toggle{
+  margin-top:auto;
+  color:var(--ink-3);
+}
+.prince.open .p-toggle{color:var(--red)}
+
+/* ── FOUR FORCES (TIDNINGSSPALTER) ── */
+.forces-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border-top:1px solid var(--rule-dark);
+  border-bottom:1px solid var(--rule-dark);
+}
+.force{
+  padding:20px 18px;
+  border-right:1px solid var(--rule);
+}
+.force:last-child{border-right:none}
+.force-icon{
+  width:38px;height:38px;
+  margin-bottom:10px;
+}
+.force h3{
+  font-size:1.2rem;
+  font-weight:700;
+  margin:4px 0 8px;
+  line-height:1.15;
+}
+.force p{font-size:.95rem;color:var(--ink-2);line-height:1.52}
+.force strong{color:var(--ink)}
+
+/* ── DISCUSSION ── */
+.discuss{
+  border:2px solid var(--rule-dark);
+  padding:6px;
+  background:var(--paper-2);
+}
+.discuss-inner{
+  border:1px solid var(--rule-dark);
+  background:var(--paper);
+  padding:22px 26px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:28px;
+  align-items:center;
+}
+.discuss h2{font-size:1.55rem;line-height:1.15;margin:4px 0 8px}
+.discuss p{color:var(--ink-2);font-size:1rem}
+.discuss-q{
+  border-left:3px solid var(--red);
+  padding-left:18px;
+  font-size:1.05rem;
+  font-style:italic;
+  color:var(--ink);
+}
+
+footer{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-top:14px;
+  border-top:1px solid var(--rule-dark);
+  color:var(--ink-3);
+}
+
+@media (max-width:940px){
+  .mast-grid{grid-template-columns:1fr}
+  .mast-emblem{display:none}
+  .ev-spread{grid-template-columns:1fr}
+  .woodcut-frame{max-width:240px}
+  .marginalia{border-left:none;border-top:1px solid var(--rule-dark);padding-left:0;padding-top:16px}
+  .princes-grid{grid-template-columns:repeat(2,1fr)}
+  .forces-grid{grid-template-columns:repeat(2,1fr)}
+  .force:nth-child(2){border-right:none}
+  .force:nth-child(1),.force:nth-child(2){border-bottom:1px solid var(--rule)}
+  .discuss-inner{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .princes-grid,.forces-grid{grid-template-columns:1fr}
+  .force{border-right:none;border-bottom:1px solid var(--rule)}
+  .force:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ── MASTHEAD ── -->
+  <header class="masthead">
+    <div class="mast-meta mono">
+      <span>Historia 1b · Tidigmodern brytningstid</span>
+      <span>Anno 1472 — 1536</span>
+      <span>En livstid · Sex furstar · Fyra krafter</span>
+    </div>
+
+    <div class="mast-grid">
+      <div>
+        <h1>Född 1472: <span class="rubric">En livstid av omvälvningar</span></h1>
+        <p class="lead">Varje generation tror att just deras tid förändras snabbare än någon tidigare. Följ en läskunnig person född omkring 1472 — och se hur världskartan, medierna, tron, makten och skatterna skrevs om under ett enda vuxenliv.</p>
+      </div>
+      <!-- Träsnittsemblem: astrolabium / kompassros -->
+      <svg class="mast-emblem" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <circle cx="70" cy="70" r="64" stroke="#1b1815" stroke-width="1.5"/>
+        <circle cx="70" cy="70" r="57" stroke="#1b1815" stroke-width="0.7" stroke-dasharray="3 3"/>
+        <circle cx="70" cy="70" r="42" stroke="#9b2820" stroke-width="1"/>
+        <ellipse cx="70" cy="70" rx="42" ry="18" stroke="#1b1815" stroke-width="0.9" transform="rotate(-24 70 70)"/>
+        <ellipse cx="70" cy="70" rx="18" ry="42" stroke="#1b1815" stroke-width="0.9" transform="rotate(-24 70 70)"/>
+        <polygon points="70,12 75,65 128,70 75,75 70,128 65,75 12,70 65,65" fill="#1b1815" opacity=".12"/>
+        <polygon points="70,16 74,66 70,70 66,66" fill="#9b2820"/>
+        <polygon points="70,124 74,74 70,70 66,74" fill="#1b1815"/>
+        <polygon points="124,70 74,74 70,70 74,66" fill="#1b1815"/>
+        <polygon points="16,70 66,74 70,70 66,66" fill="#1b1815"/>
+        <circle cx="70" cy="70" r="5" fill="#f4efe4" stroke="#1b1815" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="paradox-note">
+      <strong>För vem?</strong> Den som hade resurser, böcker och kontakt med städerna såg hela den gamla världsordningen rämna på 40 år. För bonden i Småland märktes varken Columbus eller Machiavelli — förrän statens fogdar kom för att hämta skatt och kyrkklockor.
+    </div>
+  </header>
+
+  <!-- ── SEKTION 1: LIVSTIDSLINJEN ── -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <span class="sec-num mono">Kapitel I · Den komprimerade tiden</span>
+        <h2 class="sec-title">Från 11 till 62 år — chock efter chock</h2>
+      </div>
+      <div class="persp-switch" role="group" aria-label="Välj perspektiv">
+        <button class="persp-btn active" data-persp="elite">Borgare / adel</button>
+        <button class="persp-btn" data-persp="peasant">Bonde på landet</button>
+      </div>
+    </div>
+
+    <div class="timeline-bar">
+      <div class="cat-legend mono">
+        <span class="cat-item"><i class="cat-swatch" style="background:var(--green)"></i>Världsbild</span>
+        <span class="cat-item"><i class="cat-swatch" style="background:var(--ochre)"></i>Media &amp; tro</span>
+        <span class="cat-item"><i class="cat-swatch" style="background:var(--red)"></i>Makt &amp; politik</span>
+        <span class="cat-item"><i class="cat-swatch" style="background:var(--blue)"></i>Skatt &amp; stat</span>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn" id="btnPrev" aria-label="Föregående">◀</button>
+        <span class="mono" id="stepCount" style="min-width:54px;text-align:center;color:var(--ink-2)">1 / 10</span>
+        <button class="nav-btn" id="btnNext" aria-label="Nästa">▶</button>
+      </div>
+    </div>
+
+    <div class="track-scroll">
+      <div class="track" id="lifeTrack">
+        <div class="track-axis"></div>
+        <div class="track-ends">
+          <span>Född ca 1472 (0 år)</span>
+          <span>År 1536 (64 år)</span>
+        </div>
+      </div>
+    </div>
+
+    <article class="ev-spread" id="evSpread" aria-live="polite"></article>
+  </section>
+
+  <!-- ── SEKTION 2: FURSTEGENERATIONEN ── -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <span class="sec-num mono">Kapitel II · Den nya maktens generation</span>
+        <h2 class="sec-title">Sex unga härskare — samtidigt på tronen</h2>
+      </div>
+      <span class="mono" style="color:var(--ink-3)">Klicka på en furste för att läsa vidare</span>
+    </div>
+
+    <div class="princes-grid" id="princesGrid"></div>
+  </section>
+
+  <!-- ── SEKTION 3: FYRA KRAFTER ── -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <span class="sec-num mono">Kapitel III · Varför allt hände samtidigt</span>
+        <h2 class="sec-title">Fyra krafter i samma tryckkokare</h2>
+      </div>
+    </div>
+
+    <div class="forces-grid">
+      <div class="force">
+        <svg class="force-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15" stroke="#2d5646" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="7" ry="15" stroke="#2d5646" stroke-width="1.1"/><line x1="5" y1="20" x2="35" y2="20" stroke="#2d5646" stroke-width="1.1"/><line x1="8" y1="12" x2="32" y2="12" stroke="#2d5646" stroke-width=".9"/><line x1="8" y1="28" x2="32" y2="28" stroke="#2d5646" stroke-width=".9"/></svg>
+        <div class="mono" style="color:var(--green)">Världsbilden</div>
+        <h3>Nya kontinenter</h3>
+        <p>Amerika och världsomseglingen bevisade att <strong>varken Bibeln eller antikens auktoriteter</strong> hade hela kartan. När gamla sanningar visade sig ofullständiga öppnades dörren för tvivel och ny vetenskap.</p>
+      </div>
+      <div class="force">
+        <svg class="force-icon" viewBox="0 0 40 40" fill="none"><rect x="9" y="6" width="22" height="28" stroke="#8a5d1c" stroke-width="1.5"/><line x1="14" y1="13" x2="26" y2="13" stroke="#9b2820" stroke-width="1.8"/><line x1="14" y1="18" x2="26" y2="18" stroke="#8a5d1c" stroke-width="1.1"/><line x1="14" y1="23" x2="26" y2="23" stroke="#8a5d1c" stroke-width="1.1"/><line x1="14" y1="28" x2="21" y2="28" stroke="#8a5d1c" stroke-width="1.1"/></svg>
+        <div class="mono" style="color:var(--ochre)">Medierevolutionen</div>
+        <h3>Tryckpress &amp; folkspråk</h3>
+        <p>Tryckta böcker kostade bara en femtedel av handskrivna. Luther överlevde där Jan Hus brändes hundra år tidigare — <strong>idéer på folkspråk gick inte längre att stoppa</strong> vid gränsen.</p>
+      </div>
+      <div class="force">
+        <svg class="force-icon" viewBox="0 0 40 40" fill="none"><path d="M7 29L10 13l10 8 10-8 3 16H7z" stroke="#9b2820" stroke-width="1.5" fill="rgba(155,40,32,.08)"/><line x1="7" y1="33" x2="33" y2="33" stroke="#9b2820" stroke-width="1.5"/><circle cx="20" cy="11" r="2" fill="#9b2820"/></svg>
+        <div class="mono" style="color:var(--red)">Maktens logik</div>
+        <h3>Machiavellis spelregler</h3>
+        <p>I <em>Fursten</em> frikopplades politiken från kristen moral: statens överlevnad går före löften och fromhet. En ny generation unga furstar praktiserade detta <strong>oavsett om de läst boken eller inte</strong>.</p>
+      </div>
+      <div class="force">
+        <svg class="force-icon" viewBox="0 0 40 40" fill="none"><line x1="20" y1="7" x2="20" y2="33" stroke="#25425c" stroke-width="1.5"/><line x1="9" y1="12" x2="31" y2="12" stroke="#25425c" stroke-width="1.5"/><path d="M9 12L5 22h8L9 12zM31 12l-4 10h8l-4-10z" stroke="#25425c" stroke-width="1.2" fill="rgba(37,66,92,.08)"/><line x1="14" y1="33" x2="26" y2="33" stroke="#25425c" stroke-width="1.6"/></svg>
+        <div class="mono" style="color:var(--blue)">Skatt &amp; mätbarhet</div>
+        <h3>Skattestatens födelse</h3>
+        <p>Yrkesarméer och krutvapen var dyra. Kungarna behövde <strong>bokföring, fogdar, skrivkunniga borgare och kyrkans jord</strong>. Statens grepp skärptes — och med det kom upproren.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DISKUSSION ── -->
+  <section class="discuss">
+    <div class="discuss-inner">
+      <div>
+        <span class="mono" style="color:var(--red)">Att diskutera i par · 3 minuter</span>
+        <h2>Vilken chock hade varit svårast att smälta?</h2>
+        <p>Tänk dig att du föddes 1472 och hann uppleva boktryck, nya världsdelar, kyrkans splittring och en ny typ av skattestat innan du fyllde 60.</p>
+      </div>
+      <div class="discuss-q">
+        Vilken av de fyra krafterna liknar mest det vi upplever med internet och AI idag — och vad skiljer vår «föränderliga tid» från 1520-talets?
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>Gymnasium Historia 1b · Tidigmodern tid</span>
+    <span>Fristående undervisningsblad</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const BIRTH = 1472, MIN_Y = 1472, MAX_Y = 1536;
+
+  const CAT = {
+    world: { lbl:'Världsbild',     hex:'#2d5646' },
+    media: { lbl:'Media & tro',    hex:'#8a5d1c' },
+    power: { lbl:'Makt & politik', hex:'#9b2820' },
+    state: { lbl:'Skatt & stat',   hex:'#25425c' }
+  };
+
+  /* Träsnittsliknande inline-SVG:er för varje händelse (120×120) */
+  const ART = {
+    press: `<svg viewBox="0 0 120 120" fill="none">
+      <rect x="20" y="92" width="80" height="8" fill="#1b1815"/>
+      <rect x="28" y="24" width="8" height="68" stroke="#1b1815" stroke-width="2" fill="#eae2d1"/>
+      <rect x="84" y="24" width="8" height="68" stroke="#1b1815" stroke-width="2" fill="#eae2d1"/>
+      <rect x="22" y="18" width="76" height="10" stroke="#1b1815" stroke-width="2" fill="#1b1815"/>
+      <line x1="60" y1="28" x2="60" y2="58" stroke="#1b1815" stroke-width="5"/>
+      <line x1="42" y1="42" x2="96" y2="42" stroke="#9b2820" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="96" cy="42" r="4" fill="#9b2820"/>
+      <rect x="40" y="58" width="40" height="8" fill="#1b1815"/>
+      <rect x="36" y="72" width="48" height="14" stroke="#1b1815" stroke-width="1.6" fill="#f4efe4"/>
+      <line x1="43" y1="77" x2="77" y2="77" stroke="#9b2820" stroke-width="1.5"/>
+      <line x1="43" y1="81" x2="70" y2="81" stroke="#1b1815" stroke-width="1.1"/>
+    </svg>`,
+
+    ship: `<svg viewBox="0 0 120 120" fill="none">
+      <path d="M16 86 Q32 78 48 86 T80 86 T104 86" stroke="#2d5646" stroke-width="1.6"/>
+      <path d="M12 96 Q28 88 44 96 T76 96 T108 96" stroke="#2d5646" stroke-width="1.2" opacity=".7"/>
+      <path d="M26 70 L94 70 L84 85 L36 85 Z" stroke="#1b1815" stroke-width="2" fill="#eae2d1"/>
+      <line x1="60" y1="18" x2="60" y2="70" stroke="#1b1815" stroke-width="2.2"/>
+      <line x1="38" y1="36" x2="38" y2="70" stroke="#1b1815" stroke-width="1.6"/>
+      <path d="M44 28 Q70 36 74 62 Q58 58 44 62 Q54 46 44 28 Z" stroke="#1b1815" stroke-width="1.6" fill="#f4efe4"/>
+      <path d="M58 38 L58 54 M52 46 L64 46" stroke="#9b2820" stroke-width="2.2"/>
+      <path d="M60 18 L75 23 L60 27 Z" fill="#9b2820"/>
+      <circle cx="96" cy="28" r="9" stroke="#1b1815" stroke-width="1.3"/>
+      <path d="M96 16v3M96 37v3M84 28h3M105 28h3" stroke="#1b1815" stroke-width="1.2"/>
+    </svg>`,
+
+    ledger: `<svg viewBox="0 0 120 120" fill="none">
+      <rect x="18" y="22" width="42" height="74" stroke="#1b1815" stroke-width="1.8" fill="#f4efe4"/>
+      <rect x="60" y="22" width="42" height="74" stroke="#1b1815" stroke-width="1.8" fill="#eae2d1"/>
+      <line x1="60" y1="22" x2="60" y2="96" stroke="#1b1815" stroke-width="2.2"/>
+      <text x="39" y="37" text-anchor="middle" font-family="EB Garamond,serif" font-size="8.5" font-weight="700" fill="#25425c">DEBET</text>
+      <text x="81" y="37" text-anchor="middle" font-family="EB Garamond,serif" font-size="8.5" font-weight="700" fill="#9b2820">KREDIT</text>
+      <line x1="25" y1="44" x2="53" y2="44" stroke="#1b1815" stroke-width="1"/>
+      <line x1="67" y1="44" x2="95" y2="44" stroke="#1b1815" stroke-width="1"/>
+      <line x1="25" y1="54" x2="49" y2="54" stroke="#4a4339" stroke-width="1"/>
+      <line x1="25" y1="64" x2="51" y2="64" stroke="#4a4339" stroke-width="1"/>
+      <line x1="25" y1="74" x2="46" y2="74" stroke="#4a4339" stroke-width="1"/>
+      <line x1="67" y1="54" x2="91" y2="54" stroke="#4a4339" stroke-width="1"/>
+      <line x1="67" y1="64" x2="88" y2="64" stroke="#4a4339" stroke-width="1"/>
+      <line x1="67" y1="74" x2="93" y2="74" stroke="#4a4339" stroke-width="1"/>
+      <line x1="25" y1="86" x2="53" y2="86" stroke="#25425c" stroke-width="1.8"/>
+      <line x1="67" y1="86" x2="95" y2="86" stroke="#9b2820" stroke-width="1.8"/>
+    </svg>`,
+
+    prince: `<svg viewBox="0 0 120 120" fill="none">
+      <path d="M24 58 L30 30 L48 44 L60 22 L72 44 L90 30 L96 58 Z" stroke="#1b1815" stroke-width="2" fill="#eae2d1"/>
+      <rect x="24" y="58" width="72" height="9" stroke="#1b1815" stroke-width="1.8" fill="#1b1815"/>
+      <circle cx="60" cy="18" r="3" fill="#9b2820"/>
+      <line x1="28" y1="98" x2="92" y2="72" stroke="#9b2820" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M84 70 L95 71 L89 80 Z" fill="#9b2820"/>
+      <line x1="36" y1="86" x2="44" y2="100" stroke="#1b1815" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="26" cy="99" r="3.5" fill="#1b1815"/>
+    </svg>`,
+
+    theses: `<svg viewBox="0 0 120 120" fill="none">
+      <path d="M28 102 V46 A32 32 0 0 1 92 46 V102 Z" stroke="#1b1815" stroke-width="2" fill="#eae2d1"/>
+      <line x1="60" y1="14" x2="60" y2="102" stroke="#1b1815" stroke-width="1.2" opacity=".45"/>
+      <rect x="42" y="34" width="36" height="46" stroke="#1b1815" stroke-width="1.6" fill="#f4efe4"/>
+      <circle cx="60" cy="38" r="2.5" fill="#9b2820"/>
+      <line x1="48" y1="46" x2="72" y2="46" stroke="#9b2820" stroke-width="1.8"/>
+      <line x1="48" y1="53" x2="72" y2="53" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="48" y1="59" x2="70" y2="59" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="48" y1="65" x2="72" y2="65" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="48" y1="71" x2="64" y2="71" stroke="#1b1815" stroke-width="1.1"/>
+    </svg>`,
+
+    bloodbath: `<svg viewBox="0 0 120 120" fill="none">
+      <!-- Stupstock -->
+      <path d="M30 70 L26 98 Q60 105 94 98 L90 70 Z" fill="#eae2d1" stroke="#1b1815" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="60" cy="70" rx="30" ry="7" fill="#f4efe4" stroke="#1b1815" stroke-width="2"/>
+      <line x1="40" y1="79" x2="39" y2="94" stroke="#7a7062" stroke-width="1.1"/>
+      <line x1="51" y1="82" x2="51" y2="96" stroke="#7a7062" stroke-width="1.1"/>
+      <line x1="80" y1="79" x2="82" y2="93" stroke="#7a7062" stroke-width="1.1"/>
+      <!-- Blodfläck över stupstockens kant -->
+      <path d="M62 72 Q72 71 77 75 C77 82 74 86 71.5 86 C69 86 68 81 65.5 81.5 C63 82 63 90 60 90 C57 90 57 79 59 74 Z" fill="#9b2820"/>
+      <!-- Bödelsyxa nedhuggen i stocken -->
+      <path d="M44 55 L88 20 L92 25 L48 60 Z" fill="#4a4339" stroke="#1b1815" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M50 53 L60 45 C65 51 71 56 76 62 C68 68 59 71 49 70 C51 64 52 58 50 53 Z" fill="#f4efe4" stroke="#1b1815" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M72 60 C66 64 58 66.5 52 66.5" stroke="#7a7062" stroke-width="1.1"/>
+    </svg>`,
+
+    globe: `<svg viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="38" stroke="#1b1815" stroke-width="2" fill="#f4efe4"/>
+      <ellipse cx="60" cy="60" rx="18" ry="38" stroke="#2d5646" stroke-width="1.2"/>
+      <ellipse cx="60" cy="60" rx="38" ry="14" stroke="#2d5646" stroke-width="1.2"/>
+      <line x1="60" y1="22" x2="60" y2="98" stroke="#2d5646" stroke-width="1"/>
+      <path d="M16 74 A48 20 -18 1 1 104 46" stroke="#9b2820" stroke-width="2" stroke-dasharray="4 3"/>
+      <polygon points="104,46 95,43 99,52" fill="#9b2820"/>
+    </svg>`,
+
+    bible: `<svg viewBox="0 0 120 120" fill="none">
+      <path d="M18 32 Q39 26 60 34 Q81 26 102 32 V88 Q81 82 60 90 Q39 82 18 88 Z" stroke="#1b1815" stroke-width="2" fill="#f4efe4"/>
+      <line x1="60" y1="34" x2="60" y2="90" stroke="#1b1815" stroke-width="1.6"/>
+      <text x="39" y="54" text-anchor="middle" font-family="EB Garamond,serif" font-size="16" font-weight="700" fill="#9b2820">NT</text>
+      <line x1="27" y1="63" x2="51" y2="63" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="27" y1="70" x2="49" y2="70" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="27" y1="77" x2="45" y2="77" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="69" y1="45" x2="93" y2="45" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="69" y1="53" x2="91" y2="53" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="69" y1="61" x2="93" y2="61" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="69" y1="69" x2="87" y2="69" stroke="#1b1815" stroke-width="1.1"/>
+      <text x="81" y="80" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6.8" font-weight="500" fill="#8a5d1c">SVENSKA</text>
+    </svg>`,
+
+    bell: `<svg viewBox="0 0 120 120" fill="none">
+      <!-- Träok och beslag -->
+      <path d="M46 20 V14 H74 V20" stroke="#1b1815" stroke-width="1.8" fill="#eae2d1"/>
+      <rect x="22" y="20" width="76" height="9" fill="#4a4339" stroke="#1b1815" stroke-width="1.8"/>
+      <line x1="34" y1="20" x2="34" y2="29" stroke="#1b1815" stroke-width="2"/>
+      <line x1="86" y1="20" x2="86" y2="29" stroke="#1b1815" stroke-width="2"/>
+      <!-- Upphängningsöglor -->
+      <path d="M51 29 C51 35 69 35 69 29" stroke="#1b1815" stroke-width="1.8" fill="none"/>
+      <line x1="60" y1="29" x2="60" y2="36" stroke="#1b1815" stroke-width="2.4"/>
+      <!-- Kyrkklocka -->
+      <path d="M60 35 C44 35 38 47 37 64 C36 74 32 82 26 88 H94 C88 82 84 74 83 64 C82 47 76 35 60 35 Z" fill="#eae2d1" stroke="#1b1815" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Dekorränder -->
+      <line x1="41" y1="46" x2="79" y2="46" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="34" y1="78" x2="86" y2="78" stroke="#1b1815" stroke-width="1.1"/>
+      <line x1="30" y1="83" x2="90" y2="83" stroke="#1b1815" stroke-width="1.2"/>
+      <!-- Kläpp -->
+      <path d="M55.5 88 V92 A4.5 4.5 0 0 0 64.5 92 V88 Z" fill="#1b1815"/>
+      <!-- Röd kungakrona stämplad på klockan -->
+      <path d="M46 70 L48 56 L55 62.5 L60 53 L65 62.5 L72 56 L74 70 Z" fill="#9b2820" stroke="#1b1815" stroke-width="1" stroke-linejoin="round"/>
+      <rect x="46" y="70" width="28" height="3.5" fill="#9b2820"/>
+      <circle cx="60" cy="51" r="1.6" fill="#9b2820"/>
+      <circle cx="48" cy="54" r="1.3" fill="#9b2820"/>
+      <circle cx="72" cy="54" r="1.3" fill="#9b2820"/>
+    </svg>`,
+
+    keys: `<svg viewBox="0 0 120 120" fill="none">
+      <g transform="rotate(-7 54 60)">
+        <circle cx="28" cy="60" r="15" fill="#eae2d1" stroke="#1b1815" stroke-width="2"/>
+        <circle cx="28" cy="60" r="8" fill="#f4efe4" stroke="#1b1815" stroke-width="1.6"/>
+        <path d="M43 56.5 H55 L52 60 L56 63.5 H43 Z" fill="#eae2d1" stroke="#1b1815" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g transform="rotate(8 66 60)">
+        <path d="M64 56.5 H98 V63.5 H65 L61 60 Z" fill="#eae2d1" stroke="#1b1815" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M78 63.5 V78 H83 V71 H88 V78 H95 V63.5 Z" fill="#eae2d1" stroke="#1b1815" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <line x1="60" y1="38" x2="60" y2="48" stroke="#9b2820" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="51" y1="42" x2="55" y2="49" stroke="#9b2820" stroke-width="2" stroke-linecap="round"/>
+      <line x1="69" y1="42" x2="65" y2="49" stroke="#9b2820" stroke-width="2" stroke-linecap="round"/>
+      <line x1="60" y1="72" x2="60" y2="82" stroke="#9b2820" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="51" y1="78" x2="55" y2="71" stroke="#9b2820" stroke-width="2" stroke-linecap="round"/>
+      <line x1="69" y1="78" x2="65" y2="71" stroke="#9b2820" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  };
+
+  /* Sigill-SVG:er för de 6 renässansfurstarna (52×52) */
+  const SEALS = {
+    vasa: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M24 8 C19 16 19 32 24 40 C29 32 29 16 24 8 Z" stroke="#8a5d1c" stroke-width="1.6" fill="#eae2d1"/>
+      <path d="M16 14 C19 20 19 28 16 34 M32 14 C29 20 29 28 32 34" stroke="#8a5d1c" stroke-width="1.5"/>
+      <line x1="14" y1="24" x2="34" y2="24" stroke="#9b2820" stroke-width="2.4"/>
+    </svg>`,
+    tudor: `<svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="15" stroke="#9b2820" stroke-width="1.5" stroke-dasharray="6 3"/>
+      <circle cx="24" cy="24" r="9" stroke="#1b1815" stroke-width="1.4" fill="#f4efe4"/>
+      <circle cx="24" cy="24" r="3.5" fill="#9b2820"/>
+    </svg>`,
+    karl: `<svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="15" stroke="#25425c" stroke-width="1.6"/>
+      <path d="M15 28 L18 16 L24 22 L30 16 L33 28 Z" stroke="#1b1815" stroke-width="1.4" fill="#eae2d1"/>
+      <line x1="15" y1="32" x2="33" y2="32" stroke="#25425c" stroke-width="1.6"/>
+    </svg>`,
+    frans: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M24 9 C20 16 20 24 24 31 C28 24 28 16 24 9 Z" stroke="#2d5646" stroke-width="1.6" fill="#eae2d1"/>
+      <path d="M24 28 C14 28 11 19 16 15 C18 18 18 22 21 25" stroke="#2d5646" stroke-width="1.5"/>
+      <path d="M24 28 C34 28 37 19 32 15 C30 18 30 22 27 25" stroke="#2d5646" stroke-width="1.5"/>
+      <line x1="15" y1="31" x2="33" y2="31" stroke="#1b1815" stroke-width="2"/>
+      <line x1="24" y1="31" x2="24" y2="39" stroke="#2d5646" stroke-width="1.8"/>
+    </svg>`,
+    kristian: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M12 20 L16 32 H32 L36 20 L28 25 L24 14 L20 25 Z" stroke="#1b1815" stroke-width="1.5" fill="#eae2d1"/>
+      <line x1="12" y1="37" x2="36" y2="11" stroke="#9b2820" stroke-width="1.8"/>
+    </svg>`,
+    suleyman: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M28 11 A13 13 0 1 0 28 37 A10 10 0 1 1 28 11 Z" stroke="#8a5d1c" stroke-width="1.6" fill="#eae2d1"/>
+      <circle cx="31" cy="24" r="2.5" fill="#9b2820"/>
+    </svg>`
+  };
+
+  const EVENTS = [
+    {
+      year:1483, cat:'media', art:'press', title:'Första boken trycks i Sverige',
+      body:'Boktryckaren Johann Snell trycker fabelsamlingen <em>Dialogus creaturarum</em> i Stockholm. Tryckpressen sänker kostnaden för en bok till ungefär en femtedel jämfört med handskrifter. Information slutar vara ett klostermonopol.',
+      elite:'Som 11-åring i en välbärgad familj möter du tryckta böcker som något helt nytt. Kunskap blir plötsligt billigare, snabbare och svårare för överheten att censurera.',
+      peasant:'Du märker ingenting. Nästan ingen i din socken kan läsa, och nyheter färdas fortfarande med prästen, kringresande köpmän och tinget.',
+      now:'Motsvarar ungefär hemdatorns och internets genombrott: tröskeln för att sprida idéer kollapsar.'
+    },
+    {
+      year:1492, cat:'world', art:'ship', title:'Columbus når Amerika',
+      body:'I jakt på sjövägen västerut till Asien landstiger Columbus på Hispaniola. Utbildade européer visste redan att jorden var rund — chocken var att det låg en hel okänd kontinent i vägen, fylld av miljoner människor som varken Bibeln eller antikens skrifter nämnde.',
+      elite:'Du är 20 år och får höra att hela världskartan du lärde dig som barn saknar en världsdel. Gamla auktoriteter har bevisligen haft fel.',
+      peasant:'Ingen i byn har hört talas om Hispaniola. Skörden, vädret och tiondet styr fortfarande hela din värld.',
+      now:'Som om vi imorgon fick ovedersägliga bevis för en befolkad planet inom räckhåll.'
+    },
+    {
+      year:1494, cat:'state', art:'ledger', title:'Dubbel bokföring trycks i Venedig',
+      body:'Matematikern Luca Pacioli publicerar den första tryckta handboken i dubbel bokföring (debet och kredit). Handel, skulder och tillgångar kan nu mätas och kontrolleras systematiskt — en grundsten för både kapitalism och modern statsförvaltning.',
+      elite:'I handelsstäderna börjar köpmän och kungliga skrivare räkna med helt ny precision. Den som kan skriva och räkna blir värdefullare än riddaren med svärd.',
+      peasant:'Du betalar fortfarande skatt i smör, spannmål och dagsverken — men statens kommande bokföring kommer snart att hitta varje gård i skogen.',
+      now:'Startskottet för mätbarhetssamhället: det som kan bokföras kan också beskattas och styras.'
+    },
+    {
+      year:1513, cat:'power', art:'prince', title:'Machiavelli skriver «Fursten»',
+      body:'Niccolò Machiavelli analyserar makten utan religiösa eller moraliska illusioner: statens överlevnad går före allt. En härskare som behöver bryta löften eller bruka våld för att bevara makten gör det — annars går riket under.',
+      elite:'Du är 41 år. Det nya är inte att furstar är hänsynslösa, utan att någon nu skriver ut spelreglerna öppet som en sekulär handbok i statskonst.',
+      peasant:'Du har aldrig hört namnet Machiavelli, men du känner av följderna när kungar och stormän driver skatterna hårdare för att finansiera legosoldater.',
+      now:'Ett kallt uppvaknande om hur realpolitik och propaganda faktiskt fungerar bakom fasaden.'
+    },
+    {
+      year:1517, cat:'media', art:'theses', title:'Luthers 95 teser blir virala',
+      body:'Martin Luther vill starta en akademisk debatt om avlatshandeln i Wittenberg. Men tack vare tryckpressen och pamfletter på begriplig tyska sprids texterna över hela Nordeuropa på veckor. Hundra år tidigare brändes Jan Hus; nu går rörelsen inte att släcka.',
+      elite:'Vid 45 års ålder ser du den katolska kyrkans tusenåriga enhet spricka i realtid. Svenska studenter som Olaus Petri sitter på plats i Wittenberg och tar idéerna hem.',
+      peasant:'Rykten börjar nå kyrkbacken om kättare i Tyskland, men mässan i din kyrka hålls fortfarande på latin precis som för dina farföräldrar.',
+      now:'Första virala mediechocken: ett debattinlägg kapar hela offentligheten tack vare ny spridningsteknik.'
+    },
+    {
+      year:1520, cat:'power', art:'bloodbath', title:'Stockholms blodbad',
+      body:'Unionskungen Kristian II bryter sitt amnestilöfte och avrättar omkring 80 ledande svenskar i Stockholm med hjälp av kätterianklagelser. Kalmarunionen sprängs definitivt och öppnar vägen för den 24-årige upprorsledaren Gustav Eriksson Vasa.',
+      elite:'Du är 48 år. Flera av rikets mäktigaste män — kanske bekanta till dig — halshuggs på Stortorget. Den gamla politiska eliten raderas ut på tre dagar.',
+      peasant:'Kriget drar igenom landet igen. Nya uppror i Dalarna, nya värvningar och nya pålagor drabbar gårdarna direkt.',
+      now:'En plötslig politisk chock som slår sönder ett hundraårigt samarbete och skapar ett maktvakuum.'
+    },
+    {
+      year:1522, cat:'world', art:'globe', title:'Jorden seglas runt',
+      body:'Magellans expedition (finansierad av den unge kejsar Karl V) fullbordar den första världsomseglingen. Av fem skepp och 265 man återvänder ett skepp och 18 överlevande — men jordens verkliga storlek och sammanhängande hav är nu bevisade.',
+      elite:'Du fyller 50 år i en värld som numera är bevisat global. Handeln är inte längre regional kring Östersjön eller Medelhavet — den spänner över hela jordklotet.',
+      peasant:'Stilla havet betyder ingenting för dig. Däremot märker du att skulderna till Lübeck gör att den nye svenske kungen behöver silver och skatt.',
+      now:'Första gången hela jorden kopplas ihop till ett enda sammanhängande system.'
+    },
+    {
+      year:1526, cat:'media', art:'bible', title:'Nya testamentet på svenska & mediekontroll',
+      body:'Nya testamentet ges ut på svenska så att vanliga människor kan höra och läsa texterna på sitt eget språk. Samtidigt tar Gustav Vasa kontroll över informationsflödet: han stänger den katolske biskop Hans Brasks tryckpress i Linköping och flyttar pressen från Uppsala till Stockholm.',
+      elite:'Vid 54 år ser du staten ta över mediemarknaden. Tryckpressen blir inte bara ett verktyg för uppror, utan också för kunglig propaganda och enhetligt riksspråk.',
+      peasant:'För första gången börjar språket i kyrkan förändras. Bibeln och gudstjänsten blir begripliga — men många upplever det som att den gamla trygga tron slängs ut.',
+      now:'Stat och makthavare inser att den som kontrollerar informationskanalerna kontrollerar berättelsen.'
+    },
+    {
+      year:1527, cat:'state', art:'bell', title:'Västerås riksdag & kyrkans förmögenhet',
+      body:'Kronan är bankrutt efter befrielsekriget och skulden till Lübeck. Med ett skickligt abdikationshot tvingar Gustav Vasa igenom Västerås recess: biskoparnas slott och intäkter dras in till kronan, adeln får ta tillbaka donerad jord sedan 1454 och «Guds ord ska rent predikas». Inom 15 år fördubblas kronans intäkter.',
+      elite:'Du är 55 år. På en enda riksdag förvandlas kyrkan från självständig stormakt till statlig myndighet — och kungens privata gods växer med över 3 000 gårdar.',
+      peasant:'Nu slår förändringen rakt in i byn. Klostren försvinner, kyrksilver och klockor beslagtas, och fogdarna rapporterar allt noggrannare till kungens räntekammare. Upproren (Daljunkern, Klockupproret, Dackefejden) blir svaret.',
+      now:'Staten tar över samhällets rikaste institution och bygger en centraliserad skatte- och kontrollapparat.'
+    },
+    {
+      year:1534, cat:'power', art:'keys', title:'Henrik VIII bryter med Rom',
+      body:'När påven vägrar ge Henrik VIII skilsmässa gör kungen sig själv till engelska kyrkans överhuvud och löser 1536 upp klostren. Tillsammans med Albrekt av Preussen (1525), Gustav Vasa (1527) och snart Kristian III i Danmark (1536) är det medeltida enhetliga Europa borta för gott.',
+      elite:'Vid 62 års ålder blickar du tillbaka: nästan allt du tog för givet som ung — påvens makt, världskartan, kyrkans jord, Kalmarunionen — är borta.',
+      peasant:'På din ålders höst är staten närmare än någonsin förr. Skatter, räkenskaper och kungens fogdar har blivit en permanent del av vardagen.',
+      now:'Det som började som en lokal spricka blir en ny världsordning av konkurrerande nationalstater.'
+    }
+  ];
+
+  const PRINCES = [
+    {
+      seal:'vasa', name:'Gustav Vasa', realm:'Sverige · Kung 1523', age:'27 år',
+      tag:'Först i ett kungarike mot påven',
+      short:'Använde reformationen som räddningsplanka för en bankrutt stat och byggde den svenska räntekammaren.',
+      detail:'Gustav Vasa var troligen först som kung i ett självständigt kungarike att bryta med påven (1527 — två år efter hertig Albrekt av Preussen 1525). Motivet var främst ekonomiskt och politiskt: skulden till Lübeck och behovet av legosoldater. Genom Västerås riksdag, stängda katolska tryckpressar och hård fogdekontroll fördubblade han kronans intäkter.',
+      mach:'Machiavelli i praktiken: Hotade teatraliskt att avgå för att tvinga igenom Västerås recess, och köpte adelns stöd genom att låta dem återta kyrkojord.'
+    },
+    {
+      seal:'tudor', name:'Henrik VIII', realm:'England · Kung 1509', age:'17 år',
+      tag:'Dynastisk reformation',
+      short:'Bröt med Rom 1534 för att få en manlig arvinge — inte av teologisk övertygelse.',
+      detail:'Henrik kallades först «Trons försvarare» av påven för att han angripit Luther. När påven nekade honom skilsmässa från Katarina av Aragonien bröt han ändå med Rom, tog makten över Engelska kyrkan och konfiskerade klostrens mark 1536. Genom att sälja jorden till lågadeln skapade han en mäktig klass med ekonomiskt intresse av att påven aldrig kom tillbaka.',
+      mach:'Machiavelli i praktiken: Politik och arvsföljd trumfade religion — och delat byte band eliten till kronan.'
+    },
+    {
+      seal:'karl', name:'Karl V', realm:'Tysk-romerska riket & Spanien · 1519', age:'19 år',
+      tag:'Världsimperium under press',
+      short:'Ärvde halva Europa och Amerika, finansierade Magellan — men drunknade i krig och skulder.',
+      detail:'Som 19-åring styrde Karl V ett rike där «solen aldrig gick ner». Ändå visar han gränserna för 1500-talets makt: inklämd mellan Luthers furstar i norr, Frans I i väster och Osmanska riket i öster tömde han statens kassor trots flödet av silver från Amerika. Till slut abdikerade han utmattad 1556.',
+      mach:'Machiavelli i praktiken: Visade att territorium utan effektiv skatteapparat och inre enighet blir omöjligt att hålla ihop.'
+    },
+    {
+      seal:'frans', name:'Frans I', realm:'Frankrike · Kung 1515', age:'20 år',
+      tag:'Ren realpolitik',
+      short:'Katolsk renässanskung som ändå allierade sig med det muslimska Osmanska riket mot kejsar Karl V.',
+      detail:'Frans I gynnade konst och renässanskultur (och tog hem Leonardo da Vinci), men hans politik var iskall maktbalans. För att inte krossas av habsburgaren Karl V slöt den «allra kristligaste konungen» en chockerande allians med sultan Süleyman — och stödde i hemlighet tyska protestanter trots att han förföljde dem hemma.',
+      mach:'Machiavelli i praktiken: Min fiendes fiende är min vän — oavsett religion.'
+    },
+    {
+      seal:'kristian', name:'Kristian II', realm:'Danmark-Norge · Kung 1513', age:'31 år',
+      tag:'Moderniserare som spelade över',
+      short:'Kringgick adeln med hjälp av skrivkunniga borgare, men förlorade allt genom Stockholms blodbad.',
+      detail:'Kristian II försökte bygga en modern centralstat på borgerskapets axlar eftersom de kunde skriva och räkna, trots adelns stränga handfästningar. Hans försök att krossa det svenska motståndet i ett enda slag 1520 gav motsatt effekt: han förlorade Sverige till Gustav Vasa och blev snart avsatt även i Danmark.',
+      mach:'Machiavelli i praktiken: Machiavelli varnade för att väcka bestående hat. Kristian brukade våld men lyckades inte säkra kontrollen efteråt.'
+    },
+    {
+      seal:'suleyman', name:'Süleyman den store', realm:'Osmanska riket · Sultan 1520', age:'25 år',
+      tag:'Europas utmanare',
+      short:'Tillträdde samma år som Stockholms blodbad, belägrade Wien 1529 och tvingade fram allianser i Europa.',
+      detail:'Medan de europeiska kungarna stred om kyrkan och Amerika nådde Osmanska riket sin höjdpunkt. Süleyman hade en effektiv centraliserad administration, yrkesarmé (janitsjarer) och religiös skatteordning som gjorde riket till tidens mäktigaste stat i Medelhavsvärlden.',
+      mach:'Machiavelli i praktiken: Påminde Europa om att stark administration och militär disciplin slog splittrade feodalriken.'
+    }
+  ];
+
+  let activeIdx = 0;
+  let persp = 'elite';
+
+  const track = document.getElementById('lifeTrack');
+  EVENTS.forEach((ev, i) => {
+    const pct = 2.5 + ((ev.year - MIN_Y) / (MAX_Y - MIN_Y)) * 95;
+    const btn = document.createElement('button');
+    btn.className = 'ev-mark ' + (i % 2 === 0 ? 'up' : 'down');
+    btn.style.left = pct.toFixed(2) + '%';
+    btn.style.setProperty('--ec', CAT[ev.cat].hex);
+    btn.setAttribute('aria-label', `${ev.year}: ${ev.title}`);
+    btn.innerHTML = `
+      <span class="ev-yr">${ev.year}</span>
+      <span class="ev-age">${ev.year - BIRTH} år</span>
+      <span class="ev-pin"></span>`;
+    btn.addEventListener('click', () => { activeIdx = i; renderEvent(); });
+    track.appendChild(btn);
+  });
+
+  function renderEvent(){
+    const ev = EVENTS[activeIdx];
+    const c = CAT[ev.cat];
+    const age = ev.year - BIRTH;
+
+    document.querySelectorAll('.ev-mark').forEach((d, i) => {
+      d.classList.toggle('active', i === activeIdx);
+    });
+    document.getElementById('stepCount').textContent = `${activeIdx + 1} / ${EVENTS.length}`;
+    document.getElementById('btnPrev').disabled = activeIdx === 0;
+    document.getElementById('btnNext').disabled = activeIdx === EVENTS.length - 1;
+
+    const perspLbl = persp === 'elite' ? 'Som borgare / adel (med resurser)' : 'Som bonde på landsbygden';
+    const perspTxt = persp === 'elite' ? ev.elite : ev.peasant;
+
+    document.getElementById('evSpread').innerHTML = `
+      <figure class="woodcut-frame">
+        <div class="woodcut-inner">${ART[ev.art]}</div>
+        <figcaption class="woodcut-cap">
+          <span class="woodcut-age" style="color:${c.hex}">${age} år</span>
+          <span class="woodcut-yr">ANNO ${ev.year}</span>
+        </figcaption>
+      </figure>
+      <div>
+        <span class="ev-cat-line mono" style="color:${c.hex}">${c.lbl}</span>
+        <h3 class="ev-title">${ev.title}</h3>
+        <p class="ev-body">${ev.body}</p>
+      </div>
+      <aside class="marginalia">
+        <div>
+          <div class="marg-lbl mono">${perspLbl}</div>
+          <p class="marg-txt">${perspTxt}</p>
+        </div>
+        <div class="marg-divider"></div>
+        <div>
+          <div class="marg-lbl mono" style="color:var(--green)">Idag-parallell</div>
+          <p class="marg-txt">${ev.now}</p>
+        </div>
+      </aside>`;
+  }
+
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    if(activeIdx > 0){ activeIdx--; renderEvent(); }
+  });
+  document.getElementById('btnNext').addEventListener('click', () => {
+    if(activeIdx < EVENTS.length - 1){ activeIdx++; renderEvent(); }
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight' && activeIdx < EVENTS.length - 1){ activeIdx++; renderEvent(); }
+    if(e.key === 'ArrowLeft' && activeIdx > 0){ activeIdx--; renderEvent(); }
+  });
+
+  document.querySelectorAll('.persp-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      persp = btn.dataset.persp;
+      document.querySelectorAll('.persp-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderEvent();
+    });
+  });
+
+  const pGrid = document.getElementById('princesGrid');
+  PRINCES.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'prince';
+    card.innerHTML = `
+      <div class="p-head">
+        <div class="p-seal">${SEALS[p.seal]}</div>
+        <div>
+          <div class="p-name">${p.name}</div>
+          <div class="p-realm">${p.realm}</div>
+        </div>
+      </div>
+      <div class="p-age-line mono">
+        <span>${p.tag}</span>
+        <b>${p.age}</b>
+      </div>
+      <p class="p-short">${p.short}</p>
+      <div class="p-more">
+        <div class="p-more-inner">
+          <p>${p.detail}</p>
+          <div class="p-mach">${p.mach}</div>
+        </div>
+      </div>
+      <span class="p-toggle mono">Läs mer +</span>`;
+    card.addEventListener('click', () => {
+      const isOpen = card.classList.toggle('open');
+      card.querySelector('.p-toggle').textContent = isOpen ? 'Stäng −' : 'Läs mer +';
+    });
+    pGrid.appendChild(card);
+  });
+
+  renderEvent();
+})();
+</script>
+</body>
+</html>
